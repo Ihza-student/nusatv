@@ -1,5 +1,7 @@
-/* NUSA TV — token dari design system Stitch (design/*/export/*/nusa_tv_design_system.md) */
+/* NUSA TV - token dari design system Stitch (lihat nusa_tv_design_system.md di folder design) */
+/* Tema WAJIB gelap: jangan tambahkan varian terang. */
 :root{
+  color-scheme: dark;
   --bg:#0B0B0F; --surface:#16161C; --elevated:#1F1F28;
   --primary:#E50914; --live:#22D3EE; --success:#22C55E; --warning:#F59E0B;
   --outline:#303036; --teks:#FFFFFF; --teks2:#A1A1AA;
@@ -10,7 +12,7 @@
 html[data-besar="1"]{ --body:22px; --sentuh:64px; }
 
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--teks)}
+html,body{margin:0;background:#0B0B0F;background:var(--bg,#0B0B0F);color:#FFFFFF;color:var(--teks,#FFFFFF)}
 body{font:var(--body)/1.55 Inter,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
