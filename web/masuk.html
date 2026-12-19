@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="id" data-ukuran="normal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0B0B0F">
+<title>Masuk & langkah awal — NUSA TV</title>
+<meta name="description" content="Masuk ke NUSA TV, pilih profil penonton, atur ukuran teks, dan tambahkan playlist Anda. Juga penjelasan arti pesan yang muncul di pemutar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="src/style.css">
+<script>
+  // Database ada satu tingkat di atas folder web/ (sama di komputer dan di GitHub Pages).
+  window.NUSATV_CONFIG = Object.assign({ basisData: "..", proxy: null, kualitasAwal: "auto" }, window.NUSATV_CONFIG);
+  try { var u = JSON.parse(localStorage.getItem("nusatv.ukuran")); if (u) document.documentElement.dataset.ukuran = u; } catch (e) {}
+</script>
+<script src="src/layar.js"></script>
+<script src="src/config.js"></script>
+</head>
+<body data-halaman="masuk">
+
+<header class="kepala-mini">
+    <a class="logo" href="index.html" aria-label="DEVIZCOMP TV CHANNEL — ke Beranda">
+      <svg width="192" height="44" viewBox="0 0 192 44" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DEVIZCOMP TV CHANNEL">
+        <path d="M 31.8 11.9 A 14 14 0 1 0 31.8 32.1" stroke="#FF5B36" stroke-width="8" stroke-linecap="butt"></path>
+        <circle cx="28.5" cy="22" r="4.6" fill="#FFFFFF"></circle>
+        <g transform="translate(50, 21) skewX(-9)"><text x="0" y="0" fill="#FFFFFF" font-size="19.5" font-weight="800" letter-spacing="0.9">DEVIZCOMP</text></g>
+        <g transform="translate(50, 33) skewX(-9)"><text x="0" y="0" fill="#A1A1AA" font-size="7.2" font-weight="600" letter-spacing="3.2">TV CHANNEL</text></g>
+        <line x1="50" y1="39" x2="170" y2="39" stroke="#FFFFFF" stroke-width="1.5"></line>
+        <line x1="170" y1="39" x2="184" y2="39" stroke="#FF5B36" stroke-width="1.5"></line>
+      </svg>
+    </a>
+  <a class="tombol tombol-hantu" href="index.html" aria-label="Kembali ke Beranda"><i data-ikon="chevron_left"></i><span>Kembali ke Beranda</span></a>
+</header>
+
+<main id="utama" class="lembar">
+
+  <!-- PITA ATAS: masuk & langkah awal -->
+  <section class="pita" aria-labelledby="judulPitaAtas">
+    <div class="pita-judul">
+      <h1 id="judulPitaAtas" class="judul-hal">Masuk dan langkah awal</h1>
+    </div>
+
+    <div class="tiga-kartu">
+
+      <!-- KARTU 1: Masuk -->
+      <article class="panel kartu-langkah" id="langkah-1" aria-labelledby="judulMasuk">
+        <form id="formMasuk" novalidate style="display:flex;flex-direction:column;gap:24px">
+          <div class="langkah-label">
+            <span>1 Masuk</span>
+            <a class="logo-kecil" href="index.html" aria-label="DEVIZCOMP TV CHANNEL — ke Beranda">
+      <svg width="192" height="44" viewBox="0 0 192 44" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DEVIZCOMP TV CHANNEL">
+        <path d="M 31.8 11.9 A 14 14 0 1 0 31.8 32.1" stroke="#FF5B36" stroke-width="8" stroke-linecap="butt"></path>
+        <circle cx="28.5" cy="22" r="4.6" fill="#FFFFFF"></circle>
+        <g transform="translate(50, 21) skewX(-9)"><text x="0" y="0" fill="#FFFFFF" font-size="19.5" font-weight="800" letter-spacing="0.9">DEVIZCOMP</text></g>
+        <g transform="translate(50, 33) skewX(-9)"><text x="0" y="0" fill="#A1A1AA" font-size="7.2" font-weight="600" letter-spacing="3.2">TV CHANNEL</text></g>
+        <line x1="50" y1="39" x2="170" y2="39" stroke="#FFFFFF" stroke-width="1.5"></line>
+        <line x1="170" y1="39" x2="184" y2="39" stroke="#FF5B36" stroke-width="1.5"></line>
+      </svg>
+            </a>
+          </div>
+
+          <h2 id="judulMasuk" class="judul-hal judul-langkah" tabindex="-1">Selamat datang kembali</h2>
+
+          <p class="ringkas" id="statusAkun" hidden></p>
+
+          <div class="medan" id="medanNama" hidden>
+            <label for="namaAkun">Nama</label>
+            <input id="namaAkun" class="masukan" type="text" autocomplete="name" placeholder="Nama panggilan Anda" maxlength="40" aria-describedby="salahNama">
+            <p class="pesan-salah" id="salahNama" hidden></p>
+          </div>
+
+          <div class="medan">
+            <label for="emailMasuk">Email</label>
+            <input id="emailMasuk" class="masukan" type="email" inputmode="email" autocomplete="email" placeholder="nama@contoh.id" aria-describedby="salahEmail">
+            <p class="pesan-salah" id="salahEmail" hidden></p>
+          </div>
+
+          <div class="medan">
+            <label for="sandiMasuk">Kata sandi</label>
+            <div class="sandi">
+              <input id="sandiMasuk" class="masukan" type="password" autocomplete="current-password" placeholder="Minimal 6 karakter" aria-describedby="salahSandi">
+              <button type="button" id="lihatSandi" aria-label="Tampilkan kata sandi" aria-controls="sandiMasuk"><i data-ikon="visibility"></i></button>
+            </div>
+            <p class="pesan-salah" id="salahSandi" hidden></p>
+          </div>
+
+          <div class="baris-ingat">
+            <label class="centang"><input type="checkbox" class="kotak-centang" id="ingatSaya" checked><span>Ingat saya</span></label>
+            <button type="button" class="tombol-tautan" id="lupaSandi">Lupa kata sandi?</button>
+          </div>
+
+          <button type="submit" class="tombol tombol-utama tombol-lebar" id="tombolMasuk">Masuk</button>
+
+          <div class="atau" role="separator" aria-label="atau">atau</div>
+
+          <button type="button" class="tombol tombol-kedua tombol-lebar" id="tanpaAkun" style="font-weight:500"><i data-ikon="person" style="color:var(--teks2)"></i><span>Lanjut tanpa akun</span></button>
+        </form>
+
+        <p class="kaki-langkah" id="kakiMasuk">Baru di sini? <button type="button" id="alihMode">Buat akun</button></p>
+      </article>
+
+      <!-- KARTU 2: Tambah playlist (boleh dilewati) -->
+      <article class="panel kartu-langkah" id="langkah-2" aria-labelledby="judulPlaylist">
+        <div>
+          <div class="langkah-label"><span>2 Tambah playlist</span><span class="opsional">Boleh dilewati</span></div>
+          <h2 id="judulPlaylist" class="judul-hal judul-langkah" tabindex="-1">Hubungkan sumber TV Anda</h2>
+          <div id="formPlaylistMasuk" style="display:flex;flex-direction:column;gap:24px"></div>
+          <p class="ringkas">Tidak punya playlist? Tidak masalah. Lewati langkah ini dan tonton daftar channel publik bawaan NUSA TV.</p>
+        </div>
+        <div class="tumpuk">
+          <button type="button" class="tombol tombol-utama tombol-lebar" id="mulaiNonton"><span>Lanjutkan</span></button>
+          <button type="button" class="tombol tombol-hantu tombol-lebar" id="lewatiPlaylist" style="font-weight:500">Lewati</button>
+        </div>
+      </article>
+
+      <!-- KARTU 3: Siapa yang menonton -->
+      <article class="panel kartu-langkah" id="langkah-3" aria-labelledby="profil">
+        <div>
+          <div class="langkah-label"><span>3 Siapa yang menonton</span></div>
+          <h2 id="profil" class="judul-hal judul-langkah" tabindex="-1">Pilih profil Anda</h2>
+          <div class="kisi-profil" id="kisiProfil" role="group" aria-label="Profil penonton"></div>
+        </div>
+
+        <div class="akses" aria-label="Kemudahan membaca">
+          <div class="medan">
+            <span class="label-medan" id="labelUkuran">Ukuran teks</span>
+            <div class="segmen" role="radiogroup" aria-labelledby="labelUkuran" id="pilihUkuran">
+              <button type="button" role="radio" aria-checked="true" data-ukuran="normal">Normal</button>
+              <button type="button" role="radio" aria-checked="false" data-ukuran="besar">Besar</button>
+              <button type="button" role="radio" aria-checked="false" data-ukuran="ekstra">Ekstra</button>
+            </div>
+          </div>
+          <div class="baris-saklar" style="min-height:var(--sentuh)">
+            <span id="labelKontras">Mode kontras tinggi</span>
+            <button type="button" class="saklar" role="switch" aria-checked="false" aria-labelledby="labelKontras" id="saklarKontras"></button>
+          </div>
+        </div>
+        <a class="tombol tombol-utama tombol-lebar" href="index.html" id="mulaiNonton2"><i data-ikon="play"></i><span>Mulai menonton</span></a>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- PITA BAWAH: arti pesan di layar & pemutar -->
+  <section class="pita" id="status" aria-labelledby="judulPitaBawah" style="scroll-margin-top:24px">
+    <div class="pita-judul">
+      <h2 id="judulPitaBawah" class="judul-hal">Arti pesan di layar dan pemutar</h2>
+      <p class="ringkas" style="max-width:40rem">Pesan berikut bisa muncul saat channel dimuat atau diputar. Ini artinya dan yang bisa Anda lakukan.</p>
+    </div>
+
+    <div class="empat-panel">
+
+      <!-- Memuat -->
+      <article class="panel panel-status" aria-labelledby="stMuat">
+        <div>
+          <h3 id="stMuat">Sedang memuat</h3>
+          <div class="layar tulang-hero kerangka" aria-hidden="true">
+            <div class="tulang" style="width:80px;height:16px"></div>
+            <div class="tulang" style="width:75%;height:20px"></div>
+            <div class="tulang" style="width:50%;height:16px"></div>
+          </div>
+          <div class="dua-tulang kerangka" aria-hidden="true">
+            <div><div class="g"></div><div class="tulang" style="width:80%"></div></div>
+            <div><div class="g"></div><div class="tulang" style="width:75%"></div></div>
+          </div>
+        </div>
+        <p class="ringkas" style="text-align:center">Memuat channel Anda…</p>
+      </article>
+
+      <!-- Siaran diacak -->
+      <article class="panel panel-status" aria-labelledby="stAcak">
+        <div>
+          <h3 id="stAcak">Siaran diacak</h3>
+          <div class="layar">
+            <div class="lingkar" style="color:var(--warning)"><i data-ikon="lock"></i></div>
+            <p>Channel ini diacak</p>
+          </div>
+          <p class="ringkas">Penyiar mengenkripsi siaran ini, jadi tidak bisa diputar di browser.</p>
+        </div>
+        <div class="tombol-tumpuk">
+          <button type="button" class="tombol tombol-utama tombol-lebar" data-aksi="sumber-lain">Coba sumber lain</button>
+          <a class="tombol tombol-kedua tombol-lebar" href="https://github.com/iptv-org/iptv/issues/new/choose" target="_blank" rel="noopener" style="font-weight:500">Laporkan channel</a>
+        </div>
+      </article>
+
+      <!-- Format tidak didukung -->
+      <article class="panel panel-status" aria-labelledby="stFormat">
+        <div>
+          <h3 id="stFormat">Format tidak didukung</h3>
+          <div class="layar">
+            <div class="lingkar" style="color:var(--live)"><i data-ikon="info"></i></div>
+            <p>Perlu aplikasi desktop</p>
+          </div>
+          <p class="ringkas">Beberapa channel memakai format yang tidak bisa dibuka browser. Aplikasi Windows bisa memutarnya.</p>
+        </div>
+        <div class="tombol-tumpuk">
+          <a class="tombol tombol-utama tombol-lebar" href="akun.html#perangkat">Unduh aplikasi Windows</a>
+          <button type="button" class="tombol tombol-kedua tombol-lebar" data-aksi="sumber-lain" style="font-weight:500">Coba sumber lain</button>
+        </div>
+      </article>
+
+      <!-- Offline atau 404 -->
+      <article class="panel panel-status" aria-labelledby="stOffline">
+        <div>
+          <h3 id="stOffline">Offline atau halaman hilang</h3>
+          <div class="layar bebas">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <rect x="8" y="12" width="32" height="22" rx="3" stroke="#A1A1AA" stroke-width="2"></rect>
+              <path d="M18 40H30M24 34V40" stroke="#A1A1AA" stroke-width="2" stroke-linecap="round"></path>
+              <path d="M16 20L32 28M32 20L16 28" stroke="#E50914" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+            <p style="font-weight:500">Anda sedang offline</p>
+            <p class="ringkas">Periksa koneksi internet, lalu coba lagi</p>
+            <button type="button" class="tombol tombol-kedua tombol-lebar" data-aksi="coba-lagi" style="font-weight:500">Coba lagi</button>
+          </div>
+        </div>
+        <div class="baris-404">
+          <span class="teks2">Halaman tidak ditemukan</span>
+          <a href="index.html">Ke Beranda</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+</main>
+
+<footer class="kaki"></footer>
+
+<noscript><p style="padding:24px">NUSA TV membutuhkan JavaScript agar bisa masuk dan memutar siaran.</p></noscript>
+<script src="src/app.js" type="module"></script>
+</body>
+</html>
