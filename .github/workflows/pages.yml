@@ -1,0 +1,53 @@
+name: Publikasikan NUSA TV ke GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 20 * * *" # tiap hari 03:00 WIB, daftar channel disegarkan
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  bangun:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Ambil database channel dari iptv-org
+        run: node tools/fetch-channels.mjs
+
+      - name: Susun folder publikasi
+        run: |
+          mkdir -p _situs
+          cp -r web/* _situs/
+          cp -r data _situs/data
+          test -f _situs/index.html
+          test -f _situs/data/channels/index.json
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _situs
+
+  terbitkan:
+    needs: bangun
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.terbit.outputs.page_url }}
+    steps:
+      - id: terbit
+        uses: actions/deploy-pages@v4

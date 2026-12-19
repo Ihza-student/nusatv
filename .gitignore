@@ -1,0 +1,17 @@
+# Arsip desain: HTML-nya ikut, gambarnya tidak (terlalu besar untuk git)
+design/**/images/
+design/**/*.zip
+design/web/preview-png-v6-logo/
+design/brand/**/*.ttf
+design/brand/**/*.zip
+
+# Data channel dibuat ulang otomatis oleh tools/fetch-channels.mjs
+data/channels/
+
+node_modules/
+dist/
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
