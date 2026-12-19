@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="id" data-ukuran="normal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0B0B0F">
+<title>Akun, playlist &amp; kontrol orang tua — NUSA TV</title>
+<meta name="description" content="Atur profil, playlist dan sumber cadangan, kontrol orang tua, serta ukuran huruf NUSA TV. Semua tersimpan di perangkat ini.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="src/style.css">
+<script>
+  // Database ada satu tingkat di atas folder web/ (sama di komputer dan di GitHub Pages).
+  window.NUSATV_CONFIG = Object.assign({ basisData: "..", proxy: null, kualitasAwal: "auto" }, window.NUSATV_CONFIG);
+  try { var u = JSON.parse(localStorage.getItem("nusatv.ukuran")); if (u) document.documentElement.dataset.ukuran = u; } catch (e) {}
+</script>
+<script src="src/layar.js"></script>
+<script src="src/config.js"></script>
+</head>
+<body data-halaman="akun">
+
+<header class="kepala">
+  <div class="kepala-kiri">
+    <a class="logo" href="index.html" aria-label="DEVIZCOMP TV CHANNEL — ke Beranda">
+      <svg width="192" height="44" viewBox="0 0 192 44" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DEVIZCOMP TV CHANNEL">
+        <path d="M 31.8 11.9 A 14 14 0 1 0 31.8 32.1" stroke="#FF5B36" stroke-width="8" stroke-linecap="butt"></path>
+        <circle cx="28.5" cy="22" r="4.6" fill="#FFFFFF"></circle>
+        <g transform="translate(50, 21) skewX(-9)"><text x="0" y="0" fill="#FFFFFF" font-size="19.5" font-weight="800" letter-spacing="0.9">DEVIZCOMP</text></g>
+        <g transform="translate(50, 33) skewX(-9)"><text x="0" y="0" fill="#A1A1AA" font-size="7.2" font-weight="600" letter-spacing="3.2">TV CHANNEL</text></g>
+        <line x1="50" y1="39" x2="170" y2="39" stroke="#FFFFFF" stroke-width="1.5"></line>
+        <line x1="170" y1="39" x2="184" y2="39" stroke="#FF5B36" stroke-width="1.5"></line>
+      </svg>
+    </a>
+    <nav class="navigasi" aria-label="Navigasi utama"></nav>
+  </div>
+  <div class="kepala-kanan"></div>
+</header>
+
+<main id="utama" class="tepi" style="padding-top:64px;padding-bottom:0;gap:40px">
+  <div class="judul-akun">
+    <h1 class="judul-hal">Akun &amp; pengaturan</h1>
+    <p class="ringkas">Atur profil, playlist, kontrol orang tua, dan tampilan. Semua pengaturan tersimpan di perangkat ini.</p>
+  </div>
+
+  <div class="dua-kolom">
+    <aside class="panel rel-akun" aria-label="Navigasi pengaturan">
+      <nav id="relAkun">
+        <a href="#akun" data-bagian="akun"><i data-ikon="person"></i><span>Akun</span></a>
+        <a href="#profil" data-bagian="profil"><i data-ikon="group"></i><span>Profil</span></a>
+        <a href="#playlist" data-bagian="playlist"><i data-ikon="playlist_play"></i><span>Playlist &amp; sumber</span></a>
+        <a href="#orang-tua" data-bagian="orang-tua"><i data-ikon="shield"></i><span>Kontrol orang tua</span></a>
+        <a href="#aksesibilitas" data-bagian="aksesibilitas"><i data-ikon="accessibility"></i><span>Aksesibilitas</span></a>
+        <a href="#perangkat" data-bagian="perangkat"><i data-ikon="tv"></i><span>Perangkat</span></a>
+        <a href="#bantuan" data-bagian="bantuan"><i data-ikon="help"></i><span>Bantuan</span></a>
+      </nav>
+    </aside>
+
+    <div class="kolom-panel">
+
+      <!-- Akun -->
+      <section id="akun" class="panel panel-besar" aria-labelledby="judulAkun">
+        <div class="panel-kepala">
+          <div>
+            <h2 id="judulAkun" class="judul-hal">Akun</h2>
+            <p>Akun NUSA TV versi web hanya tersimpan di browser ini. Tidak ada data yang dikirim ke server.</p>
+          </div>
+        </div>
+        <div class="kotak kotak-baris" id="isiAkun"></div>
+      </section>
+
+      <!-- Profil -->
+      <section id="profil" class="panel panel-besar" aria-labelledby="judulProfil">
+        <div class="panel-kepala">
+          <div>
+            <h2 id="judulProfil" class="judul-hal">Profil</h2>
+            <p>Setiap anggota keluarga bisa punya profil sendiri. Profil anak hanya menampilkan channel yang aman untuk anak.</p>
+          </div>
+          <button type="button" class="tombol tombol-kedua" id="tambahProfil"><i data-ikon="add"></i><span>Tambah profil</span></button>
+        </div>
+        <div class="kisi-profil-akun" id="kisiProfil"></div>
+      </section>
+
+      <!-- Playlist & sumber -->
+      <section id="playlist" class="panel panel-besar" aria-labelledby="judulPlaylist">
+        <div class="panel-kepala">
+          <div>
+            <h2 id="judulPlaylist" class="judul-hal">Playlist &amp; sumber</h2>
+            <p>NUSA TV memutar channel Anda dari sumber-sumber ini. Kalau satu sumber gagal, sumber berikutnya otomatis mengambil alih.</p>
+          </div>
+          <button type="button" class="tombol tombol-utama" id="tambahPlaylist"><i data-ikon="add"></i><span>Tambah playlist</span></button>
+        </div>
+
+        <div class="daftar-sumber" id="daftarSumber" aria-label="Daftar sumber" role="list"></div>
+        <p class="ringkas" id="kosongPlaylist" hidden>Belum ada playlist pribadi. Tambahkan playlist M3U, Xtream Codes, atau file lewat formulir di bawah.</p>
+
+        <div class="kisi-12">
+          <div class="kotak kotak-isi">
+            <h3 class="judul-hal">Urutan cadangan</h3>
+            <p class="ringkas">Seret atau pakai tombol panah. Sumber paling atas dicoba lebih dulu.</p>
+            <ul class="urutan" id="urutanSumber" aria-label="Urutan sumber cadangan"></ul>
+            <div class="baris-saklar garis-atas">
+              <span id="labelPindah">Pindah otomatis ke sumber berikutnya kalau gagal</span>
+              <button type="button" class="saklar" role="switch" aria-checked="true" id="saklarPindah" aria-labelledby="labelPindah"></button>
+            </div>
+          </div>
+
+          <div class="kotak kotak-isi" id="kotakForm">
+            <div class="baris-saklar">
+              <h3 class="judul-hal" id="judulForm">Tambah playlist</h3>
+              <span class="st-periksa tanda-periksa" id="tandaPeriksa" hidden>Memeriksa siaran</span>
+            </div>
+            <div id="formPlaylist" class="isi-form-pl"></div>
+            <div class="baris-aksi" style="justify-content:flex-end;padding-top:8px">
+              <button type="button" class="tombol tombol-sunyi" id="batalForm">Batal</button>
+              <button type="button" class="tombol tombol-utama" id="simpanForm">Simpan playlist</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kontrol orang tua -->
+      <section id="orang-tua" class="panel panel-besar" aria-labelledby="judulOrangTua">
+        <div class="panel-kepala garis">
+          <div>
+            <h2 id="judulOrangTua" class="judul-hal">Kontrol orang tua</h2>
+            <p>Kunci channel dan pasang PIN supaya anak hanya melihat yang Anda izinkan</p>
+          </div>
+          <div class="baris-saklar">
+            <span id="labelKunci" style="font-weight:500">Kunci orang tua</span>
+            <button type="button" class="saklar" role="switch" aria-checked="true" id="saklarKunci" aria-labelledby="labelKunci"></button>
+          </div>
+        </div>
+        <p class="ringkas" id="ketKunci" hidden>Kunci orang tua sedang mati: semua channel tampil, kecuali saat memakai profil anak.</p>
+
+        <div class="kisi-2">
+          <div class="kotak kotak-baris">
+            <div class="tumpuk">
+              <span class="judul-kotak">PIN 4 angka</span>
+              <div class="pin-titik" id="pinTitik" role="img" aria-label="Belum ada PIN"></div>
+              <span class="ringkas" id="ketPin"></span>
+            </div>
+            <button type="button" class="tombol tombol-sunyi" id="ubahPin">Ubah PIN</button>
+          </div>
+          <div class="kotak kotak-isi rapat">
+            <span class="judul-kotak" id="labelBatas">Batas usia tontonan</span>
+            <div class="segmen di-surface" role="radiogroup" aria-labelledby="labelBatas" id="batasUsia">
+              <button type="button" role="radio" data-batas="semua">Semua umur</button>
+              <button type="button" role="radio" data-batas="7">7+</button>
+              <button type="button" role="radio" data-batas="13">13+</button>
+              <button type="button" role="radio" data-batas="18">18+</button>
+            </div>
+            <p class="ringkas" id="ketBatas"></p>
+          </div>
+        </div>
+
+        <div class="kisi-2">
+          <div class="kotak kotak-isi" style="gap:20px">
+            <span class="judul-kotak">Kategori yang diblokir</span>
+            <div class="baris-aksi" id="kategoriBlokir"></div>
+            <p class="ringkas">Berlaku untuk semua profil dan semua playlist.</p>
+          </div>
+          <div class="kotak kotak-isi" style="gap:20px">
+            <div class="tumpuk">
+              <span class="judul-kotak angka" id="judulBlokir" tabindex="-1">Channel yang diblokir (0)</span>
+              <span class="ringkas">Dikunci satu per satu di semua playlist. Blokir channel lewat tombol Info pada kartu channel.</span>
+            </div>
+            <ul class="urutan daftar-blokir" id="daftarBlokir" aria-labelledby="judulBlokir"></ul>
+            <p class="ringkas" id="kosongBlokir" hidden>Belum ada channel yang diblokir.</p>
+          </div>
+        </div>
+
+        <div class="kisi-2 garis-pemisah">
+          <div class="kotak kotak-saklar">
+            <span id="labelSembunyi">Sembunyikan channel yang diblokir</span>
+            <button type="button" class="saklar" role="switch" aria-checked="true" id="saklarSembunyi" aria-labelledby="labelSembunyi"></button>
+          </div>
+          <div class="kotak kotak-saklar">
+            <span id="labelPinMulai">Minta PIN saat aplikasi dibuka</span>
+            <button type="button" class="saklar" role="switch" aria-checked="false" id="saklarPinMulai" aria-labelledby="labelPinMulai"></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Aksesibilitas -->
+      <section id="aksesibilitas" class="panel panel-besar" aria-labelledby="judulAkses">
+        <div class="panel-kepala">
+          <div>
+            <h2 id="judulAkses" class="judul-hal">Aksesibilitas</h2>
+            <p>Perbesar huruf dan tombol supaya lebih nyaman dibaca dan disentuh, juga dari jauh.</p>
+          </div>
+        </div>
+        <div class="kisi-2">
+          <div class="kotak kotak-isi rapat">
+            <span class="judul-kotak" id="labelUkuran">Ukuran huruf</span>
+            <div class="segmen di-surface dua-baris" role="radiogroup" aria-labelledby="labelUkuran" id="pilihUkuran">
+              <button type="button" role="radio" data-ukuran="normal"><span>Normal</span><small class="angka">18px</small></button>
+              <button type="button" role="radio" data-ukuran="besar"><span>Besar</span><small class="angka">22px</small></button>
+              <button type="button" role="radio" data-ukuran="ekstra"><span>Ekstra besar</span><small class="angka">28px</small></button>
+            </div>
+            <p class="ringkas">Tombol “Huruf lebih besar” di bagian atas halaman memakai ukuran Besar.</p>
+          </div>
+          <div class="kotak kotak-isi rapat">
+            <div class="baris-saklar">
+              <span class="judul-kotak" id="labelKontras">Kontras tinggi</span>
+              <button type="button" class="saklar" role="switch" aria-checked="false" id="saklarKontras" aria-labelledby="labelKontras"></button>
+            </div>
+            <p class="ringkas">Teks abu-abu dan garis tepi dibuat lebih terang supaya lebih mudah dibedakan.</p>
+          </div>
+        </div>
+        <div class="kotak contoh-huruf" role="group" aria-label="Contoh tampilan teks">
+          <span class="ringkas">Contoh tampilan</span>
+          <span class="besar">Berita Malam</span>
+          <p>Siaran langsung pukul 19.00 WIB. Tekan Tonton untuk mulai menonton.</p>
+          <p class="ringkas angka" id="ukuranSekarang" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- Perangkat -->
+      <section id="perangkat" class="panel panel-besar" aria-labelledby="judulPerangkat">
+        <div class="panel-kepala">
+          <div>
+            <h2 id="judulPerangkat" class="judul-hal">Perangkat</h2>
+            <p>NUSA TV versi web berjalan sebagai situs statis, tanpa server akun. Setiap browser menyimpan pengaturannya sendiri.</p>
+          </div>
+        </div>
+        <div class="daftar-sumber" id="daftarPerangkat"></div>
+        <p class="ringkas">Aplikasi NUSA TV untuk Windows, Android, dan Smart TV memakai database channel yang sama. Playlist, PIN, dan profil tidak ikut pindah, jadi atur ulang di setiap perangkat.</p>
+      </section>
+
+      <!-- Bantuan -->
+      <section id="bantuan" class="panel panel-besar" aria-labelledby="judulBantuan">
+        <div class="panel-kepala">
+          <div>
+            <h2 id="judulBantuan" class="judul-hal">Bantuan</h2>
+            <p>Jawaban singkat untuk pertanyaan yang paling sering muncul.</p>
+          </div>
+        </div>
+        <div class="daftar-tanya">
+          <details class="tanya" open>
+            <summary><span>Bagaimana cara kerja pindah sumber otomatis?</span><i data-ikon="expand_more"></i></summary>
+            <div class="jawab">
+              <p class="ringkas">Satu channel bisa punya beberapa alamat siaran. Kalau alamat pertama gagal atau tidak memberi gambar dalam 25 detik, NUSA TV langsung mencoba alamat berikutnya.</p>
+              <p class="ringkas">Urutannya mengikuti daftar “Urutan cadangan” di bagian Playlist &amp; sumber: Database NUSA TV dan playlist Anda dicoba dari atas ke bawah. Channel dengan nama sama di playlist Anda ikut dipakai sebagai cadangan.</p>
+            </div>
+          </details>
+          <details class="tanya">
+            <summary><span>Bagaimana cara menambah playlist?</span><i data-ikon="expand_more"></i></summary>
+            <div class="jawab">
+              <p class="ringkas">Tekan “Tambah playlist”, pilih jenisnya (M3U URL, Xtream Codes, atau Unggah file), isi alamat atau data login dari penyedia Anda, lalu tekan “Simpan playlist”. Channel-nya muncul di pilihan negara sebagai “Playlist saya”.</p>
+              <p class="ringkas">Playlist dari alamat internet bisa disinkronkan ulang kapan saja lewat tombol “Sinkronkan”.</p>
+            </div>
+          </details>
+          <details class="tanya">
+            <summary><span>Di mana data saya disimpan?</span><i data-ikon="expand_more"></i></summary>
+            <div class="jawab">
+              <p class="ringkas">Profil, playlist, PIN, Daftar Saya, riwayat tontonan, dan pengaturan tampilan hanya disimpan di browser ini. Tidak ada yang dikirim ke server mana pun.</p>
+              <p class="ringkas">Kalau data situs di browser dihapus, semua pengaturan itu ikut hilang.</p>
+            </div>
+          </details>
+          <details class="tanya">
+            <summary><span>Lupa PIN orang tua?</span><i data-ikon="expand_more"></i></summary>
+            <div class="jawab">
+              <p class="ringkas">PIN hanya tersimpan di browser ini, jadi tidak bisa dikirim ulang. Hapus data situs NUSA TV lewat pengaturan browser, lalu buat PIN baru. Playlist dan profil perlu diatur ulang.</p>
+            </div>
+          </details>
+          <details class="tanya">
+            <summary><span>Channel tidak mau diputar?</span><i data-ikon="expand_more"></i></summary>
+            <div class="jawab">
+              <p class="ringkas">Tekan “Coba sumber lain” di pemutar. Sebagian siaran memang diacak atau memakai format yang tidak bisa dibuka browser.</p>
+              <p class="ringkas"><a href="masuk.html#status" class="tautan-live">Lihat arti pesan di layar pemutar</a></p>
+            </div>
+          </details>
+          <details class="tanya">
+            <summary><span>Tentang NUSA TV, ketentuan, dan privasi</span><i data-ikon="expand_more"></i></summary>
+            <div class="jawab">
+              <p class="ringkas">Daftar channel berasal dari <a href="https://github.com/iptv-org/iptv" target="_blank" rel="noopener" class="tautan-live">iptv-org</a> dan berisi siaran publik / free-to-air. NUSA TV gratis, tidak memakai cookie pelacak, dan tidak menyimpan data Anda di server.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<footer class="kaki"></footer>
+
+<noscript><p style="padding:24px">NUSA TV membutuhkan JavaScript agar halaman pengaturan bisa dipakai.</p></noscript>
+<script src="src/app.js" type="module"></script>
+</body>
+</html>
