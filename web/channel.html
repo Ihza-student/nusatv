@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="id" data-ukuran="normal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0B0B0F">
+<title>Semua channel — NUSA TV</title>
+<meta name="description" content="Cari dan saring channel TV lokal Indonesia dan internasional berdasarkan negara, kategori, kualitas, dan bahasa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="src/style.css">
+<script>
+  // Database ada satu tingkat di atas folder web/ (sama di komputer dan di GitHub Pages).
+  window.NUSATV_CONFIG = Object.assign({ basisData: "..", proxy: null, kualitasAwal: "auto" }, window.NUSATV_CONFIG);
+  try { var u = JSON.parse(localStorage.getItem("nusatv.ukuran")); if (u) document.documentElement.dataset.ukuran = u; } catch (e) {}
+</script>
+<script src="src/layar.js"></script>
+<script src="src/config.js"></script>
+</head>
+<body data-halaman="channel">
+
+<header class="kepala">
+  <div class="kepala-kiri">
+    <a class="logo" href="index.html" aria-label="DEVIZCOMP TV CHANNEL — ke Beranda">
+      <svg width="192" height="44" viewBox="0 0 192 44" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DEVIZCOMP TV CHANNEL">
+        <path d="M 31.8 11.9 A 14 14 0 1 0 31.8 32.1" stroke="#FF5B36" stroke-width="8" stroke-linecap="butt"></path>
+        <circle cx="28.5" cy="22" r="4.6" fill="#FFFFFF"></circle>
+        <g transform="translate(50, 21) skewX(-9)"><text x="0" y="0" fill="#FFFFFF" font-size="19.5" font-weight="800" letter-spacing="0.9">DEVIZCOMP</text></g>
+        <g transform="translate(50, 33) skewX(-9)"><text x="0" y="0" fill="#A1A1AA" font-size="7.2" font-weight="600" letter-spacing="3.2">TV CHANNEL</text></g>
+        <line x1="50" y1="39" x2="170" y2="39" stroke="#FFFFFF" stroke-width="1.5"></line>
+        <line x1="170" y1="39" x2="184" y2="39" stroke="#FF5B36" stroke-width="1.5"></line>
+      </svg>
+    </a>
+    <nav class="navigasi" aria-label="Navigasi utama"></nav>
+  </div>
+  <div class="kepala-kanan"></div>
+</header>
+
+<main id="utama" style="padding:64px var(--tepi);gap:64px">
+  <!-- Baris judul -->
+  <div class="dir-judul">
+    <div class="kiri">
+      <h1 class="judul-hal" id="judulDir">Semua channel</h1>
+      <p class="teks2 angka" id="ringkasDir" style="font-size:.944rem">Memuat database channel…</p>
+    </div>
+    <div class="kanan">
+      <label class="sr" for="urutan">Urutkan channel</label>
+      <select id="urutan" class="pilihan">
+        <option value="populer">Urutkan: Terpopuler</option>
+        <option value="nomor">Urutkan: Nomor channel</option>
+        <option value="az">Urutkan: A sampai Z</option>
+      </select>
+      <div style="display:inline-flex;gap:20px" role="group" aria-label="Mode tampilan">
+        <button type="button" class="tombol-ikon" id="modeKisi" aria-pressed="true" aria-label="Tampilan kisi" title="Tampilan kisi"><i data-ikon="grid_view"></i></button>
+        <button type="button" class="tombol-ikon" id="modeDaftar" aria-pressed="false" aria-label="Tampilan daftar" title="Tampilan daftar"><i data-ikon="view_list"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="dua-kolom">
+    <!-- Rel saring kiri (lengket) -->
+    <aside class="panel rel-saring" aria-label="Saring channel" id="relSaring">
+      <div class="kepala-saring">
+        <h2 class="judul-hal">Saring</h2>
+        <button type="button" class="tombol-tautan" id="hapusSemua">Hapus semua</button>
+      </div>
+
+      <div class="grup" id="grupNegara">
+        <button type="button" class="grup-buka" id="bukaNegara" aria-expanded="true" aria-controls="isiNegara"><span>Negara</span><i data-ikon="expand_less"></i></button>
+        <div id="isiNegara" style="display:flex;flex-direction:column;gap:20px">
+          <label class="isian"><i data-ikon="search"></i><span class="sr">Cari negara</span><input type="search" id="cariNegaraRel" placeholder="Cari negara…" autocomplete="off"></label>
+          <div class="daftar-centang" id="daftarNegaraRel"><p class="ringkas">Memuat daftar negara…</p></div>
+          <button type="button" class="tombol-tautan" id="semuaNegara" style="padding:0;align-self:flex-start" aria-controls="daftarNegaraRel" hidden></button>
+        </div>
+      </div>
+
+      <div class="grup">
+        <h3>Kategori</h3>
+        <div class="daftar-centang" id="daftarKategori"><p class="ringkas">Memuat kategori…</p></div>
+        <button type="button" class="tombol-tautan" id="semuaKategori" style="padding:0;align-self:flex-start" aria-controls="daftarKategori" hidden></button>
+      </div>
+
+      <div class="grup">
+        <h3>Kualitas</h3>
+        <div class="pil-kualitas" role="group" aria-label="Kualitas siaran" id="pilKualitas">
+          <button type="button" class="chip" aria-pressed="false" data-q="SD" title="Di bawah 720p">SD</button>
+          <button type="button" class="chip" aria-pressed="false" data-q="HD" title="720p">HD</button>
+          <button type="button" class="chip" aria-pressed="false" data-q="FHD" title="1080p">FHD</button>
+          <button type="button" class="chip" aria-pressed="false" data-q="4K" title="2160p">4K</button>
+        </div>
+      </div>
+
+      <div class="grup">
+        <h3>Bahasa</h3>
+        <div class="daftar-centang" id="daftarBahasa"><p class="ringkas">Memuat bahasa…</p></div>
+        <button type="button" class="tombol-tautan" id="semuaBahasa" style="padding:0;align-self:flex-start" aria-controls="daftarBahasa" hidden></button>
+      </div>
+
+      <div class="grup" style="gap:14px">
+        <div class="baris-saklar">
+          <span id="labelBerfungsi" style="font-weight:600">Hanya channel yang berfungsi</span>
+          <button type="button" class="saklar" role="switch" aria-checked="true" id="saklarBerfungsi" aria-labelledby="labelBerfungsi" aria-describedby="ketBerfungsi"></button>
+        </div>
+        <p class="ringkas" id="ketBerfungsi">Sembunyikan siaran yang diacak atau mati</p>
+      </div>
+    </aside>
+
+    <!-- Hasil -->
+    <section class="hasil" aria-label="Hasil channel" id="hasilDir" style="scroll-margin-top:calc(var(--kepala) + 24px)">
+      <div class="hasil-kepala">
+        <div class="chip-aktif" id="chipAktif" role="group" aria-label="Saringan aktif"></div>
+        <span class="teks2 angka" id="jumlahHasil" role="status" aria-live="polite" style="font-size:.944rem"></span>
+      </div>
+
+      <div class="kisi tiga" id="kisiHasil" aria-busy="true">
+        <div class="kartu-kerangka kerangka"><div class="g"></div><div class="t"></div><div class="t"></div></div>
+        <div class="kartu-kerangka kerangka"><div class="g"></div><div class="t"></div><div class="t"></div></div>
+        <div class="kartu-kerangka kerangka"><div class="g"></div><div class="t"></div><div class="t"></div></div>
+        <div class="kartu-kerangka kerangka"><div class="g"></div><div class="t"></div><div class="t"></div></div>
+        <div class="kartu-kerangka kerangka"><div class="g"></div><div class="t"></div><div class="t"></div></div>
+        <div class="kartu-kerangka kerangka"><div class="g"></div><div class="t"></div><div class="t"></div></div>
+      </div>
+
+      <div class="paginasi-baris" id="barisHalaman" hidden>
+        <nav class="paginasi" aria-label="Halaman hasil" id="paginasi"></nav>
+        <button type="button" class="tombol tombol-kedua" id="muatLagi">Muat lebih banyak channel</button>
+      </div>
+
+      <div class="panel spanduk">
+        <div class="kiri"><i data-ikon="playlist_add"></i><p>Tidak menemukan channel? Tambahkan playlist M3U atau Xtream Anda sendiri</p></div>
+        <a class="tombol tombol-kedua" href="akun.html#playlist">Tambah playlist</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="kaki"></footer>
+
+<noscript><p style="padding:24px">NUSA TV membutuhkan JavaScript untuk menampilkan direktori channel.</p></noscript>
+<script src="src/app.js" type="module"></script>
+</body>
+</html>

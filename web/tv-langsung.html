@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="id" data-ukuran="normal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0B0B0F">
+<title>TV Langsung — NUSA TV</title>
+<meta name="description" content="Tonton siaran TV langsung dengan pemutar hemat kuota yang tetap bisa Full HD.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="src/style.css">
+<script>
+  window.NUSATV_CONFIG = Object.assign({ basisData: "..", proxy: null, kualitasAwal: "auto" }, window.NUSATV_CONFIG);
+  try { var u = JSON.parse(localStorage.getItem("nusatv.ukuran")); if (u) document.documentElement.dataset.ukuran = u; } catch (e) {}
+</script>
+<script src="src/layar.js"></script>
+<script src="src/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+</head>
+<body data-halaman="langsung">
+
+<header class="kepala">
+  <div class="kepala-kiri">
+    <a class="logo" href="index.html" aria-label="DEVIZCOMP TV CHANNEL — ke Beranda">
+      <svg width="192" height="44" viewBox="0 0 192 44" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DEVIZCOMP TV CHANNEL">
+        <path d="M 31.8 11.9 A 14 14 0 1 0 31.8 32.1" stroke="#FF5B36" stroke-width="8" stroke-linecap="butt"></path>
+        <circle cx="28.5" cy="22" r="4.6" fill="#FFFFFF"></circle>
+        <g transform="translate(50, 21) skewX(-9)"><text x="0" y="0" fill="#FFFFFF" font-size="19.5" font-weight="800" letter-spacing="0.9">DEVIZCOMP</text></g>
+        <g transform="translate(50, 33) skewX(-9)"><text x="0" y="0" fill="#A1A1AA" font-size="7.2" font-weight="600" letter-spacing="3.2">TV CHANNEL</text></g>
+        <line x1="50" y1="39" x2="170" y2="39" stroke="#FFFFFF" stroke-width="1.5"></line>
+        <line x1="170" y1="39" x2="184" y2="39" stroke="#FF5B36" stroke-width="1.5"></line>
+      </svg>
+    </a>
+    <nav class="navigasi" aria-label="Navigasi utama"></nav>
+  </div>
+  <div class="kepala-kanan"></div>
+</header>
+
+<main id="utama" style="gap:64px">
+  <section class="pemutar" id="pemutar" aria-label="Pemutar siaran langsung">
+    <div class="pemutar-latar" id="latar"></div>
+    <video id="video" playsinline preload="none" style="opacity:0"></video>
+    <div class="pemutar-tirai"></div>
+
+    <div class="info-kanal" id="infoKanal">
+      <span class="ubin-logo" id="infoLogo"></span>
+      <div class="teks">
+        <div class="nama"><span id="infoNama" class="potong">Memuat channel…</span>
+          <span class="pil-langsung kecil"><span class="titik kedip" aria-hidden="true"></span>LANGSUNG</span></div>
+        <span class="ket angka" id="infoKet">Menyiapkan pemutar</span>
+      </div>
+    </div>
+
+    <div class="status-pemutar" id="statusPemutar" role="status" aria-live="polite"></div>
+
+    <div class="kendali" id="kendali">
+      <div class="garis-waktu">
+        <div class="penggeser" id="penggeser" role="slider" tabindex="0" aria-label="Garis waktu siaran" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+          <div class="tersimpan" id="tersimpan" style="width:100%"></div>
+          <div class="terisi" id="terisi" style="width:100%"></div>
+          <span class="kenop" id="kenop" style="left:100%"></span>
+        </div>
+        <div class="waktu-siaran">
+          <span class="angka" id="teksTunda">Siaran langsung</span>
+          <span class="lencana">LANGSUNG</span>
+        </div>
+      </div>
+      <div class="baris-kendali">
+        <div class="kelompok kiri">
+          <button type="button" class="tombol-ikon" id="tPutar" aria-label="Putar" title="Putar / jeda (Spasi)"><i data-ikon="play"></i></button>
+          <button type="button" class="tombol-ikon" id="tMundur" aria-label="Mundur 30 detik" title="Mundur 30 detik"><i data-ikon="replay"></i></button>
+          <button type="button" class="tombol-ikon" id="tMaju" aria-label="Maju 30 detik" title="Maju 30 detik"><i data-ikon="forward"></i></button>
+          <button type="button" class="tombol-pil" id="tLangsung"><span class="titik-merah-kecil" aria-hidden="true"></span><span>Ke siaran langsung</span></button>
+          <div class="volume">
+            <button type="button" class="tombol-ikon" id="tSuara" aria-label="Matikan suara" title="Matikan suara (M)"><i data-ikon="volume_up"></i></button>
+            <label class="sr" for="volume">Volume</label>
+            <input type="range" id="volume" min="0" max="100" value="70" aria-label="Volume">
+          </div>
+        </div>
+        <div class="kelompok kanan">
+          <div class="ber-tooltip">
+            <span class="tooltip" role="tooltip">Teks terjemahan (C)</span>
+            <button type="button" class="tombol-ikon" id="tTeks" aria-label="Teks terjemahan" aria-pressed="false"><i data-ikon="cc"></i></button>
+          </div>
+          <button type="button" class="tombol-ikon" id="tAudio" aria-label="Jalur suara" title="Jalur suara"><i data-ikon="graphic_eq"></i></button>
+          <div class="wadah-pop">
+            <button type="button" class="tombol-pil" id="tKualitas" data-pop="popKualitas" aria-haspopup="menu" aria-expanded="false" title="Kualitas gambar">
+              <i data-ikon="hd" style="color:var(--live)"></i><span id="labelKualitas">Otomatis</span></button>
+            <div class="pop pop-menu menu-kualitas" id="popKualitas" role="menu" hidden></div>
+          </div>
+          <button type="button" class="tombol-ikon" id="tSumber" aria-label="Coba sumber lain" title="Coba sumber lain"><i data-ikon="refresh"></i></button>
+          <button type="button" class="tombol-ikon" id="tPip" aria-label="Gambar dalam gambar" title="Gambar dalam gambar"><i data-ikon="pip"></i></button>
+          <button type="button" class="tombol-ikon" id="tTeater" aria-label="Mode bioskop" title="Mode bioskop" aria-pressed="false"><i data-ikon="theater"></i></button>
+          <button type="button" class="tombol-ikon" id="tPenuh" aria-label="Layar penuh" title="Layar penuh (F)"><i data-ikon="fullscreen"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panduan" id="panduan" aria-labelledby="judulPanduan">
+    <h1 class="judul-hal" id="judulPanduan">Panduan TV Langsung</h1>
+    <div class="panel alat-panduan">
+      <div class="tab-hari" role="tablist" aria-label="Pilih hari" id="tabHari"></div>
+      <div class="saring-panduan">
+        <select id="pilihNegara" class="pilihan" aria-label="Saring negara"><option>Memuat negara…</option></select>
+        <select id="pilihGenre" class="pilihan" aria-label="Saring genre"><option value="">Semua genre</option></select>
+        <label class="isian"><i data-ikon="search"></i><span class="sr">Cari channel</span>
+          <input type="search" id="cariPanduan" placeholder="Cari channel atau kategori" autocomplete="off"></label>
+        <button type="button" class="tombol tombol-utama" id="tSekarang"><span class="titik" aria-hidden="true"></span><span>Sekarang</span></button>
+      </div>
+    </div>
+    <div class="epg" id="epg">
+      <div class="epg-kepala"><div class="kolom-kanal"><span>Channel</span><span>memuat…</span></div><div class="penggaris"></div></div>
+      <div class="epg-badan kerangka"><div class="epg-baris"></div><div class="epg-baris"></div><div class="epg-baris"></div></div>
+    </div>
+  </section>
+</main>
+
+<footer class="kaki"></footer>
+
+<noscript><p style="padding:24px">NUSA TV membutuhkan JavaScript agar bisa memutar siaran.</p></noscript>
+<script src="src/app.js" type="module"></script>
+</body>
+</html>
