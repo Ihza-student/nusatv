@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id" data-ukuran="normal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0B0B0F">
+<meta name="robots" content="noindex">
+<script>
+  // Halaman ini bisa tampil di alamat yang lebih dalam: arahkan tautan relatif ke folder web/.
+  (function () { var m = location.pathname.match(/^(.*\/web\/)/); if (m) document.write('<base href="' + m[1] + '">'); })();
+</script>
+<title>Halaman tidak ditemukan — NUSA TV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="src/style.css">
+<script>
+  // Database ada satu tingkat di atas folder web/ (sama di komputer dan di GitHub Pages).
+  window.NUSATV_CONFIG = Object.assign({ basisData: "..", proxy: null, kualitasAwal: "auto" }, window.NUSATV_CONFIG);
+  try { var u = JSON.parse(localStorage.getItem("nusatv.ukuran")); if (u) document.documentElement.dataset.ukuran = u; } catch (e) {}
+</script>
+<script src="src/layar.js"></script>
+<script src="src/config.js"></script>
+</head>
+<body data-halaman="hilang">
+
+<header class="kepala">
+  <div class="kepala-kiri">
+    <a class="logo" href="index.html" aria-label="DEVIZCOMP TV CHANNEL — ke Beranda">
+      <svg width="192" height="44" viewBox="0 0 192 44" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DEVIZCOMP TV CHANNEL">
+        <path d="M 31.8 11.9 A 14 14 0 1 0 31.8 32.1" stroke="#FF5B36" stroke-width="8" stroke-linecap="butt"></path>
+        <circle cx="28.5" cy="22" r="4.6" fill="#FFFFFF"></circle>
+        <g transform="translate(50, 21) skewX(-9)"><text x="0" y="0" fill="#FFFFFF" font-size="19.5" font-weight="800" letter-spacing="0.9">DEVIZCOMP</text></g>
+        <g transform="translate(50, 33) skewX(-9)"><text x="0" y="0" fill="#A1A1AA" font-size="7.2" font-weight="600" letter-spacing="3.2">TV CHANNEL</text></g>
+        <line x1="50" y1="39" x2="170" y2="39" stroke="#FFFFFF" stroke-width="1.5"></line>
+        <line x1="170" y1="39" x2="184" y2="39" stroke="#FF5B36" stroke-width="1.5"></line>
+      </svg>
+    </a>
+    <nav class="navigasi" aria-label="Navigasi utama"></nav>
+  </div>
+  <div class="kepala-kanan"></div>
+</header>
+
+<main id="utama" class="hilang">
+  <section class="panel" aria-labelledby="judulHilang">
+    <svg width="72" height="72" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <rect x="8" y="12" width="32" height="22" rx="3" stroke="#A1A1AA" stroke-width="2"></rect>
+      <path d="M18 40H30M24 34V40" stroke="#A1A1AA" stroke-width="2" stroke-linecap="round"></path>
+      <path d="M16 20L32 28M32 20L16 28" stroke="#E50914" stroke-width="2" stroke-linecap="round"></path>
+    </svg>
+    <p class="kode angka" aria-hidden="true">404</p>
+    <h1 id="judulHilang" class="judul-hal">Halaman tidak ditemukan</h1>
+    <p class="ringkas">Alamat yang Anda buka mungkin salah ketik, sudah dipindahkan, atau memang tidak ada. Silakan kembali ke Beranda untuk lanjut menonton.</p>
+    <div class="baris-aksi">
+      <a class="tombol tombol-utama" href="index.html"><i data-ikon="chevron_left"></i><span>Kembali ke Beranda</span></a>
+      <a class="tombol tombol-kedua" href="channel.html" style="font-weight:500">Lihat direktori channel</a>
+    </div>
+  </section>
+</main>
+
+<footer class="kaki"></footer>
+
+<noscript><p style="padding:24px">NUSA TV membutuhkan JavaScript agar bisa memutar siaran. <a href="index.html" style="color:#22D3EE">Kembali ke Beranda</a></p></noscript>
+<script src="src/app.js" type="module"></script>
+</body>
+</html>

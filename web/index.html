@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-ukuran="normal">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,64 +7,67 @@
 <meta name="theme-color" content="#0B0B0F">
 <title>NUSA TV — Siaran langsung lokal & dunia</title>
 <meta name="description" content="Nonton siaran TV lokal Indonesia dan internasional. Ringan, hemat kuota, gambar tetap jernih.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="src/style.css">
+<script>
+  // Database ada satu tingkat di atas folder web/ (sama di komputer dan di GitHub Pages).
+  window.NUSATV_CONFIG = Object.assign({ basisData: "..", proxy: null, kualitasAwal: "auto" }, window.NUSATV_CONFIG);
+  try { var u = JSON.parse(localStorage.getItem("nusatv.ukuran")); if (u) document.documentElement.dataset.ukuran = u; } catch (e) {}
+</script>
+<script src="src/layar.js"></script>
+<script src="src/config.js"></script>
 </head>
-<body>
+<body data-halaman="beranda">
 
-<header class="bar">
-  <a class="logo" href="./" aria-label="DEVIZCOMP TV CHANNEL">
-    <svg width="192" height="44" viewBox="0 0 192 44" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DEVIZCOMP TV CHANNEL">
-      <path d="M 31.8 11.9 A 14 14 0 1 0 31.8 32.1" stroke="#FF5B36" stroke-width="8" stroke-linecap="butt"></path>
-      <circle cx="28.5" cy="22" r="4.6" fill="#FFFFFF"></circle>
-      <g transform="translate(50, 21) skewX(-9)"><text x="0" y="0" fill="#FFFFFF" font-size="19.5" font-weight="800" letter-spacing="0.9">DEVIZCOMP</text></g>
-      <g transform="translate(50, 33) skewX(-9)"><text x="0" y="0" fill="#A1A1AA" font-size="7.2" font-weight="600" letter-spacing="3.2">TV CHANNEL</text></g>
-      <line x1="50" y1="39" x2="170" y2="39" stroke="#FFFFFF" stroke-width="1.5"></line>
-      <line x1="170" y1="39" x2="184" y2="39" stroke="#FF5B36" stroke-width="1.5"></line>
-    </svg>
-  </a>
-
-  <label class="cari">
-    <span class="sr">Cari channel</span>
-    <input id="cari" type="search" placeholder="Cari channel, misalnya: TVRI" autocomplete="off">
-  </label>
-
-  <label class="pilih">
-    <span class="sr">Pilih negara</span>
-    <select id="negara"></select>
-  </label>
-
-  <button id="tombolBesar" class="tombol" aria-pressed="false">Huruf lebih besar</button>
+<header class="kepala">
+  <div class="kepala-kiri">
+    <a class="logo" href="index.html" aria-label="DEVIZCOMP TV CHANNEL — ke Beranda">
+      <svg width="192" height="44" viewBox="0 0 192 44" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DEVIZCOMP TV CHANNEL">
+        <path d="M 31.8 11.9 A 14 14 0 1 0 31.8 32.1" stroke="#FF5B36" stroke-width="8" stroke-linecap="butt"></path>
+        <circle cx="28.5" cy="22" r="4.6" fill="#FFFFFF"></circle>
+        <g transform="translate(50, 21) skewX(-9)"><text x="0" y="0" fill="#FFFFFF" font-size="19.5" font-weight="800" letter-spacing="0.9">DEVIZCOMP</text></g>
+        <g transform="translate(50, 33) skewX(-9)"><text x="0" y="0" fill="#A1A1AA" font-size="7.2" font-weight="600" letter-spacing="3.2">TV CHANNEL</text></g>
+        <line x1="50" y1="39" x2="170" y2="39" stroke="#FFFFFF" stroke-width="1.5"></line>
+        <line x1="170" y1="39" x2="184" y2="39" stroke="#FF5B36" stroke-width="1.5"></line>
+      </svg>
+    </a>
+    <nav class="navigasi" aria-label="Navigasi utama"></nav>
+  </div>
+  <div class="kepala-kanan"></div>
 </header>
 
-<main>
-  <section class="panggung" id="panggung" hidden>
-    <video id="video" controls playsinline poster=""></video>
-    <div class="panggung-info">
-      <h1 id="judulMain">—</h1>
-      <p id="statusMain" class="status" role="status">Siap</p>
-      <div class="aksi">
-        <button id="sumberBerikutnya" class="tombol">Coba sumber lain</button>
-        <button id="tutup" class="tombol tombol-sunyi">Tutup pemutar</button>
-      </div>
+<main id="utama" style="gap:64px">
+  <section class="hero" id="hero" aria-label="Siaran langsung pilihan">
+    <div class="hero-latar"></div>
+    <div class="hero-tirai"></div>
+    <div class="hero-tirai-bawah"></div>
+    <div class="hero-isi kerangka" aria-hidden="true">
+      <div class="tulang" style="width:220px;height:44px"></div>
+      <div class="tulang" style="width:min(560px,80%);height:56px"></div>
+      <div class="tulang" style="width:min(420px,70%);height:20px"></div>
+      <div class="tulang" style="width:min(600px,85%);height:56px"></div>
     </div>
   </section>
 
-  <section>
-    <div class="judul-baris">
-      <h2 id="judulDaftar">Channel Indonesia</h2>
-      <p id="hitung" class="status">memuat…</p>
-    </div>
-    <ul id="daftar" class="kisi"></ul>
-    <p id="kosong" class="status" hidden>Tidak ada channel yang cocok. Coba kata lain.</p>
+  <section class="tepi" aria-label="Saring kategori">
+    <div class="baris-aksi" id="chipKategori" role="group" aria-label="Saring berdasarkan kategori"></div>
   </section>
+
+  <div class="tepi konten" id="baris">
+    <section class="baris"><div class="baris-kepala"><h2>Memuat channel…</h2></div><div class="kisi empat">
+      <div class="kartu-kerangka kerangka"><div class="g"></div><div class="t"></div><div class="t"></div></div>
+      <div class="kartu-kerangka kerangka"><div class="g"></div><div class="t"></div><div class="t"></div></div>
+      <div class="kartu-kerangka kerangka"><div class="g"></div><div class="t"></div><div class="t"></div></div>
+      <div class="kartu-kerangka kerangka"><div class="g"></div><div class="t"></div><div class="t"></div></div>
+    </div></section>
+  </div>
 </main>
 
-<footer class="kaki">
-  <p>Daftar channel dari <a href="https://github.com/iptv-org/iptv">iptv-org</a> — siaran publik / free-to-air.
-  Kalau ada channel yang tidak boleh ditayangkan, laporkan dan akan kami hapus.</p>
-</footer>
+<footer class="kaki"></footer>
 
-<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+<noscript><p style="padding:24px">NUSA TV membutuhkan JavaScript agar bisa memutar siaran.</p></noscript>
 <script src="src/app.js" type="module"></script>
 </body>
 </html>
