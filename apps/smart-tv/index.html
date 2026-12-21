@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="id" data-platform="smart-tv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0B0B0F">
+<title>NUSA TV — Smart TV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="src/tv.css">
+<script>
+  // Database ada dua tingkat di atas folder apps/smart-tv/ → ../../data/...
+  window.NUSATV_CONFIG = Object.assign({ basisData: "../..", proxy: null, kualitasAwal: "auto" }, window.NUSATV_CONFIG);
+</script>
+</head>
+<body>
+
+<!-- tv_01 · Layar pembuka -->
+<section id="splash" class="splash" aria-live="polite">
+  <div class="splash-logo" data-logo="besar"></div>
+  <p class="splash-nama">NUSA <b>TV</b></p>
+  <div class="splash-bilah"><span></span></div>
+  <p id="splashTeks" class="splash-teks">Memuat daftar channel…</p>
+  <div id="splashGalat" class="splash-galat" hidden>
+    <p class="splash-galat-judul">Daftar channel tidak dapat dimuat</p>
+    <p class="splash-galat-teks">Periksa sambungan internet TV Anda, lalu coba lagi.</p>
+    <button type="button" class="tombol tombol-utama" data-f data-k="splash:ulang" data-aksi="mulaiUlang">Coba lagi</button>
+  </div>
+</section>
+
+<div id="aplikasi" class="aplikasi" hidden>
+  <!-- Menu samping -->
+  <nav class="rel" data-zona="rel" aria-label="Menu utama">
+    <div class="rel-logo" data-logo="kecil"></div>
+    <div class="rel-menu">
+      <button type="button" class="rel-item" data-f data-k="rel:beranda" data-aksi="ke" data-layar="beranda" data-akar="1"><span data-ikon="home"></span><span>Beranda</span></button>
+      <button type="button" class="rel-item" data-f data-k="rel:cari" data-aksi="ke" data-layar="cari" data-akar="1"><span data-ikon="search"></span><span>Cari</span></button>
+      <button type="button" class="rel-item" data-f data-k="rel:negara" data-aksi="ke" data-layar="negara" data-akar="1"><span data-ikon="globe"></span><span>Negara</span></button>
+      <button type="button" class="rel-item" data-f data-k="rel:kategori" data-aksi="ke" data-layar="kategori" data-akar="1"><span data-ikon="grid"></span><span>Kategori</span></button>
+      <button type="button" class="rel-item" data-f data-k="rel:saya" data-aksi="ke" data-layar="saya" data-akar="1"><span data-ikon="heart"></span><span>Daftar Saya</span></button>
+      <button type="button" class="rel-item" data-f data-k="rel:riwayat" data-aksi="ke" data-layar="riwayat" data-akar="1"><span data-ikon="history"></span><span>Riwayat</span></button>
+      <button type="button" class="rel-item" data-f data-k="rel:orangtua" data-aksi="ke" data-layar="orangtua" data-akar="1"><span data-ikon="shield"></span><span>Orang Tua</span></button>
+      <button type="button" class="rel-item" data-f data-k="rel:pengaturan" data-aksi="ke" data-layar="pengaturan" data-akar="1"><span data-ikon="sliders"></span><span>Pengaturan</span></button>
+    </div>
+    <div class="petunjuk" aria-hidden="true">
+      <span><kbd>◀ ▲ ▼ ▶</kbd> Pindah</span>
+      <span><kbd>OK</kbd> Pilih</span>
+      <span><kbd>Kembali</kbd> Kembali</span>
+    </div>
+    <button type="button" class="rel-item rel-keluar" data-f data-k="rel:keluar" data-aksi="keluar"><span data-ikon="exit"></span><span>Keluar</span></button>
+  </nav>
+
+  <main class="utama" data-zona="isi">
+    <header class="atas">
+      <div class="atas-judul">
+        <p id="judulKecil" class="atas-kecil">NUSA TV</p>
+        <h1 id="judulLayar">Beranda</h1>
+      </div>
+      <div class="atas-kanan">
+        <span id="tandaOrtu" class="tanda-ortu" hidden><span data-ikon="shield"></span>Kunci orang tua aktif</span>
+        <button type="button" id="tombolNegara" class="chip-negara" data-f data-k="atas:negara" data-aksi="ke" data-layar="negara" data-akar="1"><span data-ikon="globe"></span><span id="namaNegaraAtas">Indonesia</span></button>
+        <span id="jam" class="jam">--.--</span>
+      </div>
+    </header>
+    <div id="isi" class="isi" data-gulir="y">
+      <div id="layar" class="layar"></div>
+    </div>
+  </main>
+</div>
+
+<!-- tv_08 · tv_09 · tv_10 · Pemutar layar penuh -->
+<section id="pemutar" class="pemutar" hidden aria-label="Pemutar siaran">
+  <video id="video" playsinline></video>
+
+  <div id="pStatus" class="p-status" role="status">
+    <span class="p-putaran" aria-hidden="true"></span>
+    <p id="pStatusTeks">Menghubungkan…</p>
+  </div>
+
+  <div id="pLapis" class="p-lapis">
+    <div class="p-atas">
+      <div id="pLogo" class="p-logo"></div>
+      <div class="p-info">
+        <p class="p-lencana"><span class="lencana-langsung"><i></i>LANGSUNG</span><span id="pDewasa" class="lencana lencana-dewasa" hidden>18+</span></p>
+        <h2 id="pNama">—</h2>
+        <p id="pMeta" class="p-meta">—</p>
+      </div>
+      <div class="p-kanan">
+        <span id="pJam" class="jam">--.--</span>
+        <span id="pKualitas" class="p-kualitas">Otomatis</span>
+      </div>
+    </div>
+    <div class="p-bawah">
+      <p class="p-petunjuk"><kbd>▲ ▼</kbd> Ganti channel saat kontrol tersembunyi · <kbd>Kembali</kbd> Tutup pemutar</p>
+      <div class="p-kontrol">
+        <button type="button" class="p-tombol" data-f data-k="p:sebelum" data-aksi="pSebelum"><span data-ikon="prev"></span><span>Sebelumnya</span></button>
+        <button type="button" class="p-tombol p-tombol-utama" data-f data-k="p:putar" data-aksi="pJeda" id="pTombolJeda"><span data-ikon="pause"></span><span>Jeda</span></button>
+        <button type="button" class="p-tombol" data-f data-k="p:berikut" data-aksi="pBerikut"><span data-ikon="next"></span><span>Berikutnya</span></button>
+        <button type="button" class="p-tombol" data-f data-k="p:sumber" data-aksi="pSumber"><span data-ikon="swap"></span><span id="pSumberLabel">Sumber 1/1</span></button>
+        <button type="button" class="p-tombol" data-f data-k="p:kualitas" data-aksi="pKualitas"><span data-ikon="hd"></span><span>Kualitas</span></button>
+        <button type="button" class="p-tombol" data-f data-k="p:favorit" data-aksi="pFavorit" id="pTombolFavorit"><span data-ikon="heart"></span><span>Daftar Saya</span></button>
+        <button type="button" class="p-tombol" data-f data-k="p:daftar" data-aksi="pPanel"><span data-ikon="list"></span><span>Channel</span></button>
+        <button type="button" class="p-tombol" data-f data-k="p:info" data-aksi="pInfo"><span data-ikon="info"></span><span>Info</span></button>
+      </div>
+    </div>
+  </div>
+
+  <aside id="pPanel" class="p-panel" hidden aria-label="Daftar channel">
+    <h2>Daftar channel</h2>
+    <p id="pPanelSub" class="p-panel-sub"></p>
+    <div id="pPanelIsi" class="p-panel-isi" data-gulir="y"></div>
+  </aside>
+
+  <div id="pGalat" class="p-galat" hidden role="alert">
+    <div class="ikon-dialog merah"><span data-ikon="alert"></span></div>
+    <h2>Siaran tidak dapat diputar</h2>
+    <p id="pGalatTeks" class="dialog-teks">Semua sumber siaran untuk channel ini sudah dicoba.</p>
+    <div class="dialog-tombol">
+      <button type="button" class="tombol tombol-utama" data-f data-k="g:ulang" data-aksi="pUlang"><span data-ikon="refresh"></span>Coba lagi</button>
+      <button type="button" class="tombol" data-f data-k="g:berikut" data-aksi="pBerikut"><span data-ikon="next"></span>Channel berikutnya</button>
+      <button type="button" class="tombol" data-f data-k="g:tutup" data-aksi="pTutup"><span data-ikon="back"></span>Kembali</button>
+    </div>
+  </div>
+</section>
+
+<!-- tv_15 · Dialog (PIN, konfirmasi, pilihan) -->
+<div id="dialog" class="dialog-latar" hidden>
+  <div id="dialogIsi" class="dialog" role="dialog" aria-modal="true"></div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+<script src="src/tv.js"></script>
+</body>
+</html>

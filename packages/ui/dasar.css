@@ -1,0 +1,47 @@
+/* Dasar tampilan bersama: web, Smart TV, Android, desktop.
+   Nilai warna dan ukuran datang dari database (data/schema/tema.json)
+   lewat packages/core/tema.js. Yang di sini hanya cadangan kalau
+   database belum sempat dimuat. Tema WAJIB gelap. */
+
+:root{
+  color-scheme: dark;
+  --bg:#0B0B0F; --surface:#16161C; --elevated:#1F1F28;
+  --primary:#E50914; --live:#22D3EE; --success:#22C55E; --warning:#F59E0B;
+  --outline:#303036; --teks:#FFFFFF; --teks2:#A1A1AA; --merek-c:#FF5B36;
+  --r-sm:4px; --r:6px; --r-md:8px; --r-lg:12px;
+  --huruf:Inter,"Segoe UI",system-ui,sans-serif;
+  --body:18px; --body-besar:22px;
+  --sentuh:56px; --sentuh-besar:64px;
+  --kolom-min:230px; --padding:24px; --fokus-tebal:3px;
+}
+
+/* Mode huruf besar untuk mata yang sudah lelah. */
+html[data-besar="1"]{ --body:var(--body-besar); --sentuh:var(--sentuh-besar); }
+
+*{box-sizing:border-box}
+html,body{margin:0;background:#0B0B0F;background:var(--bg,#0B0B0F);color:#FFFFFF;color:var(--teks,#FFFFFF)}
+body{font:var(--body)/1.55 var(--huruf);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:var(--fokus-tebal) solid var(--live);outline-offset:2px}
+
+.tombol{min-height:var(--sentuh);padding:0 20px;font:inherit;font-weight:600;color:#fff;
+  background:var(--primary);border:0;border-radius:var(--r);cursor:pointer}
+.tombol:hover{filter:brightness(1.1)}
+.tombol-sunyi{background:var(--elevated);border:1px solid var(--outline)}
+
+.kisi{list-style:none;margin:0;padding:0;display:grid;gap:16px;
+  grid-template-columns:repeat(auto-fill,minmax(var(--kolom-min),1fr))}
+.kartu{display:flex;flex-direction:column;gap:10px;width:100%;min-height:var(--sentuh);
+  padding:14px;text-align:left;font:inherit;color:var(--teks);cursor:pointer;
+  background:var(--surface);border:1px solid var(--outline);border-radius:var(--r-md)}
+.kartu:hover{background:var(--elevated)}
+.kartu img{width:100%;height:84px;object-fit:contain;background:#000;border-radius:var(--r-sm)}
+.kartu .nama{font-weight:600;line-height:1.3}
+.kartu .meta{color:var(--teks2);font-size:.82em}
+
+.status{color:var(--teks2);margin:0;font-size:.85em}
+
+@media (prefers-reduced-motion:no-preference){ .kartu{transition:background 120ms ease-out} }

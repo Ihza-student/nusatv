@@ -29,7 +29,22 @@ html[data-kontras="tinggi"]{ --teks2:#D4D4D8; --outline:#52525B; --outline-kuat:
 *,*::before,*::after{ box-sizing:border-box; }
 html{ font-size:var(--body); background:var(--bg); -webkit-text-size-adjust:100%; }
 body{ margin:0; font-family:var(--huruf); color:var(--teks); background:var(--bg);
-  line-height:1.556; -webkit-font-smoothing:antialiased; min-height:100vh; display:flex; flex-direction:column; }
+  line-height:1.556; -webkit-font-smoothing:antialiased; min-height:calc(100vh / var(--skala, 1)); display:flex; flex-direction:column;
+  touch-action:manipulation; overflow-x:hidden; }
+/* ---------- Ukuran tetap (src/layar.js) ----------
+   html.kanvas = PC >= 1280 px dan Smart TV: halaman digambar selebar desain 1440 px lalu
+   diperbesar merata (zoom = lebar layar / 1440). Aturan di bawah mengunci tampilan desain 1440 px
+   supaya tidak ada yang berubah antara layar 1280, 1536, 1920 atau 4K. */
+html.kanvas .saklar-mini{ display:none !important; }
+html.kanvas .kepala .pil-kepala{ padding:0 12px; }
+html.kanvas .kotak-cari input{ width:7rem; }
+html.kanvas .kepala{ flex-wrap:nowrap; }
+html.kanvas .kepala-kanan{ flex-wrap:nowrap; }
+html.kanvas .hero-logo{ width:480px; }
+html.tv{ --tepi:80px; }
+html.tv :focus-visible, html.tv a:focus, html.tv button:focus{ outline:4px solid var(--live); outline-offset:3px; }
+.pesan-berkas{ background:var(--primary); color:#fff; padding:16px var(--tepi); font-size:1rem; line-height:1.5; }
+.pesan-berkas code{ background:rgba(0,0,0,.25); padding:2px 6px; border-radius:var(--r-sm); }
 ::selection{ background:var(--primary); color:#fff; }
 img{ display:block; max-width:100%; }
 a{ color:inherit; text-decoration:none; }
@@ -139,7 +154,7 @@ input[type="search"]::-webkit-search-cancel-button{ display:none; }
   padding:0 var(--tepi); display:flex; align-items:center; justify-content:space-between; gap:16px; }
 .kepala-kiri{ display:flex; align-items:center; gap:12px; min-width:0; }
 .logo{ display:flex; align-items:center; flex:0 0 auto; border-radius:var(--r); padding:4px 0; }
-.logo svg{ height:44px; width:auto; display:block; font-family:Inter, "Segoe UI", system-ui, sans-serif; }
+.logo svg{ height:64px; width:64px; display:block; font-family:Inter, "Segoe UI", system-ui, sans-serif; }
 .navigasi{ display:none; align-items:center; gap:10px; }
 .navigasi a{ height:var(--kepala); display:inline-flex; align-items:center; padding:0 4px; border-bottom:2px solid transparent;
   color:var(--teks2); font-size:1rem; font-weight:500; white-space:nowrap; transition:color var(--cepat); }
@@ -357,8 +372,8 @@ main{ flex:1; display:flex; flex-direction:column; }
 /* ---------- Pemutar (TV Langsung) ---------- */
 .pemutar{ position:relative; width:100%; height:520px; background:#000; overflow:hidden; border-bottom:1px solid var(--outline); }
 @media (min-width:1024px){ .pemutar{ height:600px; } }
-.pemutar.teater{ height:calc(100vh - var(--kepala)); }
-.pemutar:fullscreen{ height:100vh; }
+.pemutar.teater{ height:calc(100vh / var(--skala, 1) - var(--kepala)); }
+.pemutar:fullscreen{ height:calc(100vh / var(--skala, 1)); }
 .pemutar video{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:#000; }
 .pemutar-latar{ position:absolute; inset:0; background:radial-gradient(ellipse at 60% 40%, hsl(var(--hue,200) 35% 18%), var(--bg) 70%); }
 .pemutar-latar img{ position:absolute; left:50%; top:42%; transform:translate(-50%,-50%); max-width:30%; max-height:40%; object-fit:contain; opacity:.5; }
@@ -474,7 +489,7 @@ main{ flex:1; display:flex; flex-direction:column; }
 .dua-kolom{ display:flex; flex-direction:column; align-items:flex-start; gap:48px; }
 @media (min-width:1024px){ .dua-kolom{ flex-direction:row; } }
 .rel-saring{ width:100%; flex:0 0 auto; padding:24px; display:flex; flex-direction:column; gap:32px; border-radius:var(--r); }
-@media (min-width:1024px){ .rel-saring{ width:280px; position:sticky; top:calc(var(--kepala) + 24px); max-height:calc(100vh - var(--kepala) - 48px); overflow:auto; scrollbar-width:thin; } }
+@media (min-width:1024px){ .rel-saring{ width:280px; position:sticky; top:calc(var(--kepala) + 24px); max-height:calc(100vh / var(--skala, 1) - var(--kepala) - 48px); overflow:auto; scrollbar-width:thin; } }
 .rel-saring .kepala-saring{ display:flex; align-items:center; justify-content:space-between; gap:16px; padding-bottom:20px; border-bottom:1px solid var(--outline); }
 .rel-saring .kepala-saring .tombol-tautan{ white-space:nowrap; padding:0 4px; }
 .grup{ display:flex; flex-direction:column; gap:20px; padding-bottom:24px; border-bottom:1px solid var(--outline); }
@@ -559,6 +574,7 @@ main{ flex:1; display:flex; flex-direction:column; }
 .urutan li .panah-urut{ display:flex; flex-direction:column; gap:2px; }
 .urutan li .kanan .panah-urut button{ width:36px; height:30px; }
 .urutan li .kanan{ display:flex; align-items:center; gap:8px; flex:0 0 auto; font-size:.944rem; }
+.urutan li .kanan button{ width:40px; height:40px; border-radius:var(--r); color:var(--teks2); display:inline-flex; align-items:center; justify-content:center; }
 .urutan li .kanan button:hover{ background:var(--hover); color:var(--teks); }
 .baris-saklar{ display:flex; align-items:center; justify-content:space-between; gap:20px; }
 .baris-saklar.garis-atas{ padding-top:20px; border-top:1px solid var(--outline); }
@@ -580,8 +596,8 @@ main{ flex:1; display:flex; flex-direction:column; }
 .kartu-langkah{ padding:28px; display:flex; flex-direction:column; justify-content:space-between; gap:32px; scroll-margin-top:24px; }
 .kartu-langkah > div:first-child,.kartu-langkah > form{ display:flex; flex-direction:column; gap:24px; }
 .langkah-label{ display:flex; align-items:center; justify-content:space-between; gap:16px; color:var(--live); font-weight:600; }
-.langkah-label .logo-kecil{ background:var(--bg); border-radius:var(--r); padding:4px 10px; }
-.langkah-label .logo-kecil svg{ height:44px; width:auto; display:block; font-family:Inter, "Segoe UI", system-ui, sans-serif; }
+.langkah-label .logo-kecil{ background:var(--bg); border-radius:var(--r-md); padding:0; }
+.langkah-label .logo-kecil svg{ height:64px; width:64px; display:block; font-family:Inter, "Segoe UI", system-ui, sans-serif; }
 .atau{ display:flex; align-items:center; gap:16px; color:var(--teks2); font-size:.944rem; }
 .atau::before,.atau::after{ content:""; flex:1; height:1px; background:var(--outline); }
 .baris-ingat{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; }
@@ -614,7 +630,7 @@ main{ flex:1; display:flex; flex-direction:column; }
 .tulang{ background:var(--outline); border-radius:var(--r-sm); }
 
 /* ---------- Dialog & toast ---------- */
-dialog{ background:var(--surface); color:var(--teks); border:1px solid var(--outline); border-radius:var(--r-md); padding:0; width:min(560px, calc(100vw - 32px)); max-height:calc(100vh - 48px); }
+dialog{ background:var(--surface); color:var(--teks); border:1px solid var(--outline); border-radius:var(--r-md); padding:0; width:min(560px, calc(100vw - 32px)); max-height:calc(100vh / var(--skala, 1) - 48px); }
 dialog::backdrop{ background:rgba(11,11,15,.8); }
 .dialog-isi{ padding:28px; display:flex; flex-direction:column; gap:24px; }
 .dialog-kepala{ display:flex; align-items:flex-start; justify-content:space-between; gap:16px; }
@@ -667,7 +683,7 @@ dialog::backdrop{ background:rgba(11,11,15,.8); }
 .contoh-huruf .besar{ font-size:1.333rem; line-height:1.33; font-weight:700; }
 
 /* Dialog pilih kategori */
-.pilih-kategori{ display:flex; flex-wrap:wrap; gap:16px; max-height:50vh; overflow:auto; padding:2px; }
+.pilih-kategori{ display:flex; flex-wrap:wrap; gap:16px; max-height:calc(50vh / var(--skala, 1)); overflow:auto; padding:2px; }
 
 /* Bantuan */
 .daftar-tanya{ display:flex; flex-direction:column; gap:16px; }
@@ -722,3 +738,34 @@ html[data-ukuran="normal"] .kartu-langkah .segmen[role="tablist"] button{ flex:1
 .hilang .panel{ width:min(560px,100%); padding:40px 28px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:20px; }
 .hilang .kode{ font-size:3.111rem; line-height:1.1; font-weight:800; letter-spacing:-.02em; color:var(--merek-c); }
 .hilang .baris-aksi{ justify-content:center; }
+
+/* ---------- HP & tablet: lebar penuh, tidak ada yang menumpuk ---------- */
+@media (max-width:1023px){
+  /* tablet: tombol "Huruf lebih besar" cukup ikon (tulisannya ada di menu) */
+  [data-saklar-huruf] .label{ display:none !important; }
+}
+@media (max-width:639px){
+  .kepala{ gap:8px; }
+  .logo svg{ height:56px; width:56px; }
+  html[data-ukuran="besar"] .logo svg,html[data-ukuran="ekstra"] .logo svg{ height:52px; width:52px; }
+  .kepala-kanan{ gap:4px; }
+  .pil-profil .ikon-kecil{ display:none; }
+  .kepala .pil-profil{ width:var(--sentuh); padding:0 !important; justify-content:center; }
+  /* kotak cari terbuka = bilah selebar layar di atas kepala */
+  .kotak-cari:not([hidden]){ position:fixed; z-index:45; left:var(--tepi); right:var(--tepi); top:calc((var(--kepala) - var(--sentuh)) / 2); }
+  .kotak-cari input{ width:auto !important; flex:1; min-width:0; }
+  .pop-saran{ position:fixed; left:var(--tepi); right:var(--tepi); top:calc(var(--kepala) + 4px); width:auto !important; }
+  .pop-negara,.pop-menu,.pop-teks{ max-width:calc(100vw - 2 * var(--tepi)); }
+  .pemutar{ height:460px; }
+  .hero h1{ overflow-wrap:anywhere; }
+}
+/* Hero di HP: isi mengalir (tidak terpotong), tinggi mengikuti isi */
+@media (max-width:767px){
+  .hero{ min-height:0; }
+  .hero-isi{ position:relative; inset:auto; padding:48px var(--tepi) 56px; }
+  .hero-logo{ right:-10%; top:28%; width:70%; opacity:.35; }
+}
+/* Pemutar di layar sempit: kartu pesan di tengah tidak boleh tertimpa kartu info channel */
+@media (max-width:1023px){
+  .pemutar:has(.status-pemutar .kartu-status) .info-kanal{ opacity:0; pointer-events:none; }
+}

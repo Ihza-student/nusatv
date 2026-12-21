@@ -31,14 +31,33 @@ jobs:
 
       - name: Susun folder publikasi
         run: |
-          mkdir -p _situs
-          cp -r web/* _situs/
+          mkdir -p _situs/web _situs/apps
+          # Aplikasi web membaca database lewat "../data".
+          cp -r web/* _situs/web/
           cp -r data _situs/data
+          # Aplikasi Smart TV membaca database lewat "../../data".
+          mkdir -p _situs/apps/smart-tv
+          cp -r apps/smart-tv/index.html apps/smart-tv/src _situs/apps/smart-tv/
+          # Buang sisa kerja Craft Anything supaya tidak ikut terbit.
+          rm -rf _situs/web/shots _situs/web/capture _situs/web/inbox _situs/web/checks \
+                 _situs/web/__pycache__ _situs/web/build-activity.log _situs/web/main.py \
+                 _situs/web/feed.json _situs/web/usage.json _situs/web/craft.json \
+                 _situs/web/mechanics.json _situs/web/MECHANICS.md _situs/web/agent-session.jsonl
+          # Akar situs mengarahkan ke aplikasi web.
+          cat > _situs/index.html <<'HTML'
+          <!doctype html><html lang="id"><head><meta charset="utf-8">
+          <meta name="color-scheme" content="dark"><meta http-equiv="refresh" content="0; url=web/">
+          <title>NUSA TV</title><style>html,body{background:#0B0B0F;color:#fff;font-family:Inter,system-ui,sans-serif;margin:0;padding:40px}</style>
+          </head><body><p>Membuka NUSA TV... <a href="web/" style="color:#22D3EE">klik di sini</a> kalau tidak berpindah.</p></body></html>
+          HTML
           test -f _situs/index.html
+          test -f _situs/web/index.html
+          test -f _situs/web/src/inti.js
+          test -f _situs/apps/smart-tv/index.html
           test -f _situs/data/channels/index.json
+          test -f _situs/data/schema/tema.json
 
       - uses: actions/configure-pages@v5
-
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _situs
