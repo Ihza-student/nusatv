@@ -33,9 +33,8 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - name: Siapkan Android SDK
-        uses: android-actions/setup-android@v3
-
+      # Runner ubuntu-latest sudah menyertakan Android SDK + lisensi terkonfirmasi.
+      # (Langkah android-actions/setup-android tidak dipakai karena paket 'tools' sudah dihapus Google.)
       - name: Ambil database channel dari iptv-org
         run: node tools/fetch-channels.mjs
 
