@@ -1,0 +1,13 @@
+{
+  "appId": "id.devizcomp.nusatv",
+  "appName": "NUSA TV",
+  "webDir": "www",
+  "backgroundColor": "#0B0B0F",
+  "android": {
+    "allowMixedContent": true,
+    "backgroundColor": "#0B0B0F"
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

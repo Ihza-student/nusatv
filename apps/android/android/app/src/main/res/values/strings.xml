@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">NUSA TV</string>
+    <string name="title_activity_main">NUSA TV</string>
+    <string name="package_name">id.devizcomp.nusatv</string>
+    <string name="custom_url_scheme">id.devizcomp.nusatv</string>
+</resources>

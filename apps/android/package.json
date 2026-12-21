@@ -1,0 +1,19 @@
+{
+  "name": "nusatv-android",
+  "private": true,
+  "version": "1.0.0",
+  "description": "NUSA TV untuk Android - dibungkus Capacitor dari aplikasi web yang sama",
+  "scripts": {
+    "siapkan": "node scripts/siapkan-www.mjs",
+    "tambah": "node scripts/siapkan-www.mjs && cap add android",
+    "sync": "node scripts/siapkan-www.mjs && cap sync android",
+    "buka": "cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.6.0",
+    "@capacitor/core": "^7.6.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.6.0"
+  }
+}
