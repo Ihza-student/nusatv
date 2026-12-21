@@ -1,0 +1,33 @@
+{
+  "versi": 2,
+  "nama": "NUSA TV — Devizcomp Dark",
+  "wajibGelap": true,
+  "catatan": "Sumber tunggal warna & ukuran untuk web, Smart TV, Android, dan desktop. Diambil dari design system Stitch di folder design/. Jangan membuat varian terang.",
+  "warna": {
+    "bg": "#0B0B0F",
+    "surface": "#16161C",
+    "elevated": "#1F1F28",
+    "primary": "#E50914",
+    "live": "#22D3EE",
+    "success": "#22C55E",
+    "warning": "#F59E0B",
+    "outline": "#303036",
+    "teks": "#FFFFFF",
+    "teks2": "#A1A1AA",
+    "merekC": "#FF5B36"
+  },
+  "radius": { "sm": "4px", "md": "8px", "lg": "12px", "default": "6px" },
+  "huruf": {
+    "keluarga": "Inter, 'Segoe UI', system-ui, sans-serif",
+    "normal": "18px",
+    "besar": "22px",
+    "tv": "28px"
+  },
+  "sentuh": { "normal": "56px", "besar": "64px", "tv": "72px" },
+  "platform": {
+    "web": { "kolomMin": "230px", "padding": "24px" },
+    "smart-tv": { "kolomMin": "320px", "padding": "48px", "fokusTebal": "4px" },
+    "android": { "kolomMin": "160px", "padding": "16px" },
+    "desktop": { "kolomMin": "230px", "padding": "24px" }
+  }
+}

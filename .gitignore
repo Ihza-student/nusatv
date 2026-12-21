@@ -8,6 +8,20 @@ design/brand/**/*.zip
 # Data channel dibuat ulang otomatis oleh tools/fetch-channels.mjs
 data/channels/
 
+# Sisa kerja Craft Anything (bukan bagian aplikasi)
+**/shots/
+**/capture/
+**/inbox/
+**/checks/
+**/__pycache__/
+*.cany/
+**/investigation.cany/
+apps/**/main.py
+web/main.py
+web/feed.json
+web/usage.json
+web/craft.json
+
 node_modules/
 dist/
 .DS_Store
