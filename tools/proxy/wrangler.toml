@@ -1,0 +1,11 @@
+name = "nusatv-relay"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# Semua pengaturan bisa diubah dari sini lalu jalankan `wrangler deploy` lagi.
+[vars]
+SEGMENT_TTL = "300"
+# Isi daftar host sumber yang boleh dihubungi kalau ingin membatasi relay, contoh:
+# ALLOW_HOSTS = "contoh.tv,stream.contoh.id"
+ALLOW_HOSTS = ""
+# REFERER = "https://situs-resmi-sumber.example/"
