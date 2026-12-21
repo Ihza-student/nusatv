@@ -5,6 +5,9 @@ design/web/preview-png-v6-logo/
 design/brand/**/*.ttf
 design/brand/**/*.zip
 
+# Hasil rakitan lokal (APK tersedia di GitHub Actions / Releases)
+rilis/
+
 # Data channel dibuat ulang otomatis oleh tools/fetch-channels.mjs
 data/channels/
 

@@ -203,7 +203,7 @@ const NAMA_KATEGORI = {
   religious: "Religi", entertainment: "Hiburan", lifestyle: "Gaya hidup", culture: "Budaya", education: "Edukasi",
   legislative: "Parlemen", interactive: "Interaktif", business: "Bisnis", cooking: "Kuliner", family: "Keluarga",
   animation: "Animasi", auto: "Otomotif", classic: "Klasik", comedy: "Komedi", outdoor: "Alam terbuka", relax: "Santai",
-  science: "Sains", series: "Serial", shop: "Belanja", travel: "Wisata", weather: "Cuaca", xxx: "Dewasa", public: "Publik",
+  science: "Sains", series: "Serial", shop: "Belanja", travel: "Wisata", weather: "Cuaca", xxx: "Dewasa", public: "Publik", woman: "Wanita",
   undefined: "Lainnya",
 };
 export function namaKategori(k) {

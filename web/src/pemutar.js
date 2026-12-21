@@ -1,4 +1,4 @@
-// Pemutar HLS: hemat kuota tapi tetap bisa Full HD, dan pindah sumber otomatis.
+// Pemutar HLS: ringan untuk siaran langsung, hemat kuota tapi tetap bisa Full HD, dan pindah sumber otomatis.
 //  - startLevel -1          : mulai dari perkiraan bandwidth, naik sendiri kalau jaringan kuat
 //  - capLevelToPlayerSize   : tidak mengunduh resolusi lebih besar dari kotak video
 //  - maxBufferLength 20     : tidak menimbun data yang belum tentu ditonton
@@ -8,18 +8,68 @@ import { lewatProxy, simpan, pindahOtomatis, urutanSumber, playlistSaya, konfigu
 
 const BATAS_WAKTU = 12000;
 
-export const OPSI_HLS = {
-  startLevel: -1,
-  capLevelToPlayerSize: true,
-  maxBufferLength: 20,
-  maxMaxBufferLength: 40,
-  backBufferLength: 30,
-  lowLatencyMode: false,
-  manifestLoadingTimeOut: 10000,
-  manifestLoadingMaxRetry: 1,
-  levelLoadingTimeOut: 10000,
-  fragLoadingTimeOut: 20000,
-};
+/* ---------- Setelan ringan untuk siaran langsung ----------
+   Tiga wajib (permintaan): startLevel -1, capLevelToPlayerSize true, maxBufferLength 20.
+   Sisanya membuat pemutar tidak berat saat sinyal susah:
+   - jarak aman 4 potongan dari titik siaran (tidak ngejar "paling live" yang gampang macet)
+   - naik kualitas pelan-pelan, turun cepat; mulai dari perkiraan bandwidth yang rendah
+   - memori kecil (buffer belakang 10 dtk, batas 30 MB; TV 20 MB) supaya TV/HP tidak tersendat
+   - HP & TV tidak mengikuti kerapatan piksel layar (tidak memilih 1080p untuk layar HP kecil)
+   - galat jaringan sesaat dicoba ulang di sumber yang sama dulu, tidak langsung ganti sumber */
+const kelas = document.documentElement.classList;
+export const PLATFORM = kelas.contains("tv") ? "tv" : kelas.contains("kanvas") ? "pc" : "hp";
+
+/** Perkiraan kondisi jaringan dari browser (Chrome/Android/TV Chromium). */
+export function jaringanLemah() {
+  const c = navigator.connection || {};
+  if (c.saveData) return true;
+  if (/^(slow-2g|2g|3g)$/.test(c.effectiveType || "")) return true;
+  return typeof c.downlink === "number" && c.downlink > 0 && c.downlink < 1.5;
+}
+
+export function opsiHls() {
+  const lemah = jaringanLemah();
+  const o = {
+    // --- wajib ---
+    startLevel: -1,
+    capLevelToPlayerSize: true,
+    maxBufferLength: 20,
+    // --- siaran langsung stabil ---
+    lowLatencyMode: false,
+    liveSyncDurationCount: lemah ? 5 : 4,
+    liveMaxLatencyDurationCount: 12,
+    maxLiveSyncPlaybackRate: 1,
+    // --- memori ringan ---
+    maxMaxBufferLength: 30,
+    backBufferLength: 10,
+    maxBufferSize: (PLATFORM === "tv" ? 20 : 30) * 1000 * 1000,
+    maxBufferHole: 0.5,
+    // --- ABR: mulai rendah, naik pelan, turun cepat ---
+    abrEwmaDefaultEstimate: lemah ? 300000 : PLATFORM === "pc" ? 1500000 : 800000,
+    abrBandWidthFactor: 0.8,
+    abrBandWidthUpFactor: 0.5,
+    abrMaxWithRealBitrate: true,
+    testBandwidth: true,
+    ignoreDevicePixelRatio: PLATFORM !== "pc",
+    startFragPrefetch: true,
+    enableWorker: true,
+    // --- tahan sinyal putus-sambung ---
+    manifestLoadingTimeOut: 10000,
+    manifestLoadingMaxRetry: 1,
+    levelLoadingTimeOut: 10000,
+    levelLoadingMaxRetry: 4,
+    fragLoadingTimeOut: 20000,
+    fragLoadingMaxRetry: 6,
+    fragLoadingRetryDelay: 1000,
+    fragLoadingMaxRetryTimeout: 8000,
+    nudgeMaxRetry: 5,
+  };
+  return o;
+}
+export const OPSI_HLS = opsiHls();
+
+/** Tinggi maksimal otomatis saat sinyal lemah (sebelum pengguna memilih sendiri). */
+const BATAS_LEMAH = 480;
 
 const normal = (t) => String(t || "").toLowerCase().replace(/\b(hd|fhd|sd|tv)\b/g, "").replace(/[^a-z0-9]/g, "");
 
@@ -82,8 +132,29 @@ export class Pemutar {
 
   lapor(jenis, info = {}) { this.kait.status?.(jenis, { ke: this.ke, jumlah: this.sumber.length, sumber: this.sumber[this.ke], ...info }); }
 
+  /** Macet berulang (sinyal susah): turunkan batas kualitas satu tingkat; dilepas lagi setelah 2 menit lancar. */
+  catatMacet() {
+    const hls = this.hls;
+    if (!hls || typeof this.mode === "number") return;
+    const kini = Date.now();
+    this.macet = (this.macet || []).filter((t) => kini - t < 60000);
+    this.macet.push(kini);
+    if (this.macet.length < 2) return;
+    this.macet = [];
+    const sekarang = hls.currentLevel >= 0 ? hls.currentLevel : hls.nextLoadLevel;
+    const batas = Math.max(0, (hls.autoLevelCapping >= 0 ? Math.min(hls.autoLevelCapping, sekarang) : sekarang) - 1);
+    if (batas === hls.autoLevelCapping) return;
+    hls.autoLevelCapping = batas;
+    hls.nextLevel = batas;
+    this.lapor("sinyal", { pesan: "Sinyal lemah — kualitas diturunkan supaya tidak putus-putus" });
+    this.kait.level?.();
+    clearTimeout(this.lepasBatas);
+    this.lepasBatas = setTimeout(() => { if (this.hls === hls) { this.terapkanMode(); this.kait.level?.(); } }, 120000);
+  }
+
   hentikan() {
     clearTimeout(this.batasWaktu);
+    clearTimeout(this.lepasBatas);
     if (this.hls) { this.hls.destroy(); this.hls = null; }
     this.video.removeAttribute("src");
     this.video.load();
@@ -119,22 +190,46 @@ export class Pemutar {
       return;
     }
     if (window.Hls && window.Hls.isSupported()) {
-      const hls = new window.Hls(OPSI_HLS);
+      const H = window.Hls;
+      const hls = new H(opsiHls());
       this.hls = hls;
+      this.sudahMain = false;
+      this.pulih = { jaringan: 0, media: 0 };
+      this.macet = [];
       hls.loadSource(url);
       hls.attachMedia(v);
-      hls.on(window.Hls.Events.MANIFEST_PARSED, () => {
+      hls.on(H.Events.MANIFEST_PARSED, () => {
         this.terapkanMode();
         berhasil();
         this.kait.level?.();
       });
-      hls.on(window.Hls.Events.LEVEL_SWITCHED, () => this.kait.level?.());
-      hls.on(window.Hls.Events.ERROR, (_e, d) => {
-        if (!d.fatal) return;
+      hls.on(H.Events.FRAG_BUFFERED, () => {
+        if (!this.sudahMain) { this.sudahMain = true; this.pulih = { jaringan: 0, media: 0 }; }
+      });
+      hls.on(H.Events.LEVEL_SWITCHED, () => this.kait.level?.());
+      hls.on(H.Events.ERROR, (_e, d) => {
+        if (!d.fatal) {
+          if (d.details === H.ErrorDetails.BUFFER_STALLED_ERROR) this.catatMacet();
+          return;
+        }
         const kode = d.response?.code || d.networkDetails?.status || 0;
+        // Sinyal putus sebentar setelah siaran sudah jalan: sambung ulang sumber yang sama dulu.
+        if (this.sudahMain && kode !== 401 && kode !== 403) {
+          if (d.type === H.ErrorTypes.NETWORK_ERROR && this.pulih.jaringan < 3) {
+            this.pulih.jaringan++;
+            this.lapor("sinyal", { pesan: "Sinyal terputus, menyambung ulang…" });
+            setTimeout(() => this.hls === hls && hls.startLoad(), 1500 * this.pulih.jaringan);
+            return;
+          }
+          if (d.type === H.ErrorTypes.MEDIA_ERROR && this.pulih.media < 2) {
+            this.pulih.media++;
+            hls.recoverMediaError();
+            return;
+          }
+        }
         let jenis = "jaringan";
         if (kode === 401 || kode === 403) jenis = "diacak";
-        else if (d.type === window.Hls.ErrorTypes.MEDIA_ERROR || /codec|incompatible|parsing/i.test(d.details || "")) jenis = "format";
+        else if (d.type === H.ErrorTypes.MEDIA_ERROR || /codec|incompatible|parsing/i.test(d.details || "")) jenis = "format";
         this.gagal(jenis);
       });
     } else if (jalurBawaan) {
@@ -191,8 +286,9 @@ export class Pemutar {
     const m = this.mode;
     if (typeof m === "number") { hls.autoLevelCapping = -1; hls.currentLevel = m; return; }
     hls.currentLevel = -1; // otomatis
-    if (m === "auto") { hls.autoLevelCapping = -1; return; }
-    const batas = m === "hemat" ? 480 : 1080;
+    // "auto" di jaringan lemah/hemat data: mulai dibatasi 480p; tetap bisa dipilih Full HD manual.
+    if (m === "auto" && !jaringanLemah()) { hls.autoLevelCapping = -1; return; }
+    const batas = m === "hemat" || m === "auto" ? BATAS_LEMAH : 1080;
     const cocok = hls.levels.map((l, i) => ({ i, h: l.height || 0 })).filter((l) => l.h && l.h <= batas).sort((a, b) => b.h - a.h)[0];
     hls.autoLevelCapping = cocok ? cocok.i : -1;
   }

@@ -91,6 +91,43 @@ def cari_peramban():
     return None, None
 
 
+def ukuran_jendela():
+    """Ukuran jendela dalam satuan logis Windows (DIP) supaya pas dengan area layar.
+
+    Edge/Chrome menganggap --window-size dalam DIP; pada skala tampilan 125% angka itu
+    dikali 1,25 menjadi piksel fisik. Karena itu ukuran fisik area kerja dibagi skala DPI dulu.
+    """
+    try:
+        import ctypes
+        from ctypes import wintypes
+
+        class RECT(ctypes.Structure):
+            _fields_ = [("left", wintypes.LONG), ("top", wintypes.LONG), ("right", wintypes.LONG), ("bottom", wintypes.LONG)]
+
+        # Tanpa ini proses yang tidak DPI-aware hanya melihat ukuran dan DPI virtual (96).
+        try:
+            ctypes.windll.shcore.SetProcessDpiAwareness(2)  # PER_MONITOR_DPI_AWARE
+        except Exception:
+            try:
+                ctypes.windll.user32.SetProcessDPIAware()
+            except Exception:
+                pass
+        area = RECT()
+        if not ctypes.windll.user32.SystemParametersInfoW(48, 0, ctypes.byref(area), 0):  # SPI_GETWORKAREA
+            return None
+        try:
+            dpi = ctypes.windll.user32.GetDpiForSystem()
+        except Exception:
+            dpi = 96
+        if not dpi or dpi < 72:
+            dpi = 96
+        lebar = int((area.right - area.left) * 96 / dpi * 0.985)
+        tinggi = int((area.bottom - area.top) * 96 / dpi * 0.985)
+        return max(800, lebar), max(560, tinggi)
+    except Exception:
+        return None
+
+
 def folder_profil():
     dasar = os.environ.get("LOCALAPPDATA") or os.environ.get("APPDATA") or tempfile.gettempdir()
     path = os.path.join(dasar, "NUSA TV", "profil")
@@ -197,8 +234,12 @@ def main():
     if arg.fullscreen:
         argumen.append("--start-fullscreen")
     else:
-        # Layar penuh jendela (bukan F11) supaya pas dengan skala tampilan Windows 100-150%.
+        # Utamakan jendela maksimalkan; ukuran cadangan dihitung dari area layar supaya
+        # tetap pas dengan skala tampilan Windows 100%, 125%, maupun 150%.
         argumen.append("--start-maximized")
+        ukuran = ukuran_jendela()
+        if ukuran:
+            argumen += [f"--window-size={ukuran[0]},{ukuran[1]}", "--window-position=0,0"]
     # Jangan teruskan variabel yang bisa mengganggu mode aplikasi.
     env = os.environ.copy()
     for nama in ("ELECTRON_RUN_AS_NODE", "CHROME_CRASHPAD_PIPE_NAME"):

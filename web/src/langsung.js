@@ -81,6 +81,10 @@ function aturStatus(jenis, info = {}) {
       ? pesanMemuat(`Pindah ke sumber ${ke} dari ${jumlah}…`, `Sumber ${ke - 1} ${ALASAN_SINGKAT[pindahKarena] || "gagal"}`)
       : pesanMemuat("Memuat siaran…", jumlah > 1 ? `Sumber ${ke} dari ${jumlah}` : "");
     perbaruiInfo();
+  } else if (jenis === "sinyal") {
+    // Pemberitahuan kecil, paling sering sekali per 20 detik, tanpa menutupi gambar.
+    const kini = Date.now();
+    if (!aturStatus.terakhir || kini - aturStatus.terakhir > 20000) { aturStatus.terakhir = kini; toast(info.pesan || "Sinyal lemah"); }
   } else if (jenis === "pindah") {
     pindahKarena = info.alasan || "jaringan";
   } else if (jenis === "main") {

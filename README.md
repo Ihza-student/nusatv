@@ -13,6 +13,10 @@ Empat target: **Smart TV**, **Android**, **PC Desktop**, dan **Web**.
 | Web TV Langsung | https://ihza-student.github.io/nusatv/web/tv-langsung.html |
 | Smart TV | https://ihza-student.github.io/nusatv/apps/smart-tv/ |
 | Database channel | https://ihza-student.github.io/nusatv/data/channels/index.json |
+| Unduh APK Android (uji coba) | https://github.com/Ihza-student/nusatv/releases/latest |
+
+APK Android hasil rakitan GitHub Actions juga tersimpan di komputer ini:
+`rilis/NUSA-TV-android.apk` (5,3 MB, ditandatangani debug key, bisa langsung dipasang).
 
 ## Jalan cepat di komputer
 
@@ -79,10 +83,12 @@ otomatis pindah ke berikutnya tanpa pengguna perlu melakukan apa-apa.
 
 ## Yang belum dikerjakan
 
-- **APK Android**: proyek dan alur build sudah ada; APK dirakit lewat GitHub Actions karena komputer
-  ini belum punya Android SDK/Gradle. Setelah jadi, pasang lewat "Install from unknown sources".
-- **Relay online**: kode siap, tinggal `wrangler deploy` dengan akun Cloudflare.
-- **Kunci API model AI** (Runcomputer) sedang kehabisan kuota (402). Craft Anything sudah diarahkan
-  ke DeepSeek V4.1 Flash Uncensored dan Qwen4 35B Uncensored; setelah kuota diisi ulang, pembangunan
-  UI lanjutan bisa dilanjutkan lewat Craft Anything.
+- **Android**: APK debug sudah jadi dan bisa dipasang. Untuk Play Store masih perlu APK/AAB release
+  yang ditandatangani kunci rilis sendiri.
+- **Relay online**: kode siap (`tools/proxy/worker.js`, sudah diuji lokal: segmen kedua kena cache HIT),
+  tinggal `wrangler deploy` dengan akun Cloudflare lalu isi `proxy` di `web/src/config.js`.
+- **Kunci API model AI** (Runcomputer) sedang kehabisan kuota (402 `insufficient_quota`). Craft Anything
+  sudah diarahkan ke DeepSeek V4.1 Flash Uncensored (builder) dan Qwen4 35B Uncensored; keduanya
+  sudah teruji menjawab dan memanggil tool. Setelah kuota diisi ulang, pembangunan UI lanjutan
+  bisa dilanjutkan lewat Craft Anything (tutup lalu buka lagi aplikasinya agar konfigurasi baru terbaca).
 - Channel dari aplikasi lain tidak diambil. Alasannya ada di `docs/ARSITEKTUR.md` bagian 6.
