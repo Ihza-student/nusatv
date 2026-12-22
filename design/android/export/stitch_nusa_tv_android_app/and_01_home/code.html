@@ -1,0 +1,544 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AND-01 Home — NUSA TV</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#E50914',
+        'on-primary': '#FFFFFF',
+        'live-cyan': '#22D3EE',
+        'on-live-cyan': '#0B0B0F',
+        'background': '#0B0B0F',
+        'on-background': '#FFFFFF',
+        'surface': '#16161C',
+        'on-surface': '#FFFFFF',
+        'surface-elevated': '#1F1F28',
+        'on-surface-elevated': '#FFFFFF',
+        'on-surface-secondary': '#A1A1AA',
+        'success': '#22C55E',
+        'on-success': '#0B0B0F',
+        'warning': '#F59E0B',
+        'on-warning': '#0B0B0F',
+        'outline': '#303036',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Roboto"', 'sans-serif'],
+        'label': ['"Roboto"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-sm': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-background text-on-background antialiased">
+  <div class="w-full max-w-[412px] mx-auto min-h-[884px] bg-background text-on-background flex flex-col relative border-x border-outline" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Android Status Bar -->
+    <div class="w-full px-5 pt-2.5 pb-1.5 bg-background flex items-center justify-between" aria-label="Android status bar">
+      <span class="font-label text-label-lg text-on-background tabular-nums" data-design-text-token="label-lg">20:48</span>
+      <div class="flex items-center gap-2 text-on-background">
+        <span class="material-symbols-outlined text-[18px]" aria-label="Mobile signal">signal_cellular_alt</span>
+        <span class="material-symbols-outlined text-[18px]" aria-label="Wi-Fi connected">wifi</span>
+        <span class="material-symbols-outlined text-[18px]" aria-label="Battery full">battery_full</span>
+      </div>
+    </div>
+
+    <!-- Top App Bar (72dp) -->
+    <header class="w-full min-h-[72px] px-5 bg-background flex items-center justify-between sticky top-0 z-30 border-b border-outline">
+      <div class="flex items-center gap-2.5">
+        <span class="w-1.5 h-7 rounded-sm bg-primary" aria-hidden="true"></span>
+        <span class="font-display text-display-sm tracking-tight text-on-background" data-design-text-token="display-sm">NUSA <span class="text-primary">TV</span></span>
+      </div>
+
+      <div class="flex items-center gap-1">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Cast to TV" class="w-[52px] h-[52px] rounded-full text-on-background inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-surface-elevated">
+          <span class="material-symbols-outlined text-[26px]" aria-hidden="true">cast</span>
+        </button>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Search channels and shows" class="w-[52px] h-[52px] rounded-full text-on-background inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-surface-elevated">
+          <span class="material-symbols-outlined text-[26px]" aria-hidden="true">search</span>
+        </button>
+
+        <button type="button" aria-label="User profile" class="w-[52px] h-[52px] rounded-full inline-flex items-center justify-center">
+          <img src="images/image_1.png" alt="Profile avatar" class="w-10 h-10 rounded-full object-cover border border-outline">
+        </button>
+      </div>
+    </header>
+
+    <!-- Horizontal Scrollable Filter Chips (52dp tall, 20dp horizontal padding) -->
+    <nav aria-label="Content categories" class="w-full px-5 py-4 bg-background flex items-center gap-3 overflow-x-auto no-scrollbar">
+      <button data-component-id="chip-filter-active" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="true" data-chip-filter="All" class="filter-chip shrink-0 min-h-[52px] px-5 rounded-full bg-primary text-on-primary inline-flex items-center justify-center transition-colors duration-state-change ease-state-change">
+        <span class="font-label text-body-md font-semibold">All</span>
+      </button>
+
+      <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" data-chip-filter="Live" class="filter-chip shrink-0 min-h-[52px] px-5 rounded-full bg-surface border border-outline text-on-surface inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-surface-elevated">
+        <span class="font-label text-body-md font-semibold">Live</span>
+      </button>
+
+      <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" data-chip-filter="News" class="filter-chip shrink-0 min-h-[52px] px-5 rounded-full bg-surface border border-outline text-on-surface inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-surface-elevated">
+        <span class="font-label text-body-md font-semibold">News</span>
+      </button>
+
+      <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" data-chip-filter="Sports" class="filter-chip shrink-0 min-h-[52px] px-5 rounded-full bg-surface border border-outline text-on-surface inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-surface-elevated">
+        <span class="font-label text-body-md font-semibold">Sports</span>
+      </button>
+
+      <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" data-chip-filter="Movies" class="filter-chip shrink-0 min-h-[52px] px-5 rounded-full bg-surface border border-outline text-on-surface inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-surface-elevated">
+        <span class="font-label text-body-md font-semibold">Movies</span>
+      </button>
+
+      <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" data-chip-filter="Kids" class="filter-chip shrink-0 min-h-[52px] px-5 rounded-full bg-surface border border-outline text-on-surface inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-surface-elevated">
+        <span class="font-label text-body-md font-semibold">Kids</span>
+      </button>
+
+      <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" data-chip-filter="Music" class="filter-chip shrink-0 min-h-[52px] px-5 rounded-full bg-surface border border-outline text-on-surface inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-surface-elevated">
+        <span class="font-label text-body-md font-semibold">Music</span>
+      </button>
+    </nav>
+
+    <!-- Main Scrollable Content (28dp vertical gap between sections) -->
+    <main class="flex-1 flex flex-col gap-7 pb-7">
+
+      <!-- Featured Hero Card -->
+      <section aria-label="Featured live broadcast" class="px-5">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-md bg-surface border border-outline overflow-hidden flex flex-col">
+          <!-- 16:9 Broadcast Still -->
+          <div class="relative w-full aspect-video bg-surface-elevated overflow-hidden">
+            <img src="images/image_2.png" alt="BBC One UK live broadcast of Planet Earth III: Highlands" class="w-full h-full object-cover">
+            <!-- Channel Logo Chip -->
+            <div class="absolute top-3 left-3 px-3 py-1.5 rounded-DEFAULT bg-background border border-outline flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+              <span class="font-label text-label-lg text-on-background" data-design-text-token="label-lg">BBC One UK</span>
+            </div>
+            <!-- Red LIVE Pill with Pulsing Dot -->
+            <div class="absolute top-3 right-3 px-3 py-1.5 rounded-full bg-primary text-on-primary flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-on-primary animate-pulse" aria-hidden="true"></span>
+              <span class="font-label text-label-lg tracking-wide" data-design-text-token="label-lg">LIVE</span>
+            </div>
+          </div>
+
+          <!-- Hero Metadata & 56dp Friendly Actions -->
+          <div class="p-5 flex flex-col gap-4">
+            <div class="flex flex-col gap-2.5">
+              <h1 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Planet Earth III: Highlands</h1>
+              <p class="font-body text-body-md text-on-surface-secondary tabular-nums">20:00 - 21:00 · 48 min left</p>
+            </div>
+
+            <!-- Thin Red Progress Bar -->
+            <div class="w-full h-2 rounded-full bg-surface-elevated overflow-hidden" role="progressbar" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100" aria-label="Broadcast progress">
+              <div class="h-full w-1/5 bg-primary rounded-full"></div>
+            </div>
+
+            <div class="flex flex-col gap-3 pt-1">
+              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="min-h-[56px] w-full px-5 rounded-md bg-primary text-on-primary inline-flex items-center justify-center gap-2.5 transition-colors duration-state-change ease-state-change hover:opacity-90 active:scale-[0.99]">
+                <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+                <span class="font-body text-[17px] leading-snug font-semibold">Watch now</span>
+              </button>
+
+              <button id="hero-fav-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" aria-pressed="false" class="min-h-[56px] w-full px-5 rounded-md bg-surface-elevated border border-outline text-on-surface inline-flex items-center justify-center gap-2.5 transition-colors duration-state-change ease-state-change hover:bg-background">
+                <span id="hero-fav-icon" class="material-symbols-outlined text-[24px]" aria-hidden="true">favorite</span>
+                <span id="hero-fav-label" class="font-body text-[17px] leading-snug font-medium">Add to favorites</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Carousel 1: Continue watching -->
+      <section aria-label="Continue watching" class="flex flex-col gap-4">
+        <div class="px-5 flex items-center justify-between gap-3">
+          <h2 class="font-headline text-headline-lg text-on-background">Continue watching</h2>
+          <button type="button" class="shrink-0 whitespace-nowrap min-h-[52px] px-5 rounded-full inline-flex items-center gap-1.5 text-on-surface-secondary hover:text-on-background hover:bg-surface">
+            <span class="font-label text-body-md font-semibold">See all</span>
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+
+        <div class="px-5 flex items-stretch gap-4 overflow-x-auto no-scrollbar">
+          <!-- Card 1 -->
+          <a href="#watch-nhk" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="shrink-0 w-[280px] rounded-md bg-surface border border-outline overflow-hidden flex flex-col">
+            <div class="relative w-[280px] h-[158px] bg-surface-elevated">
+              <img src="images/image_3.png" alt="NHK Japan — Begin Japanology: Kyoto" class="w-full h-full object-cover">
+            </div>
+            <div class="w-full h-1.5 bg-surface-elevated">
+              <div class="h-full w-3/5 bg-primary"></div>
+            </div>
+            <div class="p-3.5 flex flex-col gap-2.5">
+              <h3 class="font-body text-[17px] leading-snug font-semibold text-on-surface">NHK Japan</h3>
+              <p class="font-body text-body-md text-on-surface-secondary">Begin Japanology: Kyoto</p>
+            </div>
+          </a>
+
+          <!-- Card 2 -->
+          <a href="#watch-trans7" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="shrink-0 w-[280px] rounded-md bg-surface border border-outline overflow-hidden flex flex-col">
+            <div class="relative w-[280px] h-[158px] bg-surface-elevated">
+              <img src="images/image_4.png" alt="TRANS7 Indonesia — Jejak Petualang" class="w-full h-full object-cover">
+            </div>
+            <div class="w-full h-1.5 bg-surface-elevated">
+              <div class="h-full w-1/3 bg-primary"></div>
+            </div>
+            <div class="p-3.5 flex flex-col gap-2.5">
+              <h3 class="font-body text-[17px] leading-snug font-semibold text-on-surface">TRANS7 Indonesia</h3>
+              <p class="font-body text-body-md text-on-surface-secondary">Jejak Petualang: Raja Ampat</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Carousel 2: Popular live now -->
+      <section aria-label="Popular live now" class="flex flex-col gap-4">
+        <div class="px-5 flex items-center justify-between gap-3">
+          <h2 class="font-headline text-headline-lg text-on-background">Popular live now</h2>
+          <button type="button" class="shrink-0 whitespace-nowrap min-h-[52px] px-5 rounded-full inline-flex items-center gap-1.5 text-on-surface-secondary hover:text-on-background hover:bg-surface">
+            <span class="font-label text-body-md font-semibold">See all</span>
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+
+        <div class="px-5 flex items-stretch gap-4 overflow-x-auto no-scrollbar">
+          <!-- Card 1 -->
+          <a href="#live-cnn" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="shrink-0 w-[280px] rounded-md bg-surface border border-outline overflow-hidden flex flex-col">
+            <div class="relative w-[280px] h-[158px] bg-surface-elevated">
+              <img src="images/image_5.png" alt="CNN USA live broadcast" class="w-full h-full object-cover">
+              <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-live-cyan text-on-live-cyan font-label text-label-lg" data-design-text-token="label-lg">LIVE</span>
+            </div>
+            <div class="w-full h-1.5 bg-surface-elevated">
+              <div class="h-full w-2/3 bg-primary"></div>
+            </div>
+            <div class="p-3.5 flex flex-col gap-2.5">
+              <h3 class="font-body text-[17px] leading-snug font-semibold text-on-surface">CNN USA</h3>
+              <p class="font-body text-body-md text-on-surface-secondary">CNN Newsroom Live</p>
+            </div>
+          </a>
+
+          <!-- Card 2 -->
+          <a href="#live-bein" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="shrink-0 w-[280px] rounded-md bg-surface border border-outline overflow-hidden flex flex-col">
+            <div class="relative w-[280px] h-[158px] bg-surface-elevated">
+              <img src="images/image_6.png" alt="beIN Sports 1 France live match" class="w-full h-full object-cover">
+              <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-live-cyan text-on-live-cyan font-label text-label-lg" data-design-text-token="label-lg">LIVE</span>
+            </div>
+            <div class="w-full h-1.5 bg-surface-elevated">
+              <div class="h-full w-1/2 bg-primary"></div>
+            </div>
+            <div class="p-3.5 flex flex-col gap-2.5">
+              <h3 class="font-body text-[17px] leading-snug font-semibold text-on-surface">beIN Sports 1 France</h3>
+              <p class="font-body text-body-md text-on-surface-secondary">Ligue 1: PSG vs Marseille</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Carousel 3: Channels by country -->
+      <section aria-label="Channels by country" class="flex flex-col gap-4">
+        <div class="px-5 flex items-center justify-between gap-3">
+          <h2 class="font-headline text-headline-lg text-on-background">Channels by country</h2>
+          <button type="button" class="shrink-0 whitespace-nowrap min-h-[52px] px-5 rounded-full inline-flex items-center gap-1.5 text-on-surface-secondary hover:text-on-background hover:bg-surface">
+            <span class="font-label text-body-md font-semibold">See all</span>
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+
+        <div class="px-5 flex items-stretch gap-4 overflow-x-auto no-scrollbar">
+          <!-- Indonesia 312 -->
+          <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="shrink-0 w-[180px] min-h-[120px] rounded-md bg-surface border border-outline p-3.5 flex flex-col justify-between gap-3 hover:bg-surface-elevated">
+            <svg class="w-9 h-6 rounded-sm border border-outline shrink-0" viewBox="0 0 32 24" aria-hidden="true">
+              <rect width="32" height="12" fill="#E50914"></rect>
+              <rect y="12" width="32" height="12" fill="#FFFFFF"></rect>
+            </svg>
+            <div class="flex flex-col gap-2.5">
+              <span class="font-body text-[17px] leading-snug font-semibold text-on-surface">Indonesia</span>
+              <span class="font-body text-body-md text-on-surface-secondary tabular-nums">312 channels</span>
+            </div>
+          </div>
+
+          <!-- United States 940 -->
+          <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="shrink-0 w-[180px] min-h-[120px] rounded-md bg-surface border border-outline p-3.5 flex flex-col justify-between gap-3 hover:bg-surface-elevated">
+            <svg class="w-9 h-6 rounded-sm border border-outline shrink-0" viewBox="0 0 32 24" aria-hidden="true">
+              <rect width="32" height="24" fill="#FFFFFF"></rect>
+              <rect width="32" height="4" y="0" fill="#B22234"></rect>
+              <rect width="32" height="4" y="8" fill="#B22234"></rect>
+              <rect width="32" height="4" y="16" fill="#B22234"></rect>
+              <rect width="15" height="13" fill="#3C3B6E"></rect>
+            </svg>
+            <div class="flex flex-col gap-2.5">
+              <span class="font-body text-[17px] leading-snug font-semibold text-on-surface">United States</span>
+              <span class="font-body text-body-md text-on-surface-secondary tabular-nums">940 channels</span>
+            </div>
+          </div>
+
+          <!-- United Kingdom 420 -->
+          <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="shrink-0 w-[180px] min-h-[120px] rounded-md bg-surface border border-outline p-3.5 flex flex-col justify-between gap-3 hover:bg-surface-elevated">
+            <svg class="w-9 h-6 rounded-sm border border-outline shrink-0" viewBox="0 0 32 24" aria-hidden="true">
+              <rect width="32" height="24" fill="#012169"></rect>
+              <path d="M0 0L32 24M32 0L0 24" stroke="#FFFFFF" stroke-width="4"></path>
+              <path d="M16 0V24M0 12H32" stroke="#FFFFFF" stroke-width="6"></path>
+              <path d="M16 0V24M0 12H32" stroke="#C8102E" stroke-width="3.5"></path>
+            </svg>
+            <div class="flex flex-col gap-2.5">
+              <span class="font-body text-[17px] leading-snug font-semibold text-on-surface">United Kingdom</span>
+              <span class="font-body text-body-md text-on-surface-secondary tabular-nums">420 channels</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Carousel 4: Sports -->
+      <section aria-label="Sports" class="flex flex-col gap-4">
+        <div class="px-5 flex items-center justify-between gap-3">
+          <h2 class="font-headline text-headline-lg text-on-background">Sports</h2>
+          <button type="button" class="shrink-0 whitespace-nowrap min-h-[52px] px-5 rounded-full inline-flex items-center gap-1.5 text-on-surface-secondary hover:text-on-background hover:bg-surface">
+            <span class="font-label text-body-md font-semibold">See all</span>
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+
+        <div class="px-5 flex items-stretch gap-4 overflow-x-auto no-scrollbar">
+          <!-- Card 1 -->
+          <a href="#sports-bein" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="shrink-0 w-[280px] rounded-md bg-surface border border-outline overflow-hidden flex flex-col">
+            <div class="relative w-[280px] h-[158px] bg-surface-elevated">
+              <img src="images/image_6.png" alt="beIN Sports 1 France live football" class="w-full h-full object-cover">
+            </div>
+            <div class="w-full h-1.5 bg-surface-elevated">
+              <div class="h-full w-3/4 bg-primary"></div>
+            </div>
+            <div class="p-3.5 flex flex-col gap-2.5">
+              <h3 class="font-body text-[17px] leading-snug font-semibold text-on-surface">beIN Sports 1 France</h3>
+              <p class="font-body text-body-md text-on-surface-secondary">UEFA Champions League Live</p>
+            </div>
+          </a>
+
+          <!-- Card 2 -->
+          <a href="#sports-dazn" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="shrink-0 w-[280px] rounded-md bg-surface border border-outline overflow-hidden flex flex-col">
+            <div class="relative w-[280px] h-[158px] bg-surface-elevated">
+              <img src="images/image_7.png" alt="DAZN Germany motorsport" class="w-full h-full object-cover">
+            </div>
+            <div class="w-full h-1.5 bg-surface-elevated">
+              <div class="h-full w-2/5 bg-primary"></div>
+            </div>
+            <div class="p-3.5 flex flex-col gap-2.5">
+              <h3 class="font-body text-[17px] leading-snug font-semibold text-on-surface">DAZN Germany</h3>
+              <p class="font-body text-body-md text-on-surface-secondary">Formula 1: Night Qualifying</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Carousel 5: News -->
+      <section aria-label="News" class="flex flex-col gap-4">
+        <div class="px-5 flex items-center justify-between gap-3">
+          <h2 class="font-headline text-headline-lg text-on-background">News</h2>
+          <button type="button" class="shrink-0 whitespace-nowrap min-h-[52px] px-5 rounded-full inline-flex items-center gap-1.5 text-on-surface-secondary hover:text-on-background hover:bg-surface">
+            <span class="font-label text-body-md font-semibold">See all</span>
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+
+        <div class="px-5 flex items-stretch gap-4 overflow-x-auto no-scrollbar">
+          <!-- Card 1 -->
+          <a href="#news-aljazeera" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="shrink-0 w-[280px] rounded-md bg-surface border border-outline overflow-hidden flex flex-col">
+            <div class="relative w-[280px] h-[158px] bg-surface-elevated">
+              <img src="images/image_8.png" alt="Al Jazeera Qatar news desk" class="w-full h-full object-cover">
+            </div>
+            <div class="w-full h-1.5 bg-surface-elevated">
+              <div class="h-full w-1/2 bg-primary"></div>
+            </div>
+            <div class="p-3.5 flex flex-col gap-2.5">
+              <h3 class="font-body text-[17px] leading-snug font-semibold text-on-surface">Al Jazeera Qatar</h3>
+              <p class="font-body text-body-md text-on-surface-secondary">Inside Story: Global Summit</p>
+            </div>
+          </a>
+
+          <!-- Card 2 -->
+          <a href="#news-cnn" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="shrink-0 w-[280px] rounded-md bg-surface border border-outline overflow-hidden flex flex-col">
+            <div class="relative w-[280px] h-[158px] bg-surface-elevated">
+              <img src="images/image_5.png" alt="CNN USA Amanpour" class="w-full h-full object-cover">
+            </div>
+            <div class="w-full h-1.5 bg-surface-elevated">
+              <div class="h-full w-4/5 bg-primary"></div>
+            </div>
+            <div class="p-3.5 flex flex-col gap-2.5">
+              <h3 class="font-body text-[17px] leading-snug font-semibold text-on-surface">CNN USA</h3>
+              <p class="font-body text-body-md text-on-surface-secondary">Amanpour: World Report</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Sticky Bottom Dock: Floating Resume Mini Player + 88dp Bottom Navigation + Gesture Area -->
+    <div class="sticky bottom-0 z-40 w-full flex flex-col bg-background">
+
+      <!-- Floating Resume Mini Player Bar (80dp+ row) -->
+      <div class="px-5 pb-3">
+        <div class="min-h-[80px] p-3.5 rounded-md bg-surface-elevated border border-outline flex items-center gap-3.5" role="region" aria-label="Resume mini player">
+          <img src="images/image_3.png" alt="NHK Japan thumbnail" class="w-16 h-9 rounded-sm object-cover shrink-0 border border-outline">
+          <div class="flex-1 min-w-0 flex flex-col gap-2.5">
+            <div class="flex items-center gap-2">
+              <span class="font-label text-body-md font-semibold text-live-cyan">Resume</span>
+              <span class="font-body text-body-md text-on-surface-secondary truncate">NHK Japan</span>
+            </div>
+            <p class="font-body text-[17px] leading-snug font-semibold text-on-surface truncate">Begin Japanology: Kyoto</p>
+          </div>
+          <button id="mini-play-btn" type="button" aria-label="Play or pause NHK Japan" class="w-[52px] h-[52px] rounded-full bg-primary text-on-primary inline-flex items-center justify-center shrink-0 transition-colors duration-state-change ease-state-change hover:opacity-90">
+            <span id="mini-play-icon" class="material-symbols-outlined text-[28px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom Navigation Bar (88dp, 28dp icons, 13sp labels always visible) -->
+      <nav aria-label="Primary navigation" class="w-full min-h-[88px] bg-surface border-t border-outline grid grid-cols-5 items-center px-2">
+        <a href="#home" aria-current="page" class="min-h-[72px] flex flex-col items-center justify-center gap-1.5 text-on-surface">
+          <span class="px-4 py-1 rounded-full bg-primary/20 text-primary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[28px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+          </span>
+          <span class="font-label text-[13px] leading-tight font-semibold text-on-surface">Home</span>
+        </a>
+
+        <a href="#live-tv" class="min-h-[72px] flex flex-col items-center justify-center gap-1.5 text-on-surface-secondary hover:text-on-surface">
+          <span class="px-4 py-1 rounded-full inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">live_tv</span>
+          </span>
+          <span class="font-label text-[13px] leading-tight font-medium">Live TV</span>
+        </a>
+
+        <a href="#channels" class="min-h-[72px] flex flex-col items-center justify-center gap-1.5 text-on-surface-secondary hover:text-on-surface">
+          <span class="px-4 py-1 rounded-full inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">grid_view</span>
+          </span>
+          <span class="font-label text-[13px] leading-tight font-medium">Channels</span>
+        </a>
+
+        <a href="#favorites" class="min-h-[72px] flex flex-col items-center justify-center gap-1.5 text-on-surface-secondary hover:text-on-surface">
+          <span class="px-4 py-1 rounded-full inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">favorite</span>
+          </span>
+          <span class="font-label text-[13px] leading-tight font-medium">Favorites</span>
+        </a>
+
+        <a href="#settings" class="min-h-[72px] flex flex-col items-center justify-center gap-1.5 text-on-surface-secondary hover:text-on-surface">
+          <span class="px-4 py-1 rounded-full inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">settings</span>
+          </span>
+          <span class="font-label text-[13px] leading-tight font-medium">Settings</span>
+        </a>
+      </nav>
+
+      <!-- Android Gesture Bar Area -->
+      <div class="w-full h-6 bg-surface flex items-center justify-center" aria-hidden="true">
+        <span class="w-28 h-1 rounded-full bg-on-surface-secondary/60"></span>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var chips = document.querySelectorAll('.filter-chip');
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          chips.forEach(function (c) {
+            c.setAttribute('aria-pressed', 'false');
+            c.classList.remove('bg-primary', 'text-on-primary');
+            c.classList.add('bg-surface', 'border', 'border-outline', 'text-on-surface');
+          });
+          chip.setAttribute('aria-pressed', 'true');
+          chip.classList.remove('bg-surface', 'border', 'border-outline', 'text-on-surface');
+          chip.classList.add('bg-primary', 'text-on-primary');
+        });
+      });
+
+      var favBtn = document.getElementById('hero-fav-btn');
+      var favIcon = document.getElementById('hero-fav-icon');
+      var favLabel = document.getElementById('hero-fav-label');
+      if (favBtn) {
+        favBtn.addEventListener('click', function () {
+          var isFav = favBtn.getAttribute('aria-pressed') === 'true';
+          favBtn.setAttribute('aria-pressed', isFav ? 'false' : 'true');
+          favIcon.style.fontVariationSettings = isFav ? "'FILL' 0" : "'FILL' 1";
+          favLabel.textContent = isFav ? 'Add to favorites' : 'Added to favorites';
+        });
+      }
+
+      var miniPlayBtn = document.getElementById('mini-play-btn');
+      var miniPlayIcon = document.getElementById('mini-play-icon');
+      if (miniPlayBtn) {
+        var playing = false;
+        miniPlayBtn.addEventListener('click', function () {
+          playing = !playing;
+          miniPlayIcon.textContent = playing ? 'pause' : 'play_arrow';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

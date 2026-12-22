@@ -1,4 +1,4 @@
-// NUSA TV — ukuran tampilan tetap.
+// Devizcomp — ukuran tampilan tetap.
 // Dimuat paling awal di <head> setiap halaman (skrip biasa, bukan modul).
 //
 //  - PC layar lebar (>= 1280 px) dan Smart TV: halaman selalu digambar seperti desain
@@ -50,7 +50,7 @@
       var p = document.createElement("div");
       p.className = "pesan-berkas";
       p.setAttribute("role", "alert");
-      p.innerHTML = "<strong>NUSA TV tidak bisa dibuka langsung dari file.</strong> " +
+      p.innerHTML = "<strong>Devizcomp tidak bisa dibuka langsung dari file.</strong> " +
         "Browser memblokir daftar channel kalau halaman dibuka dengan klik dua kali. " +
         "Buka lewat alamat situs GitHub Pages, atau jalankan <code>python main.py</code> di folder web.";
       document.body.insertBefore(p, document.body.firstChild);

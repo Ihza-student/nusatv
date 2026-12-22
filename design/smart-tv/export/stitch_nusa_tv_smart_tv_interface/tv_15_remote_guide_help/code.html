@@ -1,0 +1,317 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1920, initial-scale=1.0">
+  <title>NUSA TV — TV-15 Remote Guide &amp; Help</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0B0B0F',
+        'surface': '#16161C',
+        'surface-elevated': '#1F1F28',
+        'primary': '#E50914',
+        'on-primary': '#FFFFFF',
+        'secondary': '#22D3EE',
+        'on-secondary': '#0B0B0F',
+        'on-surface': '#FFFFFF',
+        'on-surface-secondary': '#A1A1AA',
+        'success': '#22C55E',
+        'on-success': '#0B0B0F',
+        'warning': '#F59E0B',
+        'on-warning': '#0B0B0F',
+        'outline': '#303036',
+        'focus-ring': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '8px',
+        'sm': '16px',
+        'md': '24px',
+        'lg': '32px',
+        'xl': '48px',
+        '2xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '72px', letterSpacing: '-1.0px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['22px', { lineHeight: '28px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-md': ['20px', { lineHeight: '26px', letterSpacing: '0.25px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'focus-scale': '150ms',
+        'sidebar-expand': '200ms',
+      },
+      transitionDelay: {
+        'focus-scale': '0ms',
+        'sidebar-expand': '0ms',
+      },
+      transitionTimingFunction: {
+        'focus-scale': 'ease-out',
+        'sidebar-expand': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .tv-focus-ring {
+      transform: scale(1.06);
+      border-color: #FFFFFF !important;
+      box-shadow: 0 12px 36px rgba(229, 9, 20, 0.45), 0 8px 24px rgba(0, 0, 0, 0.85);
+      z-index: 20;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary w-[1920px] h-[1080px] overflow-hidden">
+  <div class="w-[1920px] h-[1080px] bg-background px-[96px] py-[72px] flex items-stretch gap-[64px] overflow-hidden">
+
+    <!-- LEFT COLUMN: Remote Control Drawing & 5 Callouts -->
+    <section aria-label="Remote Guide" class="w-[700px] shrink-0 flex flex-col justify-between">
+      <h1 class="font-headline text-[40px] leading-tight font-bold text-on-surface">
+        Remote Guide
+      </h1>
+
+      <!-- Centered Remote + 5 Labelled Callout Lines -->
+      <div class="relative flex-1 flex items-center justify-center my-6">
+        <div class="flex items-center gap-0">
+
+          <!-- Simple Large TV Remote Drawing -->
+          <div class="relative w-[220px] h-[680px] rounded-3xl bg-surface border-4 border-outline p-6 flex flex-col items-center justify-between shrink-0">
+            <!-- Power + Search Row -->
+            <div class="w-full flex items-center justify-between px-2">
+              <div class="w-[36px] h-[36px] rounded-full bg-primary/20 border-2 border-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">power_settings_new</span>
+              </div>
+              <div class="w-[36px] h-[36px] rounded-full bg-surface-elevated border-2 border-outline flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px] text-on-surface-secondary" aria-hidden="true">search</span>
+              </div>
+            </div>
+
+            <!-- D-Pad Ring + Center OK Button -->
+            <div class="relative w-[152px] h-[152px] rounded-full bg-surface-elevated border-4 border-outline flex items-center justify-center">
+              <span class="material-symbols-outlined text-[28px] text-on-surface-secondary absolute top-2" aria-hidden="true">keyboard_arrow_up</span>
+              <span class="material-symbols-outlined text-[28px] text-on-surface-secondary absolute bottom-2" aria-hidden="true">keyboard_arrow_down</span>
+              <span class="material-symbols-outlined text-[28px] text-on-surface-secondary absolute left-2" aria-hidden="true">keyboard_arrow_left</span>
+              <span class="material-symbols-outlined text-[28px] text-on-surface-secondary absolute right-2" aria-hidden="true">keyboard_arrow_right</span>
+              <div class="w-[64px] h-[64px] rounded-full bg-primary border-2 border-focus-ring flex items-center justify-center">
+                <span class="font-display text-[22px] leading-none font-extrabold text-on-primary">OK</span>
+              </div>
+            </div>
+
+            <!-- BACK & HOME Row -->
+            <div class="w-full flex items-center justify-between px-2">
+              <div class="h-[44px] px-4 rounded-xl bg-surface-elevated border-2 border-secondary flex items-center justify-center">
+                <span class="font-label text-[16px] leading-none font-bold text-secondary">BACK</span>
+              </div>
+              <div class="w-[44px] h-[44px] rounded-xl bg-surface-elevated border-2 border-outline flex items-center justify-center">
+                <span class="material-symbols-outlined text-[22px] text-on-surface-secondary" aria-hidden="true">home</span>
+              </div>
+            </div>
+
+            <!-- Color Shortcuts Row (Red button highlighted) -->
+            <div class="w-full flex items-center justify-between px-2">
+              <div class="w-[32px] h-[24px] rounded-md bg-primary border-2 border-focus-ring"></div>
+              <div class="w-[32px] h-[24px] rounded-md bg-success"></div>
+              <div class="w-[32px] h-[24px] rounded-md bg-warning"></div>
+              <div class="w-[32px] h-[24px] rounded-md bg-secondary"></div>
+            </div>
+
+            <!-- Number Pad (1-9, 0) -->
+            <div class="w-full grid grid-cols-3 gap-3 px-2">
+              <div class="h-[36px] rounded-lg bg-surface-elevated border border-outline flex items-center justify-center font-display text-[20px] font-bold text-on-surface tabular-nums">1</div>
+              <div class="h-[36px] rounded-lg bg-surface-elevated border border-outline flex items-center justify-center font-display text-[20px] font-bold text-on-surface tabular-nums">2</div>
+              <div class="h-[36px] rounded-lg bg-surface-elevated border border-outline flex items-center justify-center font-display text-[20px] font-bold text-on-surface tabular-nums">3</div>
+              <div class="h-[36px] rounded-lg bg-surface-elevated border border-outline flex items-center justify-center font-display text-[20px] font-bold text-on-surface tabular-nums">4</div>
+              <div class="h-[36px] rounded-lg bg-surface-elevated border border-outline flex items-center justify-center font-display text-[20px] font-bold text-on-surface tabular-nums">5</div>
+              <div class="h-[36px] rounded-lg bg-surface-elevated border border-outline flex items-center justify-center font-display text-[20px] font-bold text-on-surface tabular-nums">6</div>
+              <div class="h-[36px] rounded-lg bg-surface-elevated border border-outline flex items-center justify-center font-display text-[20px] font-bold text-on-surface tabular-nums">7</div>
+              <div class="h-[36px] rounded-lg bg-surface-elevated border border-outline flex items-center justify-center font-display text-[20px] font-bold text-on-surface tabular-nums">8</div>
+              <div class="h-[36px] rounded-lg bg-surface-elevated border border-outline flex items-center justify-center font-display text-[20px] font-bold text-on-surface tabular-nums">9</div>
+              <div class="col-start-2 h-[36px] rounded-lg bg-surface-elevated border border-outline flex items-center justify-center font-display text-[20px] font-bold text-on-surface tabular-nums">0</div>
+            </div>
+          </div>
+
+          <!-- 5 Labelled Callout Lines (26px text) -->
+          <div class="h-[680px] flex flex-col justify-between py-[88px] w-[460px]">
+            <!-- 1. Arrows -->
+            <div class="flex items-center gap-4">
+              <div class="w-[56px] h-[4px] bg-on-surface-secondary rounded-full shrink-0" aria-hidden="true"></div>
+              <p class="font-body text-[26px] leading-snug text-on-surface">
+                <span class="font-bold">Arrows</span> - move around
+              </p>
+            </div>
+
+            <!-- 2. OK -->
+            <div class="flex items-center gap-4">
+              <div class="w-[56px] h-[4px] bg-primary rounded-full shrink-0" aria-hidden="true"></div>
+              <p class="font-body text-[26px] leading-snug text-on-surface">
+                <span class="font-bold text-primary">OK</span> - watch or choose
+              </p>
+            </div>
+
+            <!-- 3. BACK -->
+            <div class="flex items-center gap-4">
+              <div class="w-[56px] h-[4px] bg-secondary rounded-full shrink-0" aria-hidden="true"></div>
+              <p class="font-body text-[26px] leading-snug text-on-surface">
+                <span class="font-bold text-secondary">BACK</span> - go back one step
+              </p>
+            </div>
+
+            <!-- 4. Red button -->
+            <div class="flex items-center gap-4">
+              <div class="w-[56px] h-[4px] bg-primary rounded-full shrink-0" aria-hidden="true"></div>
+              <p class="font-body text-[26px] leading-snug text-on-surface">
+                <span class="font-bold text-primary">Red button</span> - add to favorites
+              </p>
+            </div>
+
+            <!-- 5. Numbers -->
+            <div class="flex items-center gap-4">
+              <div class="w-[56px] h-[4px] bg-on-surface-secondary rounded-full shrink-0" aria-hidden="true"></div>
+              <p class="font-body text-[26px] leading-snug text-on-surface">
+                <span class="font-bold">Numbers</span> - type a channel number
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Subtle Bottom Note -->
+      <p class="font-body text-[24px] leading-snug text-on-surface-secondary">
+        You can press any key slowly. NUSA TV waits for you.
+      </p>
+    </section>
+
+    <!-- RIGHT COLUMN: Common Questions + Phone Support Card -->
+    <main class="flex-1 min-w-0 flex flex-col justify-between">
+
+      <!-- SECTION 1: Common questions (4 rows >= 112px tall) -->
+      <section aria-label="Common questions" class="flex flex-col gap-4">
+        <h2 class="font-headline text-[40px] leading-tight font-bold text-on-surface">
+          Common questions
+        </h2>
+
+        <div class="flex flex-col gap-4">
+          <!-- Row 1 -->
+          <div class="min-h-[112px] rounded-2xl bg-surface border border-outline px-6 py-4 flex items-center gap-6">
+            <div class="w-[56px] h-[56px] rounded-full bg-surface-elevated border border-outline flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[28px] text-primary" aria-hidden="true">live_tv</span>
+            </div>
+            <div class="flex flex-col gap-2 min-w-0">
+              <h3 class="font-display text-[30px] leading-tight font-bold text-on-surface">
+                A channel will not play
+              </h3>
+              <p class="font-body text-[24px] leading-snug text-on-surface-secondary">
+                Press OK and choose Try another source.
+              </p>
+            </div>
+          </div>
+
+          <!-- Row 2 -->
+          <div class="min-h-[112px] rounded-2xl bg-surface border border-outline px-6 py-4 flex items-center gap-6">
+            <div class="w-[56px] h-[56px] rounded-full bg-surface-elevated border border-outline flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[28px] text-secondary" aria-hidden="true">tune</span>
+            </div>
+            <div class="flex flex-col gap-2 min-w-0">
+              <h3 class="font-display text-[30px] leading-tight font-bold text-on-surface">
+                The picture keeps stopping
+              </h3>
+              <p class="font-body text-[24px] leading-snug text-on-surface-secondary">
+                Open Settings, Picture, and choose 720p.
+              </p>
+            </div>
+          </div>
+
+          <!-- Row 3 -->
+          <div class="min-h-[112px] rounded-2xl bg-surface border border-outline px-6 py-4 flex items-center gap-6">
+            <div class="w-[56px] h-[56px] rounded-full bg-surface-elevated border border-outline flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[28px] text-on-surface" aria-hidden="true">text_fields</span>
+            </div>
+            <div class="flex flex-col gap-2 min-w-0">
+              <h3 class="font-display text-[30px] leading-tight font-bold text-on-surface">
+                The text is too small
+              </h3>
+              <p class="font-body text-[24px] leading-snug text-on-surface-secondary">
+                Open Settings, Accessibility, and choose Extra large.
+              </p>
+            </div>
+          </div>
+
+          <!-- Row 4 -->
+          <div class="min-h-[112px] rounded-2xl bg-surface border border-outline px-6 py-4 flex items-center gap-6">
+            <div class="w-[56px] h-[56px] rounded-full bg-surface-elevated border border-outline flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[28px] text-on-surface" aria-hidden="true">search</span>
+            </div>
+            <div class="flex flex-col gap-2 min-w-0">
+              <h3 class="font-display text-[30px] leading-tight font-bold text-on-surface">
+                I cannot find a channel
+              </h3>
+              <p class="font-body text-[24px] leading-snug text-on-surface-secondary">
+                Press the search key and type the first three letters.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: Wide Highlighted Phone Support Card (64px gap above via justify-between) -->
+      <section aria-label="Phone Support" class="mt-[64px] rounded-3xl bg-surface-elevated border-2 border-outline p-8 flex items-center justify-between gap-8">
+        <div class="flex items-center gap-6 min-w-0">
+          <div class="w-[72px] h-[72px] rounded-full bg-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[36px] text-on-primary" aria-hidden="true">call</span>
+          </div>
+          <p class="font-display text-[32px] leading-snug font-bold text-on-surface">
+            Need a person to help? Call 0800 1 NUSATV, every day 08:00 to 22:00
+          </p>
+        </div>
+
+        <button type="button" class="tv-focus-ring h-[72px] px-[36px] rounded-full bg-primary text-on-primary border-4 border-focus-ring font-label text-[26px] leading-snug font-bold whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+          Show this on my phone
+        </button>
+      </section>
+
+    </main>
+
+  </div>
+
+
+</body></html>

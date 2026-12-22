@@ -45,7 +45,7 @@ export function opsiHls() {
     maxBufferSize: (PLATFORM === "tv" ? 20 : 30) * 1000 * 1000,
     maxBufferHole: 0.5,
     // --- ABR: mulai rendah, naik pelan, turun cepat ---
-    abrEwmaDefaultEstimate: lemah ? 300000 : PLATFORM === "pc" ? 1500000 : 800000,
+    abrEwmaDefaultEstimate: lemah ? 300000 : PLATFORM === "pc" ? 1200000 : 500000,
     abrBandWidthFactor: 0.8,
     abrBandWidthUpFactor: 0.5,
     abrMaxWithRealBitrate: true,
@@ -92,7 +92,9 @@ export function sumberGabungan(ch) {
  *  Jadi alamat http dicoba versi https-nya, dan sumber yang aman dicoba lebih dulu.
  *  Sumber yang terakhir berhasil di perangkat ini selalu dicoba paling awal. */
 function aturUrutan(ch, daftar) {
-  const amanSaja = location.protocol === "https:" && !konfigurasi.proxy;
+  // Di APK (Capacitor) http diizinkan, jadi alamat asli tidak perlu diubah.
+  const apk = !!window.Capacitor?.isNativePlatform?.();
+  const amanSaja = location.protocol === "https:" && !konfigurasi.proxy && !apk;
   const berhasil = (simpan.ambil("sumberOk", {}) || {})[ch.id];
   const hasil = daftar.map((s, i) => {
     let url = s.url;
@@ -100,7 +102,7 @@ function aturUrutan(ch, daftar) {
     if (amanSaja && /^http:\/\//i.test(url)) { url = "https://" + url.slice(7); naik = true; }
     return { ...s, url, asli: s.url, dinaikkan: naik, _i: i };
   });
-  const nilai = (s) => (s.asli === berhasil ? -1 : 0) * 1e6 + (s.dinaikkan ? 1 : 0) * 1e3 + s._i;
+  const nilai = (s) => (s.asli === berhasil ? -1 : 0) * 1e6 + (s.dinaikkan ? 1 : 0) * 1e3 + s._i; // _i sudah urut sehat (inti.js)
   return hasil.sort((a, b) => nilai(a) - nilai(b));
 }
 
@@ -287,8 +289,10 @@ export class Pemutar {
     if (typeof m === "number") { hls.autoLevelCapping = -1; hls.currentLevel = m; return; }
     hls.currentLevel = -1; // otomatis
     // "auto" di jaringan lemah/hemat data: mulai dibatasi 480p; tetap bisa dipilih Full HD manual.
-    if (m === "auto" && !jaringanLemah()) { hls.autoLevelCapping = -1; return; }
-    const batas = m === "hemat" || m === "auto" ? BATAS_LEMAH : 1080;
+    // HP/APK: otomatis maksimal 720p (layar kecil tidak butuh 1080p, data jauh lebih ringan).
+    const batasAuto = jaringanLemah() ? BATAS_LEMAH : PLATFORM === "hp" ? 720 : 0;
+    if (m === "auto" && !batasAuto) { hls.autoLevelCapping = -1; return; }
+    const batas = m === "hemat" ? BATAS_LEMAH : m === "auto" ? batasAuto : 1080;
     const cocok = hls.levels.map((l, i) => ({ i, h: l.height || 0 })).filter((l) => l.h && l.h <= batas).sort((a, b) => b.h - a.h)[0];
     hls.autoLevelCapping = cocok ? cocok.i : -1;
   }

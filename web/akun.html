@@ -5,16 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0B0B0F">
-<link rel="icon" type="image/svg+xml" href="logo.svg">
-<title>Akun, playlist &amp; kontrol orang tua — NUSA TV</title>
-<meta name="description" content="Atur profil, playlist dan sumber cadangan, kontrol orang tua, serta ukuran huruf NUSA TV. Semua tersimpan di perangkat ini.">
+  <link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="brand/favicon-16.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="brand/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="brand/apple-touch-icon-180.png">
+<title>Pengaturan, playlist &amp; kontrol orang tua — Devizcomp</title>
+<meta name="description" content="Atur profil, playlist dan sumber cadangan, kontrol orang tua, serta ukuran huruf Devizcomp. Semua tersimpan di perangkat ini.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Devizcomp">
+<meta property="og:title" content="Akun, playlist &amp; kontrol orang tua — Devizcomp">
+<meta property="og:description" content="Atur profil, playlist dan sumber cadangan, kontrol orang tua, serta ukuran huruf Devizcomp. Semua tersimpan di perangkat ini.">
+<meta property="og:image" content="https://ihza-student.github.io/nusatv/web/brand/og-square.png">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="src/style.css">
 <script>
   // Database ada satu tingkat di atas folder web/ (sama di komputer dan di GitHub Pages).
-  window.NUSATV_CONFIG = Object.assign({ basisData: "..", proxy: null, kualitasAwal: "auto" }, window.NUSATV_CONFIG);
+  window.NUSATV_CONFIG = Object.assign({ basisData: ".", proxy: null, kualitasAwal: "auto" }, window.NUSATV_CONFIG);
   try { var u = JSON.parse(localStorage.getItem("nusatv.ukuran")); if (u) document.documentElement.dataset.ukuran = u; } catch (e) {}
 </script>
 <script src="src/layar.js"></script>
@@ -24,18 +33,8 @@
 
 <header class="kepala">
   <div class="kepala-kiri">
-    <a class="logo" href="index.html" aria-label="DEVIZCOMP TV CHANNEL — ke Beranda">
-      <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DEVIZCOMP TV CHANNEL">
-        <rect width="120" height="120" rx="24" fill="#0B0B0F"></rect>
-        <g transform="translate(58, 42) scale(1.6) translate(-22, -22)">
-          <path d="M 31.8 11.9 A 14 14 0 1 0 31.8 32.1" stroke="#FF5B36" stroke-width="8" stroke-linecap="butt"></path>
-          <circle cx="28.5" cy="22" r="4.6" fill="#FFFFFF"></circle>
-        </g>
-        <g transform="translate(60, 86) skewX(-9)"><text x="0" y="0" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800" letter-spacing="0.7">DEVIZCOMP</text></g>
-        <g transform="translate(60, 97) skewX(-9)"><text x="0" y="0" text-anchor="middle" fill="#A1A1AA" font-size="6" font-weight="600" letter-spacing="2.6">TV CHANNEL</text></g>
-        <line x1="14" y1="103" x2="96" y2="103" stroke="#FFFFFF" stroke-width="1.5"></line>
-        <line x1="96" y1="103" x2="106" y2="103" stroke="#FF5B36" stroke-width="1.5"></line>
-      </svg>
+    <a class="logo" href="index.html" aria-label="Devizcomp — ke Beranda">
+      <img class="logo-lebar" src="brand/devizcomp-lockup-white.svg" alt="Devizcomp" width="180" height="48" decoding="async"><img class="logo-simbol" src="brand/devizcomp-mark.svg" alt="" width="40" height="40" aria-hidden="true">
     </a>
     <nav class="navigasi" aria-label="Navigasi utama"></nav>
   </div>
@@ -44,15 +43,14 @@
 
 <main id="utama" class="tepi" style="padding-top:64px;padding-bottom:0;gap:40px">
   <div class="judul-akun">
-    <h1 class="judul-hal">Akun &amp; pengaturan</h1>
-    <p class="ringkas">Atur profil, playlist, kontrol orang tua, dan tampilan. Semua pengaturan tersimpan di perangkat ini.</p>
+    <h1 class="judul-hal">Pengaturan</h1>
+    <p class="ringkas">Atur playlist, kontrol orang tua, dan tampilan. Semua pengaturan tersimpan di perangkat ini.</p>
   </div>
 
   <div class="dua-kolom">
     <aside class="panel rel-akun" aria-label="Navigasi pengaturan">
       <nav id="relAkun">
-        <a href="#akun" data-bagian="akun"><i data-ikon="person"></i><span>Akun</span></a>
-        <a href="#profil" data-bagian="profil"><i data-ikon="group"></i><span>Profil</span></a>
+
         <a href="#playlist" data-bagian="playlist"><i data-ikon="playlist_play"></i><span>Playlist &amp; sumber</span></a>
         <a href="#orang-tua" data-bagian="orang-tua"><i data-ikon="shield"></i><span>Kontrol orang tua</span></a>
         <a href="#aksesibilitas" data-bagian="aksesibilitas"><i data-ikon="accessibility"></i><span>Aksesibilitas</span></a>
@@ -64,18 +62,18 @@
     <div class="kolom-panel">
 
       <!-- Akun -->
-      <section id="akun" class="panel panel-besar" aria-labelledby="judulAkun">
+      <section id="akun" class="panel panel-besar" aria-labelledby="judulAkun" hidden>
         <div class="panel-kepala">
           <div>
             <h2 id="judulAkun" class="judul-hal">Akun</h2>
-            <p>Akun NUSA TV versi web hanya tersimpan di browser ini. Tidak ada data yang dikirim ke server.</p>
+            <p>Akun Devizcomp versi web hanya tersimpan di browser ini. Tidak ada data yang dikirim ke server.</p>
           </div>
         </div>
         <div class="kotak kotak-baris" id="isiAkun"></div>
       </section>
 
       <!-- Profil -->
-      <section id="profil" class="panel panel-besar" aria-labelledby="judulProfil">
+      <section id="profil" class="panel panel-besar" aria-labelledby="judulProfil" hidden style="display:none">
         <div class="panel-kepala">
           <div>
             <h2 id="judulProfil" class="judul-hal">Profil</h2>
@@ -91,7 +89,7 @@
         <div class="panel-kepala">
           <div>
             <h2 id="judulPlaylist" class="judul-hal">Playlist &amp; sumber</h2>
-            <p>NUSA TV memutar channel Anda dari sumber-sumber ini. Kalau satu sumber gagal, sumber berikutnya otomatis mengambil alih.</p>
+            <p>Devizcomp memutar channel Anda dari sumber-sumber ini. Kalau satu sumber gagal, sumber berikutnya otomatis mengambil alih.</p>
           </div>
           <button type="button" class="tombol tombol-utama" id="tambahPlaylist"><i data-ikon="add"></i><span>Tambah playlist</span></button>
         </div>
@@ -226,11 +224,11 @@
         <div class="panel-kepala">
           <div>
             <h2 id="judulPerangkat" class="judul-hal">Perangkat</h2>
-            <p>NUSA TV versi web berjalan sebagai situs statis, tanpa server akun. Setiap browser menyimpan pengaturannya sendiri.</p>
+            <p>Devizcomp versi web berjalan sebagai situs statis, tanpa server akun. Setiap browser menyimpan pengaturannya sendiri.</p>
           </div>
         </div>
         <div class="daftar-sumber" id="daftarPerangkat"></div>
-        <p class="ringkas">Aplikasi NUSA TV untuk Windows, Android, dan Smart TV memakai database channel yang sama. Playlist, PIN, dan profil tidak ikut pindah, jadi atur ulang di setiap perangkat.</p>
+        <p class="ringkas">Aplikasi Devizcomp untuk Windows, Android, dan Smart TV memakai database channel yang sama. Playlist, PIN, dan profil tidak ikut pindah, jadi atur ulang di setiap perangkat.</p>
       </section>
 
       <!-- Bantuan -->
@@ -245,8 +243,8 @@
           <details class="tanya" open>
             <summary><span>Bagaimana cara kerja pindah sumber otomatis?</span><i data-ikon="expand_more"></i></summary>
             <div class="jawab">
-              <p class="ringkas">Satu channel bisa punya beberapa alamat siaran. Kalau alamat pertama gagal atau tidak memberi gambar dalam 25 detik, NUSA TV langsung mencoba alamat berikutnya.</p>
-              <p class="ringkas">Urutannya mengikuti daftar “Urutan cadangan” di bagian Playlist &amp; sumber: Database NUSA TV dan playlist Anda dicoba dari atas ke bawah. Channel dengan nama sama di playlist Anda ikut dipakai sebagai cadangan.</p>
+              <p class="ringkas">Satu channel bisa punya beberapa alamat siaran. Kalau alamat pertama gagal atau tidak memberi gambar dalam 25 detik, Devizcomp langsung mencoba alamat berikutnya.</p>
+              <p class="ringkas">Urutannya mengikuti daftar “Urutan cadangan” di bagian Playlist &amp; sumber: Database Devizcomp dan playlist Anda dicoba dari atas ke bawah. Channel dengan nama sama di playlist Anda ikut dipakai sebagai cadangan.</p>
             </div>
           </details>
           <details class="tanya">
@@ -266,20 +264,20 @@
           <details class="tanya">
             <summary><span>Lupa PIN orang tua?</span><i data-ikon="expand_more"></i></summary>
             <div class="jawab">
-              <p class="ringkas">PIN hanya tersimpan di browser ini, jadi tidak bisa dikirim ulang. Hapus data situs NUSA TV lewat pengaturan browser, lalu buat PIN baru. Playlist dan profil perlu diatur ulang.</p>
+              <p class="ringkas">PIN hanya tersimpan di browser ini, jadi tidak bisa dikirim ulang. Hapus data situs Devizcomp lewat pengaturan browser, lalu buat PIN baru. Playlist dan profil perlu diatur ulang.</p>
             </div>
           </details>
           <details class="tanya">
             <summary><span>Channel tidak mau diputar?</span><i data-ikon="expand_more"></i></summary>
             <div class="jawab">
               <p class="ringkas">Tekan “Coba sumber lain” di pemutar. Sebagian siaran memang diacak atau memakai format yang tidak bisa dibuka browser.</p>
-              <p class="ringkas"><a href="masuk.html#status" class="tautan-live">Lihat arti pesan di layar pemutar</a></p>
+              
             </div>
           </details>
           <details class="tanya">
-            <summary><span>Tentang NUSA TV, ketentuan, dan privasi</span><i data-ikon="expand_more"></i></summary>
+            <summary><span>Tentang Devizcomp, ketentuan, dan privasi</span><i data-ikon="expand_more"></i></summary>
             <div class="jawab">
-              <p class="ringkas">Daftar channel berasal dari <a href="https://github.com/iptv-org/iptv" target="_blank" rel="noopener" class="tautan-live">iptv-org</a> dan berisi siaran publik / free-to-air. NUSA TV gratis, tidak memakai cookie pelacak, dan tidak menyimpan data Anda di server.</p>
+              <p class="ringkas">Daftar channel berasal dari konfigurasi aplikasi DopamineTV yang dikelola ulang oleh Devizcomp. Devizcomp gratis, tidak memakai cookie pelacak, dan tidak menyimpan data Anda di server.</p>
             </div>
           </details>
         </div>
@@ -291,7 +289,7 @@
 
 <footer class="kaki"></footer>
 
-<noscript><p style="padding:24px">NUSA TV membutuhkan JavaScript agar halaman pengaturan bisa dipakai.</p></noscript>
+<noscript><p style="padding:24px">Devizcomp membutuhkan JavaScript agar halaman pengaturan bisa dipakai.</p></noscript>
 <script src="src/app.js" type="module"></script>
 </body>
 </html>

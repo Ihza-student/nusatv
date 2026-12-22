@@ -1,0 +1,800 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NUSA TV — WEB-01 Home</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0B0B0F',
+        'on-background': '#FFFFFF',
+        'surface': '#16161C',
+        'on-surface': '#FFFFFF',
+        'surface-elevated': '#1F1F28',
+        'on-surface-elevated': '#FFFFFF',
+        'surface-hover': '#272733',
+        'on-surface-hover': '#FFFFFF',
+        'primary': '#E50914',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#F40612',
+        'on-primary-hover': '#0D0D0D',
+        'live': '#22D3EE',
+        'on-live': '#0B0B0F',
+        'text-primary': '#FFFFFF',
+        'text-secondary': '#A1A1AA',
+        'success': '#22C55E',
+        'on-success': '#0B0B0F',
+        'warning': '#F59E0B',
+        'on-warning': '#0B0B0F',
+        'outline': '#303036',
+        'outline-strong': '#52525B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    html.larger-text {
+      font-size: 118.75%;
+    }
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    .live-dot-pulse {
+      animation: livePulse 1.6s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .live-dot-pulse { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary text-[18px] leading-[28px]">
+  <div class="min-h-[1024px] flex flex-col bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sticky Top Header (80px horizontal page margin, 18px nav links with 28px gap) -->
+    <header class="sticky top-0 z-40 h-[80px] bg-surface border-b border-outline px-6 lg:px-[80px] flex items-center justify-between gap-4">
+      <!-- Left: Wordmark + Primary Navigation -->
+      <div class="flex items-center gap-5 min-w-0">
+        <a href="#top" class="flex items-center shrink-0 rounded py-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-live focus-visible:outline-offset-2" aria-label="DEVIZCOMP TV Channel Home">
+          <svg width="192" height="44" viewBox="0 0 192 44" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DEVIZCOMP TV CHANNEL" class="h-[44px] w-auto block">
+            <!-- Thick #FF5B36 C open on the right -->
+            <path d="M 31.8 11.9 A 14 14 0 1 0 31.8 32.1" stroke="#FF5B36" stroke-width="8" stroke-linecap="butt"></path>
+            <!-- Solid white circle inside the mouth of the C -->
+            <circle cx="28.5" cy="22" r="4.6" fill="#FFFFFF"></circle>
+            <!-- Heavy white uppercase geometric italic wordmark slanted ~9 deg right -->
+            <g transform="translate(50, 21) skewX(-9)">
+              <text x="0" y="0" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="19.5" font-weight="800" letter-spacing="0.9">DEVIZCOMP</text>
+            </g>
+            <!-- Small grey widely letterspaced semi-bold descriptor slanted ~9 deg right -->
+            <g transform="translate(50, 33) skewX(-9)">
+              <text x="0" y="0" fill="#A1A1AA" font-family="Inter, sans-serif" font-size="7.2" font-weight="600" letter-spacing="3.2">TV CHANNEL</text>
+            </g>
+            <!-- Thin white horizontal rule with red end segment -->
+            <line x1="50" y1="39" x2="170" y2="39" stroke="#FFFFFF" stroke-width="1.5"></line>
+            <line x1="170" y1="39" x2="184" y2="39" stroke="#FF5B36" stroke-width="1.5"></line>
+          </svg>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden xl:flex items-center gap-5 min-w-0">
+          <a href="#home" aria-current="page" class="h-[80px] inline-flex items-center border-b-2 border-primary text-text-primary text-[18px] leading-[24px] font-medium px-1 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-live focus-visible:outline-offset-2">Home</a>
+          <a href="../web-02-live-tv-guide-player/WEB-02-Live-TV-Guide-Player.html" class="h-[80px] inline-flex items-center border-b-2 border-transparent text-text-secondary hover:text-text-primary text-[18px] leading-[24px] font-medium px-1 shrink-0 transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-live focus-visible:outline-offset-2">Live TV</a>
+          <a href="../web-03-channels-directory-search/WEB-03-Channels-Directory-Search.html" class="h-[80px] inline-flex items-center border-b-2 border-transparent text-text-secondary hover:text-text-primary text-[18px] leading-[24px] font-medium px-1 shrink-0 transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-live focus-visible:outline-offset-2">Channels</a>
+          <a href="#movies" class="h-[80px] inline-flex items-center border-b-2 border-transparent text-text-secondary hover:text-text-primary text-[18px] leading-[24px] font-medium px-1 shrink-0 transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-live focus-visible:outline-offset-2">Movies</a>
+          <a href="#series" class="h-[80px] inline-flex items-center border-b-2 border-transparent text-text-secondary hover:text-text-primary text-[18px] leading-[24px] font-medium px-1 shrink-0 transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-live focus-visible:outline-offset-2">Series</a>
+          <a href="#my-list" class="h-[80px] inline-flex items-center border-b-2 border-transparent text-text-secondary hover:text-text-primary text-[18px] leading-[24px] font-medium px-1 shrink-0 transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-live focus-visible:outline-offset-2">My List</a>
+        </nav>
+      </div>
+
+      <!-- Right: Search, Country Selector, Larger Text, Notifications, Profile -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <!-- Expandable Search -->
+        <div class="flex items-center">
+          <div id="search-box" class="hidden items-center bg-surface-elevated border border-outline rounded px-3 h-11 mr-2">
+            <span class="material-symbols-outlined text-[20px] text-text-secondary mr-2" aria-hidden="true">search</span>
+            <input id="search-input" type="search" placeholder="Search channels..." aria-label="Search channels, shows, and movies" class="bg-transparent border-0 p-0 text-[17px] text-text-primary placeholder:text-text-secondary focus:ring-0 w-40">
+            <button id="search-close" type="button" aria-label="Close search" class="text-text-secondary hover:text-text-primary ml-2 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <button id="search-toggle" type="button" title="Search channels and programs" aria-label="Open search" aria-expanded="false" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-elevated text-text-primary border border-outline hover:bg-surface-hover hover:border-outline-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-live focus-visible:outline-offset-2">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+          </button>
+        </div>
+
+        <!-- Country Selector Chip -->
+        <button type="button" title="Filter broadcast channels by country" aria-label="All countries" class="hidden sm:inline-flex items-center gap-2 px-3.5 h-11 rounded-full bg-surface-elevated text-text-primary border border-outline hover:bg-surface-hover hover:border-outline-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-live focus-visible:outline-offset-2">
+          <svg width="20" height="14" viewBox="0 0 20 14" fill="none" aria-hidden="true" class="rounded-sm shrink-0">
+            <rect width="20" height="14" rx="2" fill="#1F1F28" stroke="#52525B"></rect>
+            <circle cx="10" cy="7" r="4.5" stroke="#22D3EE" stroke-width="1.2"></circle>
+            <path d="M5.5 7H14.5M10 2.5V11.5" stroke="#22D3EE" stroke-width="1.2"></path>
+          </svg>
+          <span class="hidden md:inline text-[17px] font-medium whitespace-nowrap">All countries</span>
+          <span class="hidden md:inline-block material-symbols-outlined text-[18px] text-text-secondary" aria-hidden="true">expand_more</span>
+        </button>
+
+        <!-- Larger Text Accessibility Toggle -->
+        <button id="larger-text-toggle" type="button" role="switch" aria-checked="false" title="Increase text size for easier reading" aria-label="Larger text" class="hidden sm:inline-flex items-center gap-2 px-3.5 h-11 rounded-full bg-surface-elevated text-text-primary border border-outline hover:bg-surface-hover hover:border-outline-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-live focus-visible:outline-offset-2">
+          <span class="material-symbols-outlined text-[20px] text-text-primary" aria-hidden="true">text_fields</span>
+          <span class="hidden md:inline text-[17px] font-medium whitespace-nowrap">Larger text</span>
+          <span id="larger-text-pill" class="hidden 2xl:inline-flex w-8 h-4 rounded-full bg-outline relative items-center px-0.5 transition-colors duration-state-change" aria-hidden="true">
+            <span id="larger-text-knob" class="w-3 h-3 rounded-full bg-text-primary transition-transform duration-state-change"></span>
+          </span>
+        </button>
+
+        <!-- Notification Bell with Red Dot -->
+        <button type="button" title="Notifications (2 new live alerts)" aria-label="Notifications, 2 unread" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-elevated text-text-primary border border-outline hover:bg-surface-hover hover:border-outline-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-live focus-visible:outline-offset-2">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+          <span class="absolute top-2.5 right-2.5 w-2.5 h-2.5 rounded-full bg-primary border border-surface-elevated" aria-hidden="true"></span>
+        </button>
+
+        <!-- Profile Avatar with Dropdown Arrow -->
+        <a href="../web-04-account-playlists-parental-control/WEB-04-Account-Playlists-Parental-Control.html" title="Account and profiles" aria-label="Profile menu" class="inline-flex items-center gap-1 pl-1.5 pr-2.5 h-11 rounded-full bg-surface-elevated border border-outline hover:bg-surface-hover hover:border-outline-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-live focus-visible:outline-offset-2">
+          <img src="images/image_1.png" alt="Profile avatar" class="w-8 h-8 rounded-full object-cover">
+          <span class="material-symbols-outlined text-[18px] text-text-secondary" aria-hidden="true">expand_more</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1 flex flex-col gap-[64px]">
+
+      <!-- Full-Width 16:9 Hero Section -->
+      <section aria-label="Featured live broadcast" class="relative w-full min-h-[560px] md:aspect-video md:max-h-[720px] bg-surface overflow-hidden border-b border-outline">
+        <img src="images/image_2.png" alt="Live broadcast still from BBC One UK: Planet Earth III Highlands" class="w-full h-full object-cover">
+        <!-- Cinematic dark gradient scrim for accessible text contrast -->
+        <div class="absolute inset-0 bg-gradient-to-r from-background via-background/90 to-transparent" aria-hidden="true"></div>
+        <div class="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-background to-transparent" aria-hidden="true"></div>
+
+        <div class="absolute inset-0 px-6 lg:px-[80px] flex flex-col justify-center max-w-4xl gap-[20px]">
+          <!-- Channel Name + LIVE Pill -->
+          <div class="flex flex-wrap items-center gap-[20px]">
+            <span class="inline-flex items-center gap-3 px-5 py-2.5 rounded bg-surface-elevated text-text-primary border border-outline text-[17px] font-semibold">
+              <span class="w-3 h-3 rounded-sm bg-text-primary inline-block" aria-hidden="true"></span>
+              BBC One UK
+            </span>
+
+            <span class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-primary text-on-primary text-[17px] font-semibold tracking-wide">
+              <span class="w-2.5 h-2.5 rounded-full bg-on-primary live-dot-pulse" aria-hidden="true"></span>
+              LIVE
+            </span>
+          </div>
+
+          <!-- 56px Bold Program Title -->
+          <h1 class="font-display text-[38px] leading-[46px] md:text-[56px] md:leading-[64px] font-bold text-text-primary text-balance">
+            Planet Earth III: Highlands
+          </h1>
+
+          <!-- Schedule & Thin Red Progress Bar (17px secondary, 14px gap) -->
+          <div class="flex flex-col gap-[14px] max-w-lg">
+            <p class="text-[17px] leading-[26px] font-medium text-text-primary tabular-nums">
+              20:00 - 21:00 - 48 minutes left
+            </p>
+            <div class="w-full h-1.5 rounded-full bg-outline overflow-hidden" role="progressbar" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100" aria-label="Broadcast progress: 48 minutes remaining">
+              <div class="h-full w-1/5 bg-primary"></div>
+            </div>
+          </div>
+
+          <!-- Two-Line Description (18px body text) -->
+          <p class="text-[18px] leading-[28px] text-text-secondary max-w-prose text-pretty line-clamp-2">
+            Journey across Scotland&#39;s dramatic peaks where golden eagles and red deer endure fierce Atlantic winters. Filmed in ultra-high definition with natural soundscapes.
+          </p>
+
+          <!-- Action Buttons: >= 56px tall, 28px horizontal padding, 20px gap -->
+          <div class="flex flex-wrap items-center gap-[20px] pt-2">
+            <button type="button" class="inline-flex items-center justify-center gap-3 px-[28px] min-h-[56px] rounded bg-primary text-on-primary text-[18px] font-semibold hover:bg-primary/90 active:scale-[0.98] transition-transform duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-live focus-visible:outline-offset-2">
+              <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+              <span>Watch now</span>
+            </button>
+
+            <button type="button" class="inline-flex items-center justify-center gap-3 px-[28px] min-h-[56px] rounded bg-surface-elevated text-on-surface-elevated border border-outline text-[18px] font-semibold hover:bg-surface-hover hover:border-outline-strong active:scale-[0.98] transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-live focus-visible:outline-offset-2">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add</span>
+              <span>Add to my list</span>
+            </button>
+
+            <button type="button" class="inline-flex items-center justify-center gap-3 px-[28px] min-h-[56px] rounded bg-transparent text-text-primary text-[18px] font-semibold hover:bg-surface-elevated active:scale-[0.98] transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-live focus-visible:outline-offset-2">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">info</span>
+              <span>More info</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Filter Chips Row (>= 56px tall, 28px horizontal padding, 20px gap) -->
+      <section aria-label="Category filters" class="px-6 lg:px-[80px]">
+        <div id="filter-chips" class="flex flex-wrap items-center gap-[20px]" role="group" aria-label="Filter by category">
+          <button aria-pressed="true" type="button" class="filter-chip inline-flex items-center px-[28px] min-h-[56px] rounded-full bg-primary text-on-primary border border-primary text-[18px] font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-live focus-visible:outline-offset-2">All</button>
+          <button aria-pressed="false" type="button" class="filter-chip inline-flex items-center px-[28px] min-h-[56px] rounded-full bg-surface-elevated text-text-primary border border-outline text-[18px] font-medium hover:bg-surface-hover hover:border-outline-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-live focus-visible:outline-offset-2">News</button>
+          <button aria-pressed="false" type="button" class="filter-chip inline-flex items-center px-[28px] min-h-[56px] rounded-full bg-surface-elevated text-text-primary border border-outline text-[18px] font-medium hover:bg-surface-hover hover:border-outline-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-live focus-visible:outline-offset-2">Sports</button>
+          <button aria-pressed="false" type="button" class="filter-chip inline-flex items-center px-[28px] min-h-[56px] rounded-full bg-surface-elevated text-text-primary border border-outline text-[18px] font-medium hover:bg-surface-hover hover:border-outline-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-live focus-visible:outline-offset-2">Movies</button>
+          <button aria-pressed="false" type="button" class="filter-chip inline-flex items-center px-[28px] min-h-[56px] rounded-full bg-surface-elevated text-text-primary border border-outline text-[18px] font-medium hover:bg-surface-hover hover:border-outline-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-live focus-visible:outline-offset-2">Kids</button>
+          <button aria-pressed="false" type="button" class="filter-chip inline-flex items-center px-[28px] min-h-[56px] rounded-full bg-surface-elevated text-text-primary border border-outline text-[18px] font-medium hover:bg-surface-hover hover:border-outline-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-live focus-visible:outline-offset-2">Music</button>
+          <button aria-pressed="false" type="button" class="filter-chip inline-flex items-center px-[28px] min-h-[56px] rounded-full bg-surface-elevated text-text-primary border border-outline text-[18px] font-medium hover:bg-surface-hover hover:border-outline-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-live focus-visible:outline-offset-2">Documentary</button>
+        </div>
+      </section>
+
+      <!-- Content Rows Container (80px page margin, 64px vertical gap between sections) -->
+      <div class="px-6 lg:px-[80px] flex flex-col gap-[64px]">
+
+        <!-- Row 1: Continue watching (4 cards, 32px gap, 20px internal padding, 14px line gap) -->
+        <section aria-labelledby="row-continue" class="group/row relative flex flex-col gap-[24px]">
+          <div class="flex items-baseline justify-between gap-6">
+            <h2 id="row-continue" class="font-headline text-[30px] leading-[38px] font-bold text-text-primary">Continue watching</h2>
+            <a href="#continue-all" class="inline-flex items-center gap-2 text-text-secondary hover:text-text-primary text-[18px] font-medium rounded px-2 py-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+              <span>See all</span>
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">chevron_right</span>
+            </a>
+          </div>
+
+          <div class="relative">
+            <button type="button" aria-label="Scroll Continue watching left" class="opacity-0 group-hover/row:opacity-100 focus-visible:opacity-100 transition-opacity duration-state-change absolute -left-6 top-1/3 z-20 w-14 h-14 rounded-full bg-surface-elevated border border-outline text-text-primary flex items-center justify-center hover:bg-surface-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+              <span class="material-symbols-outlined text-[26px]" aria-hidden="true">chevron_left</span>
+            </button>
+            <button type="button" aria-label="Scroll Continue watching right" class="opacity-0 group-hover/row:opacity-100 focus-visible:opacity-100 transition-opacity duration-state-change absolute -right-6 top-1/3 z-20 w-14 h-14 rounded-full bg-surface-elevated border border-outline text-text-primary flex items-center justify-center hover:bg-surface-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+              <span class="material-symbols-outlined text-[26px]" aria-hidden="true">chevron_right</span>
+            </button>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-[32px] items-stretch">
+              <article tabindex="0" class="flex flex-col h-full bg-surface-elevated border border-outline rounded-md overflow-hidden hover:border-outline-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-live focus-visible:outline-offset-2">
+                <div class="relative aspect-video w-full bg-surface overflow-hidden">
+                  <img src="images/image_3.png" alt="NHK Japan — Journeys in Kyoto" class="w-full h-full object-cover">
+                  <div class="absolute bottom-0 inset-x-0 h-1.5 bg-outline">
+                    <div class="h-full w-3/4 bg-primary"></div>
+                  </div>
+                </div>
+                <div class="p-[20px] flex flex-col gap-[14px]">
+                  <h3 class="text-[18px] leading-[26px] font-semibold text-text-primary truncate">Journeys in Japan: Kyoto</h3>
+                  <p class="text-[17px] leading-[24px] text-text-secondary truncate">NHK Japan</p>
+                </div>
+              </article>
+
+              <article tabindex="0" class="flex flex-col h-full bg-surface-elevated border border-outline rounded-md overflow-hidden hover:border-outline-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-live focus-visible:outline-offset-2">
+                <div class="relative aspect-video w-full bg-surface overflow-hidden">
+                  <img src="images/image_4.png" alt="TRANS7 Indonesia — Jejak Petualang" class="w-full h-full object-cover">
+                  <div class="absolute bottom-0 inset-x-0 h-1.5 bg-outline">
+                    <div class="h-full w-1/2 bg-primary"></div>
+                  </div>
+                </div>
+                <div class="p-[20px] flex flex-col gap-[14px]">
+                  <h3 class="text-[18px] leading-[26px] font-semibold text-text-primary truncate">Jejak Petualang: Ubud</h3>
+                  <p class="text-[17px] leading-[24px] text-text-secondary truncate">TRANS7 Indonesia</p>
+                </div>
+              </article>
+
+              <article tabindex="0" class="flex flex-col h-full bg-surface-elevated border border-outline rounded-md overflow-hidden hover:border-outline-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-live focus-visible:outline-offset-2">
+                <div class="relative aspect-video w-full bg-surface overflow-hidden">
+                  <img src="images/image_5.png" alt="Star Plus India — Anupamaa" class="w-full h-full object-cover">
+                  <div class="absolute bottom-0 inset-x-0 h-1.5 bg-outline">
+                    <div class="h-full w-2/3 bg-primary"></div>
+                  </div>
+                </div>
+                <div class="p-[20px] flex flex-col gap-[14px]">
+                  <h3 class="text-[18px] leading-[26px] font-semibold text-text-primary truncate">Anupamaa: Episode 1412</h3>
+                  <p class="text-[17px] leading-[24px] text-text-secondary truncate">Star Plus India</p>
+                </div>
+              </article>
+
+              <article tabindex="0" class="flex flex-col h-full bg-surface-elevated border border-outline rounded-md overflow-hidden hover:border-outline-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-live focus-visible:outline-offset-2">
+                <div class="relative aspect-video w-full bg-surface overflow-hidden">
+                  <img src="images/image_2.png" alt="BBC One UK — Planet Earth III" class="w-full h-full object-cover">
+                  <div class="absolute bottom-0 inset-x-0 h-1.5 bg-outline">
+                    <div class="h-full w-1/5 bg-primary"></div>
+                  </div>
+                </div>
+                <div class="p-[20px] flex flex-col gap-[14px]">
+                  <h3 class="text-[18px] leading-[26px] font-semibold text-text-primary truncate">Planet Earth III: Highlands</h3>
+                  <p class="text-[17px] leading-[24px] text-text-secondary truncate">BBC One UK</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- Row 2: Popular live now (1 card in hover state with play overlay + action bar) -->
+        <section aria-labelledby="row-popular" class="group/row relative flex flex-col gap-[24px]">
+          <div class="flex items-baseline justify-between gap-6">
+            <h2 id="row-popular" class="font-headline text-[30px] leading-[38px] font-bold text-text-primary">Popular live now</h2>
+            <a href="#popular-all" class="inline-flex items-center gap-2 text-text-secondary hover:text-text-primary text-[18px] font-medium rounded px-2 py-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+              <span>See all</span>
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">chevron_right</span>
+            </a>
+          </div>
+
+          <div class="relative">
+            <button type="button" aria-label="Scroll Popular live now left" class="opacity-0 group-hover/row:opacity-100 focus-visible:opacity-100 transition-opacity duration-state-change absolute -left-6 top-1/3 z-20 w-14 h-14 rounded-full bg-surface-elevated border border-outline text-text-primary flex items-center justify-center hover:bg-surface-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+              <span class="material-symbols-outlined text-[26px]" aria-hidden="true">chevron_left</span>
+            </button>
+            <button type="button" aria-label="Scroll Popular live now right" class="opacity-0 group-hover/row:opacity-100 focus-visible:opacity-100 transition-opacity duration-state-change absolute -right-6 top-1/3 z-20 w-14 h-14 rounded-full bg-surface-elevated border border-outline text-text-primary flex items-center justify-center hover:bg-surface-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+              <span class="material-symbols-outlined text-[26px]" aria-hidden="true">chevron_right</span>
+            </button>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-[32px] items-stretch">
+              <!-- Card 1 -->
+              <article tabindex="0" class="flex flex-col h-full bg-surface-elevated border border-outline rounded-md overflow-hidden hover:border-outline-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-live focus-visible:outline-offset-2">
+                <div class="relative aspect-video w-full bg-surface overflow-hidden">
+                  <img src="images/image_6.png" alt="CNN USA — Anderson Cooper 360" class="w-full h-full object-cover">
+                  <div class="absolute bottom-0 inset-x-0 h-1.5 bg-outline">
+                    <div class="h-full w-3/5 bg-live"></div>
+                  </div>
+                </div>
+                <div class="p-[20px] flex flex-col gap-[14px]">
+                  <h3 class="text-[18px] leading-[26px] font-semibold text-text-primary truncate">Anderson Cooper 360</h3>
+                  <p class="text-[17px] leading-[24px] text-text-secondary tabular-nums truncate">CNN USA · 94,200 watching</p>
+                </div>
+              </article>
+
+              <!-- Card 2: Hover State (scaled up with play overlay + action bar) -->
+              <article tabindex="0" class="relative z-10 flex flex-col h-full bg-surface-elevated border border-outline-strong rounded-md overflow-hidden scale-[1.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-live focus-visible:outline-offset-2">
+                <div class="relative aspect-video w-full bg-surface overflow-hidden">
+                  <img src="images/image_7.png" alt="beIN Sports 1 France — Ligue 1 Matchday Live" class="w-full h-full object-cover">
+                  <div class="absolute inset-0 bg-background/60 flex items-center justify-center">
+                    <button type="button" aria-label="Play beIN Sports 1 France" class="w-14 h-14 rounded-full bg-primary text-on-primary flex items-center justify-center hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-live focus-visible:outline-offset-2">
+                      <span class="material-symbols-outlined text-[32px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+                    </button>
+                  </div>
+                  <div class="absolute bottom-0 inset-x-0 h-1.5 bg-outline">
+                    <div class="h-full w-4/5 bg-live"></div>
+                  </div>
+                </div>
+                <div class="p-[20px] flex flex-col gap-[14px]">
+                  <h3 class="text-[18px] leading-[26px] font-semibold text-text-primary truncate">Ligue 1 Matchday Live</h3>
+                  <div class="flex items-center justify-between gap-3">
+                    <p class="text-[17px] leading-[24px] text-text-secondary tabular-nums truncate">128,400 watching</p>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <button type="button" title="Watch live" aria-label="Play" class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+                        <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+                      </button>
+                      <button type="button" title="Add to my list" aria-label="Add to my list" class="w-10 h-10 rounded-full bg-surface border border-outline text-text-primary flex items-center justify-center hover:bg-surface-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+                        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+                      </button>
+                      <button type="button" title="More info" aria-label="More info" class="w-10 h-10 rounded-full bg-surface border border-outline text-text-primary flex items-center justify-center hover:bg-surface-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+                        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">info</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 3 -->
+              <article tabindex="0" class="flex flex-col h-full bg-surface-elevated border border-outline rounded-md overflow-hidden hover:border-outline-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-live focus-visible:outline-offset-2">
+                <div class="relative aspect-video w-full bg-surface overflow-hidden">
+                  <img src="images/image_8.png" alt="Al Jazeera Qatar — NewsHour" class="w-full h-full object-cover">
+                  <div class="absolute bottom-0 inset-x-0 h-1.5 bg-outline">
+                    <div class="h-full w-2/5 bg-live"></div>
+                  </div>
+                </div>
+                <div class="p-[20px] flex flex-col gap-[14px]">
+                  <h3 class="text-[18px] leading-[26px] font-semibold text-text-primary truncate">Al Jazeera NewsHour</h3>
+                  <p class="text-[17px] leading-[24px] text-text-secondary tabular-nums truncate">Al Jazeera · 61,900 watching</p>
+                </div>
+              </article>
+
+              <!-- Card 4 -->
+              <article tabindex="0" class="flex flex-col h-full bg-surface-elevated border border-outline rounded-md overflow-hidden hover:border-outline-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-live focus-visible:outline-offset-2">
+                <div class="relative aspect-video w-full bg-surface overflow-hidden">
+                  <img src="images/image_9.png" alt="DAZN Germany — Bundesliga Topspiel" class="w-full h-full object-cover">
+                  <div class="absolute bottom-0 inset-x-0 h-1.5 bg-outline">
+                    <div class="h-full w-3/4 bg-live"></div>
+                  </div>
+                </div>
+                <div class="p-[20px] flex flex-col gap-[14px]">
+                  <h3 class="text-[18px] leading-[26px] font-semibold text-text-primary truncate">Bundesliga Topspiel</h3>
+                  <p class="text-[17px] leading-[24px] text-text-secondary tabular-nums truncate">DAZN Germany · 83,500 watching</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- Row 3: Channels by country (4 cards max per row, 32px gap, 20px internal padding) -->
+        <section aria-labelledby="row-countries" class="group/row relative flex flex-col gap-[24px]">
+          <div class="flex items-baseline justify-between gap-6">
+            <h2 id="row-countries" class="font-headline text-[30px] leading-[38px] font-bold text-text-primary">Channels by country</h2>
+            <a href="../web-03-channels-directory-search/WEB-03-Channels-Directory-Search.html" class="inline-flex items-center gap-2 text-text-secondary hover:text-text-primary text-[18px] font-medium rounded px-2 py-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+              <span>See all</span>
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">chevron_right</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-[32px] items-stretch">
+            <!-- Indonesia 312 -->
+            <a href="#country-id" class="flex flex-col justify-between p-[20px] gap-[20px] bg-surface-elevated border border-outline rounded-md hover:bg-surface-hover hover:border-outline-strong transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-live focus-visible:outline-offset-2">
+              <div class="flex items-center justify-between gap-4">
+                <svg width="36" height="24" viewBox="0 0 28 20" aria-hidden="true" class="rounded-sm border border-outline">
+                  <rect width="28" height="10" fill="#E50914"></rect>
+                  <rect y="10" width="28" height="10" fill="#FFFFFF"></rect>
+                </svg>
+                <span class="material-symbols-outlined text-[22px] text-text-secondary" aria-hidden="true">arrow_forward</span>
+              </div>
+              <div class="flex flex-col gap-[14px]">
+                <h3 class="text-[18px] leading-[26px] font-semibold text-text-primary truncate">Indonesia</h3>
+                <p class="text-[17px] leading-[24px] text-text-secondary tabular-nums">312 channels</p>
+              </div>
+            </a>
+
+            <!-- United States 940 -->
+            <a href="#country-us" class="flex flex-col justify-between p-[20px] gap-[20px] bg-surface-elevated border border-outline rounded-md hover:bg-surface-hover hover:border-outline-strong transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-live focus-visible:outline-offset-2">
+              <div class="flex items-center justify-between gap-4">
+                <svg width="36" height="24" viewBox="0 0 28 20" aria-hidden="true" class="rounded-sm border border-outline">
+                  <rect width="28" height="20" fill="#FFFFFF"></rect>
+                  <rect y="0" width="28" height="3" fill="#E50914"></rect>
+                  <rect y="6" width="28" height="3" fill="#E50914"></rect>
+                  <rect y="12" width="28" height="3" fill="#E50914"></rect>
+                  <rect y="17" width="28" height="3" fill="#E50914"></rect>
+                  <rect width="12" height="11" fill="#1E3A8A"></rect>
+                </svg>
+                <span class="material-symbols-outlined text-[22px] text-text-secondary" aria-hidden="true">arrow_forward</span>
+              </div>
+              <div class="flex flex-col gap-[14px]">
+                <h3 class="text-[18px] leading-[26px] font-semibold text-text-primary truncate">United States</h3>
+                <p class="text-[17px] leading-[24px] text-text-secondary tabular-nums">940 channels</p>
+              </div>
+            </a>
+
+            <!-- United Kingdom 420 -->
+            <a href="#country-uk" class="flex flex-col justify-between p-[20px] gap-[20px] bg-surface-elevated border border-outline rounded-md hover:bg-surface-hover hover:border-outline-strong transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-live focus-visible:outline-offset-2">
+              <div class="flex items-center justify-between gap-4">
+                <svg width="36" height="24" viewBox="0 0 28 20" aria-hidden="true" class="rounded-sm border border-outline">
+                  <rect width="28" height="20" fill="#1E3A8A"></rect>
+                  <path d="M0 0L28 20M28 0L0 20" stroke="#FFFFFF" stroke-width="3"></path>
+                  <path d="M14 0V20M0 10H28" stroke="#FFFFFF" stroke-width="5"></path>
+                  <path d="M14 0V20M0 10H28" stroke="#E50914" stroke-width="3"></path>
+                </svg>
+                <span class="material-symbols-outlined text-[22px] text-text-secondary" aria-hidden="true">arrow_forward</span>
+              </div>
+              <div class="flex flex-col gap-[14px]">
+                <h3 class="text-[18px] leading-[26px] font-semibold text-text-primary truncate">United Kingdom</h3>
+                <p class="text-[17px] leading-[24px] text-text-secondary tabular-nums">420 channels</p>
+              </div>
+            </a>
+
+            <!-- Japan 180 -->
+            <a href="#country-jp" class="flex flex-col justify-between p-[20px] gap-[20px] bg-surface-elevated border border-outline rounded-md hover:bg-surface-hover hover:border-outline-strong transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-live focus-visible:outline-offset-2">
+              <div class="flex items-center justify-between gap-4">
+                <svg width="36" height="24" viewBox="0 0 28 20" aria-hidden="true" class="rounded-sm border border-outline">
+                  <rect width="28" height="20" fill="#FFFFFF"></rect>
+                  <circle cx="14" cy="10" r="5" fill="#E50914"></circle>
+                </svg>
+                <span class="material-symbols-outlined text-[22px] text-text-secondary" aria-hidden="true">arrow_forward</span>
+              </div>
+              <div class="flex flex-col gap-[14px]">
+                <h3 class="text-[18px] leading-[26px] font-semibold text-text-primary truncate">Japan</h3>
+                <p class="text-[17px] leading-[24px] text-text-secondary tabular-nums">180 channels</p>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <!-- Row 4: Sports -->
+        <section aria-labelledby="row-sports" class="group/row relative flex flex-col gap-[24px]">
+          <div class="flex items-baseline justify-between gap-6">
+            <h2 id="row-sports" class="font-headline text-[30px] leading-[38px] font-bold text-text-primary">Sports</h2>
+            <a href="#sports-all" class="inline-flex items-center gap-2 text-text-secondary hover:text-text-primary text-[18px] font-medium rounded px-2 py-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+              <span>See all</span>
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">chevron_right</span>
+            </a>
+          </div>
+
+          <div class="relative">
+            <button type="button" aria-label="Scroll Sports left" class="opacity-0 group-hover/row:opacity-100 focus-visible:opacity-100 transition-opacity duration-state-change absolute -left-6 top-1/3 z-20 w-14 h-14 rounded-full bg-surface-elevated border border-outline text-text-primary flex items-center justify-center hover:bg-surface-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+              <span class="material-symbols-outlined text-[26px]" aria-hidden="true">chevron_left</span>
+            </button>
+            <button type="button" aria-label="Scroll Sports right" class="opacity-0 group-hover/row:opacity-100 focus-visible:opacity-100 transition-opacity duration-state-change absolute -right-6 top-1/3 z-20 w-14 h-14 rounded-full bg-surface-elevated border border-outline text-text-primary flex items-center justify-center hover:bg-surface-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+              <span class="material-symbols-outlined text-[26px]" aria-hidden="true">chevron_right</span>
+            </button>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-[32px] items-stretch">
+              <article tabindex="0" class="flex flex-col h-full bg-surface-elevated border border-outline rounded-md overflow-hidden hover:border-outline-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-live focus-visible:outline-offset-2">
+                <div class="relative aspect-video w-full bg-surface overflow-hidden">
+                  <img src="images/image_7.png" alt="beIN Sports 1 France" class="w-full h-full object-cover">
+                  <div class="absolute bottom-0 inset-x-0 h-1.5 bg-outline">
+                    <div class="h-full w-4/5 bg-live"></div>
+                  </div>
+                </div>
+                <div class="p-[20px] flex flex-col gap-[14px]">
+                  <h3 class="text-[18px] leading-[26px] font-semibold text-text-primary truncate">PSG vs Lyon: Matchday 16</h3>
+                  <p class="text-[17px] leading-[24px] text-text-secondary tabular-nums truncate">beIN Sports 1 · 20:00 - 22:00</p>
+                </div>
+              </article>
+
+              <article tabindex="0" class="flex flex-col h-full bg-surface-elevated border border-outline rounded-md overflow-hidden hover:border-outline-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-live focus-visible:outline-offset-2">
+                <div class="relative aspect-video w-full bg-surface overflow-hidden">
+                  <img src="images/image_9.png" alt="DAZN Germany" class="w-full h-full object-cover">
+                  <div class="absolute bottom-0 inset-x-0 h-1.5 bg-outline">
+                    <div class="h-full w-3/5 bg-live"></div>
+                  </div>
+                </div>
+                <div class="p-[20px] flex flex-col gap-[14px]">
+                  <h3 class="text-[18px] leading-[26px] font-semibold text-text-primary truncate">Bundesliga: Bayern vs Dortmund</h3>
+                  <p class="text-[17px] leading-[24px] text-text-secondary tabular-nums truncate">DAZN Germany · 20:30 - 22:15</p>
+                </div>
+              </article>
+
+              <article tabindex="0" class="flex flex-col h-full bg-surface-elevated border border-outline rounded-md overflow-hidden hover:border-outline-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-live focus-visible:outline-offset-2">
+                <div class="relative aspect-video w-full bg-surface overflow-hidden">
+                  <img src="images/image_7.png" alt="BBC One UK Match of the Day" class="w-full h-full object-cover">
+                  <div class="absolute bottom-0 inset-x-0 h-1.5 bg-outline">
+                    <div class="h-full w-1/3 bg-live"></div>
+                  </div>
+                </div>
+                <div class="p-[20px] flex flex-col gap-[14px]">
+                  <h3 class="text-[18px] leading-[26px] font-semibold text-text-primary truncate">Match of the Day Highlights</h3>
+                  <p class="text-[17px] leading-[24px] text-text-secondary tabular-nums truncate">BBC One UK · 21:00 - 22:30</p>
+                </div>
+              </article>
+
+              <article tabindex="0" class="flex flex-col h-full bg-surface-elevated border border-outline rounded-md overflow-hidden hover:border-outline-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-live focus-visible:outline-offset-2">
+                <div class="relative aspect-video w-full bg-surface overflow-hidden">
+                  <img src="images/image_9.png" alt="TRANS7 Indonesia MotoGP" class="w-full h-full object-cover">
+                  <div class="absolute bottom-0 inset-x-0 h-1.5 bg-outline">
+                    <div class="h-full w-2/5 bg-live"></div>
+                  </div>
+                </div>
+                <div class="p-[20px] flex flex-col gap-[14px]">
+                  <h3 class="text-[18px] leading-[26px] font-semibold text-text-primary truncate">MotoGP Mandalika Replay</h3>
+                  <p class="text-[17px] leading-[24px] text-text-secondary tabular-nums truncate">TRANS7 · 20:00 - 21:30</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- Row 5: News -->
+        <section aria-labelledby="row-news" class="group/row relative flex flex-col gap-[24px]">
+          <div class="flex items-baseline justify-between gap-6">
+            <h2 id="row-news" class="font-headline text-[30px] leading-[38px] font-bold text-text-primary">News</h2>
+            <a href="#news-all" class="inline-flex items-center gap-2 text-text-secondary hover:text-text-primary text-[18px] font-medium rounded px-2 py-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+              <span>See all</span>
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">chevron_right</span>
+            </a>
+          </div>
+
+          <div class="relative">
+            <button type="button" aria-label="Scroll News left" class="opacity-0 group-hover/row:opacity-100 focus-visible:opacity-100 transition-opacity duration-state-change absolute -left-6 top-1/3 z-20 w-14 h-14 rounded-full bg-surface-elevated border border-outline text-text-primary flex items-center justify-center hover:bg-surface-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+              <span class="material-symbols-outlined text-[26px]" aria-hidden="true">chevron_left</span>
+            </button>
+            <button type="button" aria-label="Scroll News right" class="opacity-0 group-hover/row:opacity-100 focus-visible:opacity-100 transition-opacity duration-state-change absolute -right-6 top-1/3 z-20 w-14 h-14 rounded-full bg-surface-elevated border border-outline text-text-primary flex items-center justify-center hover:bg-surface-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+              <span class="material-symbols-outlined text-[26px]" aria-hidden="true">chevron_right</span>
+            </button>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-[32px] items-stretch">
+              <article tabindex="0" class="flex flex-col h-full bg-surface-elevated border border-outline rounded-md overflow-hidden hover:border-outline-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-live focus-visible:outline-offset-2">
+                <div class="relative aspect-video w-full bg-surface overflow-hidden">
+                  <img src="images/image_6.png" alt="CNN USA — CNN Tonight Live" class="w-full h-full object-cover">
+                  <div class="absolute bottom-0 inset-x-0 h-1.5 bg-outline">
+                    <div class="h-full w-1/2 bg-live"></div>
+                  </div>
+                </div>
+                <div class="p-[20px] flex flex-col gap-[14px]">
+                  <h3 class="text-[18px] leading-[26px] font-semibold text-text-primary truncate">CNN Tonight Live</h3>
+                  <p class="text-[17px] leading-[24px] text-text-secondary tabular-nums truncate">CNN USA · 20:00 - 21:00</p>
+                </div>
+              </article>
+
+              <article tabindex="0" class="flex flex-col h-full bg-surface-elevated border border-outline rounded-md overflow-hidden hover:border-outline-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-live focus-visible:outline-offset-2">
+                <div class="relative aspect-video w-full bg-surface overflow-hidden">
+                  <img src="images/image_8.png" alt="Al Jazeera Qatar — Inside Story" class="w-full h-full object-cover">
+                  <div class="absolute bottom-0 inset-x-0 h-1.5 bg-outline">
+                    <div class="h-full w-2/3 bg-live"></div>
+                  </div>
+                </div>
+                <div class="p-[20px] flex flex-col gap-[14px]">
+                  <h3 class="text-[18px] leading-[26px] font-semibold text-text-primary truncate">Inside Story: Global Markets</h3>
+                  <p class="text-[17px] leading-[24px] text-text-secondary tabular-nums truncate">Al Jazeera · 20:30 - 21:00</p>
+                </div>
+              </article>
+
+              <article tabindex="0" class="flex flex-col h-full bg-surface-elevated border border-outline rounded-md overflow-hidden hover:border-outline-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-live focus-visible:outline-offset-2">
+                <div class="relative aspect-video w-full bg-surface overflow-hidden">
+                  <img src="images/image_3.png" alt="NHK Japan — NHK Newsline Asia" class="w-full h-full object-cover">
+                  <div class="absolute bottom-0 inset-x-0 h-1.5 bg-outline">
+                    <div class="h-full w-1/4 bg-live"></div>
+                  </div>
+                </div>
+                <div class="p-[20px] flex flex-col gap-[14px]">
+                  <h3 class="text-[18px] leading-[26px] font-semibold text-text-primary truncate">NHK Newsline Asia</h3>
+                  <p class="text-[17px] leading-[24px] text-text-secondary tabular-nums truncate">NHK Japan · 20:00 - 20:30</p>
+                </div>
+              </article>
+
+              <article tabindex="0" class="flex flex-col h-full bg-surface-elevated border border-outline rounded-md overflow-hidden hover:border-outline-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-live focus-visible:outline-offset-2">
+                <div class="relative aspect-video w-full bg-surface overflow-hidden">
+                  <img src="images/image_2.png" alt="BBC One UK — BBC World News Evening" class="w-full h-full object-cover">
+                  <div class="absolute bottom-0 inset-x-0 h-1.5 bg-outline">
+                    <div class="h-full w-4/5 bg-live"></div>
+                  </div>
+                </div>
+                <div class="p-[20px] flex flex-col gap-[14px]">
+                  <h3 class="text-[18px] leading-[26px] font-semibold text-text-primary truncate">BBC World News Evening</h3>
+                  <p class="text-[17px] leading-[24px] text-text-secondary tabular-nums truncate">BBC One UK · 20:00 - 21:00</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Dark Footer (80px page margin, 64px top gap) -->
+    <footer class="bg-surface border-t border-outline px-6 lg:px-[80px] py-[48px] mt-[64px]">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-[32px] mb-[40px]">
+        <div class="flex flex-col gap-[14px]">
+          <h3 class="text-[18px] leading-[26px] font-semibold text-text-primary">Company</h3>
+          <ul class="flex flex-col gap-[14px]">
+            <li><a href="#about" class="text-[17px] leading-[24px] text-text-secondary hover:text-text-primary rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">About NUSA TV</a></li>
+            <li><a href="../web-03-channels-directory-search/WEB-03-Channels-Directory-Search.html" class="text-[17px] leading-[24px] text-text-secondary hover:text-text-primary rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">Channel Directory</a></li>
+            <li><a href="#press" class="text-[17px] leading-[24px] text-text-secondary hover:text-text-primary rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">Press &amp; Partners</a></li>
+          </ul>
+        </div>
+
+        <div class="flex flex-col gap-[14px]">
+          <h3 class="text-[18px] leading-[26px] font-semibold text-text-primary">Help</h3>
+          <ul class="flex flex-col gap-[14px]">
+            <li><a href="#help-center" class="text-[17px] leading-[24px] text-text-secondary hover:text-text-primary rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">Help Center</a></li>
+            <li><a href="#accessibility" class="text-[17px] leading-[24px] text-text-secondary hover:text-text-primary rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">Accessibility Guide</a></li>
+            <li><a href="#contact" class="text-[17px] leading-[24px] text-text-secondary hover:text-text-primary rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">Contact Support</a></li>
+          </ul>
+        </div>
+
+        <div class="flex flex-col gap-[14px]">
+          <h3 class="text-[18px] leading-[26px] font-semibold text-text-primary">Legal</h3>
+          <ul class="flex flex-col gap-[14px]">
+            <li><a href="#terms" class="text-[17px] leading-[24px] text-text-secondary hover:text-text-primary rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">Terms of Use</a></li>
+            <li><a href="#privacy" class="text-[17px] leading-[24px] text-text-secondary hover:text-text-primary rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">Privacy Policy</a></li>
+            <li><a href="#cookies" class="text-[17px] leading-[24px] text-text-secondary hover:text-text-primary rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">Cookie Preferences</a></li>
+          </ul>
+        </div>
+
+        <div class="flex flex-col gap-[14px]">
+          <h3 class="text-[18px] leading-[26px] font-semibold text-text-primary">Apps</h3>
+          <ul class="flex flex-col gap-[14px]">
+            <li><a href="#app-windows" class="text-[17px] leading-[24px] text-text-secondary hover:text-text-primary rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">Windows</a></li>
+            <li><a href="#app-android" class="text-[17px] leading-[24px] text-text-secondary hover:text-text-primary rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">Android</a></li>
+            <li><a href="#app-smart-tv" class="text-[17px] leading-[24px] text-text-secondary hover:text-text-primary rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">Smart TV</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-[28px] border-t border-outline flex flex-col sm:flex-row items-start sm:items-center justify-between gap-[20px]">
+        <div class="flex items-center gap-[14px]">
+          <label for="language-select" class="text-[17px] leading-[24px] text-text-secondary">Language</label>
+          <select id="language-select" class="bg-surface-elevated border border-outline rounded px-4 py-2 text-[17px] text-text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+            <option value="en">English</option>
+            <option value="id">Bahasa Indonesia</option>
+            <option value="ja">Japanese</option>
+            <option value="de">Deutsch</option>
+          </select>
+        </div>
+
+        <p class="text-[17px] leading-[24px] text-text-secondary">
+          Streaming quality adapts automatically to your connection
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var searchToggle = document.getElementById('search-toggle');
+      var searchBox = document.getElementById('search-box');
+      var searchInput = document.getElementById('search-input');
+      var searchClose = document.getElementById('search-close');
+
+      if (searchToggle && searchBox && searchInput) {
+        searchToggle.addEventListener('click', function () {
+          searchBox.classList.remove('hidden');
+          searchBox.classList.add('flex');
+          searchToggle.setAttribute('aria-expanded', 'true');
+          searchInput.focus();
+        });
+      }
+      if (searchClose && searchBox && searchToggle) {
+        searchClose.addEventListener('click', function () {
+          searchBox.classList.add('hidden');
+          searchBox.classList.remove('flex');
+          searchToggle.setAttribute('aria-expanded', 'false');
+          searchToggle.focus();
+        });
+      }
+
+      var largerToggle = document.getElementById('larger-text-toggle');
+      var largerPill = document.getElementById('larger-text-pill');
+      var largerKnob = document.getElementById('larger-text-knob');
+      if (largerToggle) {
+        largerToggle.addEventListener('click', function () {
+          var isOn = document.documentElement.classList.toggle('larger-text');
+          largerToggle.setAttribute('aria-checked', isOn ? 'true' : 'false');
+          if (isOn) {
+            largerPill.classList.remove('bg-outline');
+            largerPill.classList.add('bg-live');
+            largerKnob.classList.add('translate-x-4', 'bg-on-live');
+          } else {
+            largerPill.classList.add('bg-outline');
+            largerPill.classList.remove('bg-live');
+            largerKnob.classList.remove('translate-x-4', 'bg-on-live');
+          }
+        });
+      }
+
+      var chips = document.querySelectorAll('.filter-chip');
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          chips.forEach(function (c) {
+            c.setAttribute('aria-pressed', 'false');
+            c.classList.remove('bg-primary', 'text-on-primary', 'border-primary', 'font-semibold');
+            c.classList.add('bg-surface-elevated', 'text-text-primary', 'border-outline', 'font-medium');
+          });
+          chip.setAttribute('aria-pressed', 'true');
+          chip.classList.remove('bg-surface-elevated', 'text-text-primary', 'border-outline', 'font-medium');
+          chip.classList.add('bg-primary', 'text-on-primary', 'border-primary', 'font-semibold');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

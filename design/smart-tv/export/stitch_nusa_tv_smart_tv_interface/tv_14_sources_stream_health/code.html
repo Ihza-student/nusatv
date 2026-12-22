@@ -1,0 +1,316 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1920, initial-scale=1.0">
+  <title>NUSA TV — TV-14 Sources &amp; Stream Health</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0B0B0F',
+        'surface': '#16161C',
+        'surface-elevated': '#1F1F28',
+        'primary': '#E50914',
+        'on-primary': '#FFFFFF',
+        'secondary': '#22D3EE',
+        'on-secondary': '#0B0B0F',
+        'on-surface': '#FFFFFF',
+        'on-surface-secondary': '#A1A1AA',
+        'success': '#22C55E',
+        'on-success': '#0B0B0F',
+        'warning': '#F59E0B',
+        'on-warning': '#0B0B0F',
+        'outline': '#303036',
+        'focus-ring': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '8px',
+        'sm': '16px',
+        'md': '24px',
+        'lg': '32px',
+        'xl': '48px',
+        '2xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '72px', letterSpacing: '-1.0px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['22px', { lineHeight: '28px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-md': ['20px', { lineHeight: '26px', letterSpacing: '0.25px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'focus-scale': '150ms',
+        'sidebar-expand': '200ms',
+      },
+      transitionDelay: {
+        'focus-scale': '0ms',
+        'sidebar-expand': '0ms',
+      },
+      transitionTimingFunction: {
+        'focus-scale': 'ease-out',
+        'sidebar-expand': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .tv-focus-ring {
+      transform: scale(1.04);
+      border-color: #FFFFFF !important;
+      box-shadow: 0 12px 36px rgba(229, 9, 20, 0.45), 0 8px 24px rgba(0, 0, 0, 0.85);
+      z-index: 20;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary w-[1920px] h-[1080px] overflow-hidden">
+  <div class="w-[1920px] h-[1080px] bg-background px-[96px] py-[72px] flex flex-col gap-[12px] overflow-hidden">
+
+    <!-- HEADER -->
+    <header class="flex flex-col gap-[12px] shrink-0">
+      <div class="flex items-center justify-between">
+        <h1 class="font-headline text-[40px] leading-none font-bold text-on-surface">
+          Where your channels come from
+        </h1>
+        <div class="flex items-center gap-[16px] tabular-nums">
+          <span class="font-display text-[28px] leading-none font-bold text-on-surface">20:48</span>
+          <span class="font-body text-[24px] leading-snug text-on-surface-secondary">Fri 19 Dec</span>
+        </div>
+      </div>
+      <p class="font-body text-[26px] leading-snug text-on-surface-secondary">
+        If one source stops working, NUSA TV moves to the next one by itself.
+      </p>
+    </header>
+
+    <!-- TWO-COLUMN BODY: Left Two-Thirds + Right Third -->
+    <div class="flex items-stretch gap-[40px] flex-1 min-h-0">
+
+      <!-- LEFT TWO-THIRDS: 3 Source Cards + Failover Order -->
+      <main class="flex-1 min-w-0 flex flex-col justify-between">
+
+        <!-- Three Large Source Cards (each 160px tall) -->
+        <section aria-label="Channel Sources" class="flex flex-col gap-[8px]">
+
+          <!-- Card 1: Main Server -->
+          <div class="h-[160px] rounded-2xl bg-surface border-2 border-outline px-6 py-4 flex items-center justify-between gap-6">
+            <div class="flex flex-col gap-[8px] min-w-0">
+              <div class="flex items-center gap-4">
+                <span class="w-[16px] h-[16px] rounded-full bg-success shrink-0" aria-hidden="true"></span>
+                <h2 class="font-display text-[28px] leading-tight font-bold text-on-surface truncate">
+                  Main Server
+                </h2>
+              </div>
+              <p class="font-body text-[24px] leading-snug text-on-surface tabular-nums pl-[32px]">
+                Working - 1,284 channels
+              </p>
+              <p class="font-body text-[24px] leading-snug text-on-surface-secondary pl-[32px]">
+                Checked 4 minutes ago
+              </p>
+            </div>
+            <span class="px-[20px] py-[8px] rounded-full bg-surface-elevated border border-outline font-label text-[24px] leading-none font-bold text-success shrink-0">
+              Active
+            </span>
+          </div>
+
+          <!-- Card 2: Backup EU -->
+          <div class="h-[160px] rounded-2xl bg-surface border-2 border-outline px-6 py-4 flex items-center justify-between gap-6">
+            <div class="flex flex-col gap-[8px] min-w-0">
+              <div class="flex items-center gap-4">
+                <span class="w-[16px] h-[16px] rounded-full bg-warning shrink-0" aria-hidden="true"></span>
+                <h2 class="font-display text-[28px] leading-tight font-bold text-on-surface truncate">
+                  Backup EU
+                </h2>
+              </div>
+              <p class="font-body text-[24px] leading-snug text-on-surface tabular-nums pl-[32px]">
+                Slow - 512 channels
+              </p>
+              <p class="font-body text-[24px] leading-snug text-on-surface-secondary pl-[32px]">
+                Checked 2 hours ago
+              </p>
+            </div>
+            <span class="px-[20px] py-[8px] rounded-full bg-surface-elevated border border-outline font-label text-[24px] leading-none font-bold text-warning shrink-0">
+              Standby
+            </span>
+          </div>
+
+          <!-- Card 3: Sport Pack -->
+          <div class="h-[160px] rounded-2xl bg-surface border-2 border-outline px-6 py-4 flex items-center justify-between gap-6">
+            <div class="flex flex-col gap-[8px] min-w-0">
+              <div class="flex items-center gap-4">
+                <span class="w-[16px] h-[16px] rounded-full bg-primary shrink-0" aria-hidden="true"></span>
+                <h2 class="font-display text-[28px] leading-tight font-bold text-on-surface truncate">
+                  Sport Pack
+                </h2>
+              </div>
+              <p class="font-body text-[24px] leading-snug text-on-surface pl-[32px]">
+                Expired - renew to watch
+              </p>
+              <p class="font-body text-[24px] leading-snug text-on-surface-secondary pl-[32px]">
+                Sports channels paused
+              </p>
+            </div>
+            <button type="button" class="h-[72px] px-[36px] rounded-full bg-primary text-on-primary font-label text-[26px] leading-snug font-bold whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+              Renew
+            </button>
+          </div>
+
+        </section>
+
+        <!-- Section: Order NUSA TV tries them (3 numbered rows 88px tall) -->
+        <section aria-label="Order NUSA TV tries them" class="flex flex-col gap-[8px]">
+          <h2 class="font-headline text-[36px] leading-none font-bold text-on-surface">
+            Order NUSA TV tries them
+          </h2>
+
+          <div class="flex flex-col gap-[8px]">
+            <!-- Priority 1 -->
+            <div class="h-[88px] rounded-2xl bg-surface-elevated border-2 border-outline px-6 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <span class="w-[40px] h-[40px] rounded-full bg-primary text-on-primary font-display text-[24px] leading-none font-bold flex items-center justify-center tabular-nums">1</span>
+                <span class="font-body text-[26px] leading-snug font-bold text-on-surface">Main Server</span>
+              </div>
+              <div class="flex items-center gap-4">
+                <button type="button" aria-label="Move Main Server up" class="w-[56px] h-[56px] rounded-xl bg-surface border border-outline flex items-center justify-center text-on-surface-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+                  <span class="material-symbols-outlined text-[28px]" aria-hidden="true">arrow_upward</span>
+                </button>
+                <button type="button" aria-label="Move Main Server down" class="w-[56px] h-[56px] rounded-xl bg-surface border border-outline flex items-center justify-center text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+                  <span class="material-symbols-outlined text-[28px]" aria-hidden="true">arrow_downward</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Priority 2 -->
+            <div class="h-[88px] rounded-2xl bg-surface-elevated border-2 border-outline px-6 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <span class="w-[40px] h-[40px] rounded-full bg-surface border border-outline text-on-surface font-display text-[24px] leading-none font-bold flex items-center justify-center tabular-nums">2</span>
+                <span class="font-body text-[26px] leading-snug font-bold text-on-surface">Backup EU</span>
+              </div>
+              <div class="flex items-center gap-4">
+                <button type="button" aria-label="Move Backup EU up" class="w-[56px] h-[56px] rounded-xl bg-surface border border-outline flex items-center justify-center text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+                  <span class="material-symbols-outlined text-[28px]" aria-hidden="true">arrow_upward</span>
+                </button>
+                <button type="button" aria-label="Move Backup EU down" class="w-[56px] h-[56px] rounded-xl bg-surface border border-outline flex items-center justify-center text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+                  <span class="material-symbols-outlined text-[28px]" aria-hidden="true">arrow_downward</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Priority 3 -->
+            <div class="h-[88px] rounded-2xl bg-surface-elevated border-2 border-outline px-6 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <span class="w-[40px] h-[40px] rounded-full bg-surface border border-outline text-on-surface font-display text-[24px] leading-none font-bold flex items-center justify-center tabular-nums">3</span>
+                <span class="font-body text-[26px] leading-snug font-bold text-on-surface">Sport Pack</span>
+              </div>
+              <div class="flex items-center gap-4">
+                <button type="button" aria-label="Move Sport Pack up" class="w-[56px] h-[56px] rounded-xl bg-surface border border-outline flex items-center justify-center text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+                  <span class="material-symbols-outlined text-[28px]" aria-hidden="true">arrow_upward</span>
+                </button>
+                <button type="button" aria-label="Move Sport Pack down" class="w-[56px] h-[56px] rounded-xl bg-surface border border-outline flex items-center justify-center text-on-surface-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+                  <span class="material-symbols-outlined text-[28px]" aria-hidden="true">arrow_downward</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- RIGHT THIRD: Health Check Card -->
+      <aside aria-label="Health check" class="w-[520px] shrink-0 bg-surface border border-outline rounded-3xl p-8 flex flex-col justify-between">
+        <div class="flex flex-col gap-6">
+          <h2 class="font-headline text-[40px] leading-tight font-bold text-on-surface">
+            Health check
+          </h2>
+
+          <!-- Label & Value Rows -->
+          <div class="flex flex-col gap-4">
+            <div class="flex items-center justify-between py-2 border-b border-outline">
+              <span class="font-body text-[24px] leading-snug text-on-surface-secondary">Speed</span>
+              <span class="font-display text-[26px] leading-snug font-bold text-on-surface tabular-nums">12.4 Mbps</span>
+            </div>
+            <div class="flex items-center justify-between py-2 border-b border-outline">
+              <span class="font-body text-[24px] leading-snug text-on-surface-secondary">Picture</span>
+              <span class="font-display text-[26px] leading-snug font-bold text-on-surface">4K HDR</span>
+            </div>
+            <div class="flex items-center justify-between py-2 border-b border-outline">
+              <span class="font-body text-[24px] leading-snug text-on-surface-secondary">Delay</span>
+              <span class="font-display text-[26px] leading-snug font-bold text-on-surface tabular-nums">2.1 seconds</span>
+            </div>
+            <div class="flex items-center justify-between py-2 border-b border-outline">
+              <span class="font-body text-[24px] leading-snug text-on-surface-secondary">Working channels</span>
+              <span class="font-display text-[26px] leading-snug font-bold text-success tabular-nums">1,251 of 1,284</span>
+            </div>
+            <div class="flex items-center justify-between py-2">
+              <span class="font-body text-[24px] leading-snug text-on-surface-secondary">Last problem</span>
+              <span class="font-display text-[26px] leading-snug font-bold text-on-surface">None today</span>
+            </div>
+          </div>
+
+          <!-- Wide Green Sparkline -->
+          <div class="rounded-2xl bg-surface-elevated border border-outline p-4 flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="font-body text-[24px] leading-snug text-on-surface-secondary">Last 60 seconds</span>
+              <span class="font-label text-[24px] leading-none font-bold text-success">Stable</span>
+            </div>
+            <svg viewBox="0 0 420 72" class="w-full h-[72px]" aria-label="Stream stability over the last 60 seconds">
+              <defs>
+                <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#22C55E" stop-opacity="0.35"></stop>
+                  <stop offset="100%" stop-color="#22C55E" stop-opacity="0"></stop>
+                </linearGradient>
+              </defs>
+              <polygon points="0,42 35,38 70,40 105,30 140,32 175,24 210,28 245,20 280,22 315,18 350,20 385,16 420,18 420,72 0,72" fill="url(#sparkFill)"></polygon>
+              <polyline points="0,42 35,38 70,40 105,30 140,32 175,24 210,28 245,20 280,22 315,18 350,20 385,16 420,18" fill="none" stroke="#22C55E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></polyline>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Big Red Action Button (FOCUSED) -->
+        <button type="button" class="tv-focus-ring h-[72px] w-full px-[36px] rounded-full bg-primary text-on-primary border-4 border-focus-ring font-label text-[26px] leading-snug font-bold whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+          Check all sources now
+        </button>
+      </aside>
+
+    </div>
+
+  </div>
+
+
+</body></html>

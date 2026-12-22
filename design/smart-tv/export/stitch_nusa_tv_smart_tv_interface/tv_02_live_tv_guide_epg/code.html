@@ -1,0 +1,345 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1920, initial-scale=1.0">
+  <title>NUSA TV — TV-02 Live TV Guide (EPG)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0B0B0F',
+        'surface': '#16161C',
+        'surface-elevated': '#1F1F28',
+        'primary': '#E50914',
+        'on-primary': '#FFFFFF',
+        'secondary': '#22D3EE',
+        'on-secondary': '#0B0B0F',
+        'on-surface': '#FFFFFF',
+        'on-surface-secondary': '#A1A1AA',
+        'success': '#22C55E',
+        'on-success': '#0B0B0F',
+        'warning': '#F59E0B',
+        'on-warning': '#0B0B0F',
+        'outline': '#303036',
+        'focus-ring': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '8px',
+        'sm': '16px',
+        'md': '24px',
+        'lg': '32px',
+        'xl': '48px',
+        '2xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '72px', letterSpacing: '-1.0px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['22px', { lineHeight: '28px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-md': ['20px', { lineHeight: '26px', letterSpacing: '0.25px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'focus-scale': '150ms',
+        'sidebar-expand': '200ms',
+      },
+      transitionDelay: {
+        'focus-scale': '0ms',
+        'sidebar-expand': '0ms',
+      },
+      transitionTimingFunction: {
+        'focus-scale': 'ease-out',
+        'sidebar-expand': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .tv-focus-ring {
+      transform: scale(1.08);
+      border-color: #FFFFFF !important;
+      box-shadow: 0 12px 36px rgba(229, 9, 20, 0.45), 0 8px 24px rgba(0, 0, 0, 0.85);
+      z-index: 30;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased w-[1920px] h-[1080px] overflow-hidden m-0 p-0">
+  <div class="w-[1920px] h-[1080px] bg-background px-[96px] py-[72px] flex flex-col gap-[64px] overflow-hidden">
+
+    <!-- SECTION 1: TOP BAR (72px tall, 40px bold title, 72px buttons with 36px px and 24px gap) -->
+    <header class="h-[72px] shrink-0 flex items-center justify-between gap-[24px]">
+      <!-- Left: Brand Mark + 40px Bold Section Title -->
+      <div class="flex items-center gap-4 shrink-0">
+        <div class="w-12 h-12 rounded-md bg-primary flex items-center justify-center shrink-0">
+          <span class="font-display text-[28px] leading-none font-extrabold text-on-primary">N</span>
+        </div>
+        <h1 class="font-display text-[40px] leading-tight font-bold text-on-surface tracking-tight whitespace-nowrap">Live TV Guide</h1>
+      </div>
+
+      <!-- Center: Day Selector (3 spacious options, 72px tall, 36px px, 24px gap) -->
+      <nav aria-label="EPG Day Selector" class="flex items-center gap-[24px] h-[72px]">
+        <button type="button" class="tv-focusable h-[72px] px-[36px] flex items-center font-label text-[26px] leading-snug font-semibold text-on-surface-secondary border-b-4 border-transparent hover:text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring whitespace-nowrap">
+          <span>Yesterday</span>
+        </button>
+        <button type="button" aria-current="date" class="tv-focusable h-[72px] px-[36px] flex items-center font-label text-[26px] leading-snug font-bold text-on-surface border-b-4 border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring whitespace-nowrap">
+          <span>Today</span>
+        </button>
+        <button type="button" class="tv-focusable h-[72px] px-[36px] flex items-center font-label text-[26px] leading-snug font-semibold text-on-surface-secondary border-b-4 border-transparent hover:text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring whitespace-nowrap">
+          <span>Tomorrow</span>
+        </button>
+      </nav>
+
+      <!-- Right: Country Filter + Clock & Date -->
+      <div class="flex items-center gap-[24px] shrink-0">
+        <button type="button" class="tv-focusable inline-flex items-center gap-3 h-[72px] px-[36px] bg-surface-elevated border-2 border-outline rounded-full text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring whitespace-nowrap">
+          <span class="material-symbols-outlined text-[28px] text-secondary" aria-hidden="true">public</span>
+          <span class="font-label text-[26px] leading-snug font-semibold">All Countries</span>
+        </button>
+
+        <div class="flex items-center gap-4 tabular-nums shrink-0 pl-2">
+          <span class="font-title text-[28px] leading-snug font-bold text-on-surface">20:48</span>
+          <span class="w-px h-7 bg-outline" aria-hidden="true"></span>
+          <span class="font-body text-[24px] leading-snug text-on-surface-secondary whitespace-nowrap">Fri, 19 Dec</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 2: EPG GRID (608px tall = 64px ruler + 4 x 136px channel rows, no scroll) -->
+    <main class="h-[608px] shrink-0 flex rounded-md border border-outline bg-surface overflow-hidden">
+
+      <!-- LEFT COLUMN: 460px wide Channel List (4 spacious channels) -->
+      <aside aria-label="Live Channels" class="w-[460px] shrink-0 bg-surface border-r border-outline flex flex-col">
+        <!-- Corner Header aligned with 64px Time Ruler -->
+        <div class="h-[64px] shrink-0 px-6 border-b border-outline flex items-center justify-between bg-surface-elevated">
+          <span class="font-label text-[24px] leading-snug font-bold text-on-surface uppercase tracking-wider">Channels</span>
+          <span class="font-label text-[24px] leading-snug text-on-surface-secondary tabular-nums">101 – 104</span>
+        </div>
+
+        <!-- Channel Rows (136px tall each, 28px labels, 16px between lines) -->
+        <div id="epg-channel-list" class="flex-1 flex flex-col divide-y divide-outline">
+          <!-- 101 BBC One UK (Active) -->
+          <div class="h-[136px] px-6 flex items-center gap-5 bg-surface-elevated">
+            <span class="w-16 font-title text-[28px] leading-snug font-bold text-on-surface tabular-nums shrink-0">101</span>
+            <div class="w-[72px] h-[72px] rounded-md bg-primary flex items-center justify-center shrink-0">
+              <span class="font-label text-[24px] leading-none font-bold text-on-primary">BBC</span>
+            </div>
+            <div class="min-w-0 flex-1 flex flex-col gap-[16px]">
+              <h2 class="font-title text-[28px] leading-snug font-bold text-on-surface">BBC One UK</h2>
+              <span class="font-body text-[24px] leading-snug text-on-surface-secondary">UK · English</span>
+            </div>
+          </div>
+
+          <!-- 102 CNN USA -->
+          <div class="h-[136px] px-6 flex items-center gap-5">
+            <span class="w-16 font-title text-[28px] leading-snug font-bold text-on-surface-secondary tabular-nums shrink-0">102</span>
+            <div class="w-[72px] h-[72px] rounded-md bg-primary flex items-center justify-center shrink-0">
+              <span class="font-label text-[24px] leading-none font-bold text-on-primary">CNN</span>
+            </div>
+            <div class="min-w-0 flex-1 flex flex-col gap-[16px]">
+              <h2 class="font-title text-[28px] leading-snug font-bold text-on-surface">CNN USA</h2>
+              <span class="font-body text-[24px] leading-snug text-on-surface-secondary">USA · English</span>
+            </div>
+          </div>
+
+          <!-- 103 Al Jazeera -->
+          <div class="h-[136px] px-6 flex items-center gap-5">
+            <span class="w-16 font-title text-[28px] leading-snug font-bold text-on-surface-secondary tabular-nums shrink-0">103</span>
+            <div class="w-[72px] h-[72px] rounded-md bg-surface-elevated border border-outline flex items-center justify-center shrink-0">
+              <span class="font-label text-[24px] leading-none font-bold text-warning">AJE</span>
+            </div>
+            <div class="min-w-0 flex-1 flex flex-col gap-[16px]">
+              <h2 class="font-title text-[28px] leading-snug font-bold text-on-surface">Al Jazeera</h2>
+              <span class="font-body text-[24px] leading-snug text-on-surface-secondary">Qatar · English</span>
+            </div>
+          </div>
+
+          <!-- 104 NHK Japan -->
+          <div class="h-[136px] px-6 flex items-center gap-5">
+            <span class="w-16 font-title text-[28px] leading-snug font-bold text-on-surface-secondary tabular-nums shrink-0">104</span>
+            <div class="w-[72px] h-[72px] rounded-md bg-surface-elevated border border-outline flex items-center justify-center shrink-0">
+              <span class="font-label text-[24px] leading-none font-bold text-on-surface">NHK</span>
+            </div>
+            <div class="min-w-0 flex-1 flex flex-col gap-[16px]">
+              <h2 class="font-title text-[28px] leading-snug font-bold text-on-surface">NHK Japan</h2>
+              <span class="font-body text-[24px] leading-snug text-on-surface-secondary">Japan · Japanese</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT AREA: Timeline Grid (1268px wide: 4 x 317px half-hour slots = 20:00 to 22:00) -->
+      <section aria-label="Program Timeline Grid" class="w-[1268px] relative flex flex-col overflow-hidden bg-background">
+        <!-- Time Ruler (64px tall) -->
+        <div class="h-[64px] shrink-0 bg-surface-elevated border-b border-outline flex items-center w-[1268px]">
+          <div class="w-[317px] shrink-0 px-6 border-r border-outline h-full flex items-center">
+            <span class="font-label text-[24px] leading-snug font-bold text-on-surface tabular-nums">20:00</span>
+          </div>
+          <div class="w-[317px] shrink-0 px-6 border-r border-outline h-full flex items-center">
+            <span class="font-label text-[24px] leading-snug font-bold text-on-surface tabular-nums">20:30</span>
+          </div>
+          <div class="w-[317px] shrink-0 px-6 border-r border-outline h-full flex items-center">
+            <span class="font-label text-[24px] leading-snug font-bold text-on-surface tabular-nums">21:00</span>
+          </div>
+          <div class="w-[317px] shrink-0 px-6 h-full flex items-center">
+            <span class="font-label text-[24px] leading-snug font-bold text-on-surface tabular-nums">21:30</span>
+          </div>
+        </div>
+
+        <!-- Vertical Bright Red 'NOW' Line at 20:48 (48/120 * 1268 = 508px) -->
+        <div class="absolute top-[24px] bottom-0 left-[508px] z-20 pointer-events-none flex flex-col items-center -translate-x-1/2">
+          <div class="w-4 h-4 rounded-full bg-primary"></div>
+          <div class="w-1 flex-1 bg-primary"></div>
+        </div>
+
+        <!-- Timeline Rows (136px tall each, 28px titles, 24px times, 16px gap) -->
+        <div class="flex-1 flex flex-col divide-y divide-outline w-[1268px]">
+
+          <!-- Row 101: BBC One UK -->
+          <div class="h-[136px] flex items-center gap-3 px-3 bg-surface-elevated/40">
+            <!-- FOCUSED PROGRAM: Planet Earth III (20:00 - 21:00) -->
+            <button type="button" class="tv-focusable tv-focus-ring relative w-[616px] h-[112px] shrink-0 rounded-md bg-surface-elevated border-4 border-focus-ring px-6 flex flex-col justify-center gap-[16px] text-left overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+              <div class="flex items-center justify-between gap-4">
+                <span class="font-body text-[28px] leading-snug font-bold text-on-surface truncate">Planet Earth III: Highlands</span>
+                <span class="px-4 py-1 rounded-full bg-primary text-on-primary font-label text-[24px] leading-none font-bold shrink-0">LIVE</span>
+              </div>
+              <span class="font-label text-[24px] leading-snug text-on-surface-secondary tabular-nums">20:00 - 21:00</span>
+              <div class="absolute bottom-0 inset-x-0 h-2 bg-outline">
+                <div class="h-full w-[80%] bg-primary"></div>
+              </div>
+            </button>
+
+            <!-- 21:00 - 22:00 -->
+            <button type="button" class="tv-focusable relative w-[616px] h-[112px] shrink-0 rounded-md bg-surface border-2 border-outline px-6 flex flex-col justify-center gap-[16px] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+              <span class="font-body text-[28px] leading-snug font-semibold text-on-surface truncate">BBC News at Nine</span>
+              <span class="font-label text-[24px] leading-snug text-on-surface-secondary tabular-nums">21:00 - 22:00</span>
+            </button>
+          </div>
+
+          <!-- Row 102: CNN USA -->
+          <div class="h-[136px] flex items-center gap-3 px-3">
+            <button type="button" class="tv-focusable relative w-[616px] h-[112px] shrink-0 rounded-md bg-surface border-2 border-outline px-6 flex flex-col justify-center gap-[16px] text-left overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+              <span class="font-body text-[28px] leading-snug font-semibold text-on-surface truncate">CNN Newsroom Live</span>
+              <span class="font-label text-[24px] leading-snug text-on-surface-secondary tabular-nums">20:00 - 21:00</span>
+              <div class="absolute bottom-0 inset-x-0 h-2 bg-outline">
+                <div class="h-full w-[80%] bg-primary"></div>
+              </div>
+            </button>
+
+            <button type="button" class="tv-focusable relative w-[616px] h-[112px] shrink-0 rounded-md bg-surface border-2 border-outline px-6 flex flex-col justify-center gap-[16px] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+              <span class="font-body text-[28px] leading-snug font-semibold text-on-surface truncate">Anderson Cooper 360</span>
+              <span class="font-label text-[24px] leading-snug text-on-surface-secondary tabular-nums">21:00 - 22:00</span>
+            </button>
+          </div>
+
+          <!-- Row 103: Al Jazeera -->
+          <div class="h-[136px] flex items-center gap-3 px-3">
+            <button type="button" class="tv-focusable relative w-[302px] h-[112px] shrink-0 rounded-md bg-surface border-2 border-outline px-5 flex flex-col justify-center gap-[16px] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+              <span class="font-body text-[28px] leading-snug font-semibold text-on-surface truncate">NewsGrid</span>
+              <span class="font-label text-[24px] leading-snug text-on-surface-secondary tabular-nums">20:00 - 20:30</span>
+            </button>
+
+            <button type="button" class="tv-focusable relative w-[616px] h-[112px] shrink-0 rounded-md bg-surface border-2 border-outline px-6 flex flex-col justify-center gap-[16px] text-left overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+              <span class="font-body text-[28px] leading-snug font-semibold text-on-surface truncate">Newshour Doha</span>
+              <span class="font-label text-[24px] leading-snug text-on-surface-secondary tabular-nums">20:30 - 21:30</span>
+              <div class="absolute bottom-0 inset-x-0 h-2 bg-outline">
+                <div class="h-full w-[30%] bg-primary"></div>
+              </div>
+            </button>
+
+            <button type="button" class="tv-focusable relative w-[302px] h-[112px] shrink-0 rounded-md bg-surface border-2 border-outline px-5 flex flex-col justify-center gap-[16px] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+              <span class="font-body text-[28px] leading-snug font-semibold text-on-surface truncate">Inside Story</span>
+              <span class="font-label text-[24px] leading-snug text-on-surface-secondary tabular-nums">21:30 - 22:00</span>
+            </button>
+          </div>
+
+          <!-- Row 104: NHK Japan -->
+          <div class="h-[136px] flex items-center gap-3 px-3">
+            <button type="button" class="tv-focusable relative w-[616px] h-[112px] shrink-0 rounded-md bg-surface border-2 border-outline px-6 flex flex-col justify-center gap-[16px] text-left overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+              <span class="font-body text-[28px] leading-snug font-semibold text-on-surface truncate">NHK Newsline Tokyo</span>
+              <span class="font-label text-[24px] leading-snug text-on-surface-secondary tabular-nums">20:00 - 21:00</span>
+              <div class="absolute bottom-0 inset-x-0 h-2 bg-outline">
+                <div class="h-full w-[80%] bg-primary"></div>
+              </div>
+            </button>
+
+            <button type="button" class="tv-focusable relative w-[616px] h-[112px] shrink-0 rounded-md bg-surface border-2 border-outline px-6 flex flex-col justify-center gap-[16px] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+              <span class="font-body text-[28px] leading-snug font-semibold text-on-surface truncate">Japanology Plus</span>
+              <span class="font-label text-[24px] leading-snug text-on-surface-secondary tabular-nums">21:00 - 22:00</span>
+            </button>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- SECTION 3: BOTTOM PROGRAM DETAIL STRIP (120px tall, 72px buttons with 36px px and 24px gap) -->
+    <footer class="h-[120px] shrink-0 flex items-center justify-between gap-[24px]">
+      <!-- Left: 160x90 Thumbnail + Program Details -->
+      <div class="flex items-center gap-6 min-w-0 flex-1">
+        <img src="images/image_1.png" alt="Planet Earth III: Highlands" class="w-[160px] h-[88px] rounded-md object-cover border-2 border-outline shrink-0">
+        <div class="min-w-0 flex-1 flex flex-col justify-center gap-[16px]">
+          <h2 class="font-title text-[28px] leading-snug font-bold text-on-surface truncate">Planet Earth III: Highlands</h2>
+          <p class="font-body text-[24px] leading-snug text-on-surface-secondary truncate">20:00 - 21:00 · Nature Documentary · English</p>
+        </div>
+      </div>
+
+      <!-- Right: Action Buttons (72px tall, 36px horizontal padding, 24px gap) -->
+      <div class="flex items-center gap-[24px] shrink-0">
+        <button type="button" class="tv-focusable inline-flex items-center justify-center gap-3 h-[72px] px-[36px] bg-primary text-on-primary rounded-full font-label text-[26px] leading-snug font-bold focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring whitespace-nowrap">
+          <span class="material-symbols-outlined text-[28px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+          <span>Watch</span>
+        </button>
+
+        <button type="button" class="tv-focusable inline-flex items-center justify-center gap-3 h-[72px] px-[36px] bg-surface-elevated border-2 border-outline text-on-surface rounded-full font-label text-[26px] leading-snug font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring whitespace-nowrap">
+          <span>Details</span>
+        </button>
+
+        <button type="button" class="tv-focusable inline-flex items-center justify-center gap-3 h-[72px] px-[36px] bg-surface-elevated border-2 border-outline text-on-surface rounded-full font-label text-[26px] leading-snug font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring whitespace-nowrap">
+          <span>Exit</span>
+        </button>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

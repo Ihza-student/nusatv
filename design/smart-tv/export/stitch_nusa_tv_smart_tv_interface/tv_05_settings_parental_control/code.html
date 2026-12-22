@@ -1,0 +1,319 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1920, initial-scale=1.0">
+  <title>NUSA TV — TV-05 Settings + Parental Control</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0B0B0F',
+        'surface': '#16161C',
+        'surface-elevated': '#1F1F28',
+        'primary': '#E50914',
+        'on-primary': '#FFFFFF',
+        'secondary': '#22D3EE',
+        'on-secondary': '#0B0B0F',
+        'on-surface': '#FFFFFF',
+        'on-surface-secondary': '#A1A1AA',
+        'success': '#22C55E',
+        'on-success': '#0B0B0F',
+        'warning': '#F59E0B',
+        'on-warning': '#0B0B0F',
+        'outline': '#303036',
+        'focus-ring': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '8px',
+        'sm': '16px',
+        'md': '24px',
+        'lg': '32px',
+        'xl': '48px',
+        '2xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '72px', letterSpacing: '-1.0px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['22px', { lineHeight: '28px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-md': ['20px', { lineHeight: '26px', letterSpacing: '0.25px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'focus-scale': '150ms',
+        'sidebar-expand': '200ms',
+      },
+      transitionDelay: {
+        'focus-scale': '0ms',
+        'sidebar-expand': '0ms',
+      },
+      transitionTimingFunction: {
+        'focus-scale': 'ease-out',
+        'sidebar-expand': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .tv-focus-ring {
+      transform: scale(1.06);
+      border-color: #FFFFFF !important;
+      box-shadow: 0 12px 36px rgba(229, 9, 20, 0.45), 0 8px 24px rgba(0, 0, 0, 0.85);
+      z-index: 20;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary w-[1920px] h-[1080px] overflow-hidden">
+  <div class="w-[1920px] h-[1080px] bg-background px-[96px] py-[72px] flex flex-col gap-[64px] overflow-hidden">
+
+    <!-- SECTION 1: Top Header Bar (72px tall) -->
+    <header class="h-[72px] shrink-0 flex items-center justify-between">
+      <div class="flex items-center gap-5">
+        <div class="w-14 h-14 rounded-md bg-primary flex items-center justify-center shrink-0">
+          <span class="font-display text-[32px] leading-none font-extrabold text-on-primary">N</span>
+        </div>
+        <h1 class="font-display text-[40px] leading-tight font-bold text-on-surface">Settings</h1>
+      </div>
+
+      <div class="flex items-center gap-4 bg-surface px-6 h-[72px] rounded-md border border-outline tabular-nums shrink-0">
+        <span class="font-title text-[28px] leading-snug text-on-surface font-bold">20:48</span>
+        <span class="w-px h-7 bg-outline" aria-hidden="true"></span>
+        <span class="font-body text-[24px] leading-snug text-on-surface-secondary">Fri, 19 Dec</span>
+      </div>
+    </header>
+
+    <!-- SECTION 2: 3-Column Spacious Settings Stage (800px tall) -->
+    <main class="flex-1 min-h-0 flex items-stretch gap-[40px]">
+
+      <!-- COLUMN 1 (400px): 6 Core Settings Categories (>= 88px tall, 28px labels, 16px line gap) -->
+      <aside aria-label="Settings Categories" class="w-[400px] shrink-0 flex flex-col justify-between">
+        <nav class="flex flex-col gap-5" aria-label="Settings Sections">
+          <!-- 1. Account -->
+          <button type="button" class="h-[112px] px-6 rounded-lg bg-surface border-2 border-outline flex items-center gap-5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+            <span class="material-symbols-outlined text-[34px] text-on-surface-secondary shrink-0" aria-hidden="true">person</span>
+            <div class="min-w-0 flex flex-col gap-[16px]">
+              <p class="font-title text-[28px] leading-tight text-on-surface font-semibold truncate">Account</p>
+              <p class="font-body text-[24px] leading-snug text-on-surface-secondary truncate">Profile &amp; plan</p>
+            </div>
+          </button>
+
+          <!-- 2. Playlist & Sources -->
+          <button type="button" class="h-[112px] px-6 rounded-lg bg-surface border-2 border-outline flex items-center gap-5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+            <span class="material-symbols-outlined text-[34px] text-on-surface-secondary shrink-0" aria-hidden="true">playlist_play</span>
+            <div class="min-w-0 flex flex-col gap-[16px]">
+              <p class="font-title text-[28px] leading-tight text-on-surface font-semibold truncate">Playlist &amp; Sources</p>
+              <p class="font-body text-[24px] leading-snug text-on-surface-secondary truncate">M3U &amp; Xtream</p>
+            </div>
+          </button>
+
+          <!-- 3. Picture & Audio -->
+          <button type="button" class="h-[112px] px-6 rounded-lg bg-surface border-2 border-outline flex items-center gap-5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+            <span class="material-symbols-outlined text-[34px] text-on-surface-secondary shrink-0" aria-hidden="true">high_quality</span>
+            <div class="min-w-0 flex flex-col gap-[16px]">
+              <p class="font-title text-[28px] leading-tight text-on-surface font-semibold truncate">Picture &amp; Audio</p>
+              <p class="font-body text-[24px] leading-snug text-on-surface-secondary truncate">4K HDR &amp; captions</p>
+            </div>
+          </button>
+
+          <!-- 4. Parental Control (SELECTED: red left bar + elevated surface) -->
+          <button type="button" aria-current="page" class="relative h-[112px] pl-7 pr-6 rounded-lg bg-surface-elevated border-2 border-outline flex items-center gap-5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+            <span class="absolute left-0 top-3 bottom-3 w-2 rounded-r bg-primary" aria-hidden="true"></span>
+            <span class="material-symbols-outlined text-[34px] text-primary shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">lock</span>
+            <div class="min-w-0 flex flex-col gap-[16px]">
+              <p class="font-title text-[28px] leading-tight text-on-surface font-bold truncate">Parental Control</p>
+              <p class="font-body text-[24px] leading-snug text-on-surface-secondary truncate">PIN &amp; age limits</p>
+            </div>
+          </button>
+
+          <!-- 5. Network & Storage -->
+          <button type="button" class="h-[112px] px-6 rounded-lg bg-surface border-2 border-outline flex items-center gap-5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+            <span class="material-symbols-outlined text-[34px] text-on-surface-secondary shrink-0" aria-hidden="true">wifi</span>
+            <div class="min-w-0 flex flex-col gap-[16px]">
+              <p class="font-title text-[28px] leading-tight text-on-surface font-semibold truncate">Network &amp; Storage</p>
+              <p class="font-body text-[24px] leading-snug text-on-surface-secondary truncate">Speed &amp; cache</p>
+            </div>
+          </button>
+
+          <!-- 6. Accessibility -->
+          <button type="button" class="h-[112px] px-6 rounded-lg bg-surface border-2 border-outline flex items-center gap-5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+            <span class="material-symbols-outlined text-[34px] text-on-surface-secondary shrink-0" aria-hidden="true">accessibility_new</span>
+            <div class="min-w-0 flex flex-col gap-[16px]">
+              <p class="font-title text-[28px] leading-tight text-on-surface font-semibold truncate">Accessibility</p>
+              <p class="font-body text-[24px] leading-snug text-on-surface-secondary truncate">Large text &amp; contrast</p>
+            </div>
+          </button>
+        </nav>
+      </aside>
+
+      <!-- COLUMN 2 (808px): Parental Control Detail Panel -->
+      <section aria-label="Parental Control Settings" class="w-[808px] shrink-0 bg-surface border border-outline rounded-lg p-7 flex flex-col justify-between">
+        <div class="flex flex-col gap-[16px]">
+          <h2 class="font-display text-[40px] leading-tight font-bold text-on-surface">Parental Control</h2>
+          <p class="font-body text-[24px] leading-snug text-on-surface-secondary">
+            Lock channels and set a PIN so children only see what you allow
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-5">
+
+          <!-- Row 1: Toggle Switch 'Parental lock' ON -->
+          <div class="min-h-[104px] bg-surface-elevated border border-outline rounded-lg px-6 py-4 flex items-center justify-between gap-6">
+            <div class="flex flex-col gap-[16px]">
+              <p class="font-title text-[28px] leading-tight text-on-surface font-bold">Parental lock</p>
+              <p class="font-body text-[24px] leading-snug text-on-surface-secondary">Require PIN before opening locked channels</p>
+            </div>
+            <button type="button" role="switch" aria-checked="true" aria-label="Parental lock ON" class="h-[72px] flex items-center gap-4 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+              <span class="font-label text-[26px] leading-snug font-bold text-success">ON</span>
+              <span class="w-20 h-11 rounded-full bg-success p-1.5 flex items-center justify-end">
+                <span class="w-8 h-8 rounded-full bg-on-primary block"></span>
+              </span>
+            </button>
+          </div>
+
+          <!-- Row 2: PIN row with 4 dot inputs + FOCUSED 'Change PIN' button -->
+          <div class="min-h-[104px] bg-surface-elevated border border-outline rounded-lg px-6 py-4 flex items-center justify-between gap-6">
+            <div class="flex items-center gap-6">
+              <p class="font-title text-[28px] leading-tight text-on-surface font-bold">Parental PIN</p>
+              <div class="flex items-center gap-3" aria-label="Current PIN set">
+                <span class="w-12 h-12 rounded-md bg-background border-2 border-outline flex items-center justify-center text-[28px] text-on-surface">•</span>
+                <span class="w-12 h-12 rounded-md bg-background border-2 border-outline flex items-center justify-center text-[28px] text-on-surface">•</span>
+                <span class="w-12 h-12 rounded-md bg-background border-2 border-outline flex items-center justify-center text-[28px] text-on-surface">•</span>
+                <span class="w-12 h-12 rounded-md bg-background border-2 border-outline flex items-center justify-center text-[28px] text-on-surface">•</span>
+              </div>
+            </div>
+            <button type="button" class="tv-focus-ring h-[72px] px-[36px] rounded-full bg-primary text-on-primary font-label text-[26px] leading-snug font-bold border-4 border-focus-ring focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring shrink-0 whitespace-nowrap">
+              Change PIN
+            </button>
+          </div>
+
+          <!-- Row 3: Age Rating Segmented Control (72px tall buttons, 24px gap) -->
+          <div class="min-h-[104px] bg-surface-elevated border border-outline rounded-lg px-6 py-4 flex items-center justify-between gap-6">
+            <p class="font-title text-[28px] leading-tight text-on-surface font-bold shrink-0">Age limit</p>
+            <div class="flex items-center gap-[24px]" role="radiogroup" aria-label="Age rating limit">
+              <button type="button" role="radio" aria-checked="false" class="h-[72px] px-[36px] rounded-full bg-background border-2 border-outline font-label text-[24px] leading-snug font-semibold text-on-surface-secondary">7+</button>
+              <button type="button" role="radio" aria-checked="true" class="h-[72px] px-[36px] rounded-full bg-primary text-on-primary font-label text-[24px] leading-snug font-bold">13+</button>
+              <button type="button" role="radio" aria-checked="false" class="h-[72px] px-[36px] rounded-full bg-background border-2 border-outline font-label text-[24px] leading-snug font-semibold text-on-surface-secondary">17+</button>
+            </div>
+          </div>
+
+          <!-- Row 4: Blocked Categories (72px tall buttons, 36px px, 24px gap) -->
+          <div class="min-h-[104px] bg-surface-elevated border border-outline rounded-lg px-6 py-4 flex items-center justify-between gap-6">
+            <p class="font-title text-[28px] leading-tight text-on-surface font-bold shrink-0">Blocked</p>
+            <div class="flex items-center gap-[24px]">
+              <button type="button" class="h-[72px] px-[36px] rounded-full bg-background border-2 border-outline font-label text-[24px] leading-snug font-semibold text-on-surface whitespace-nowrap">
+                Adult
+              </button>
+              <button type="button" class="h-[72px] px-[36px] rounded-full bg-background border-2 border-outline font-label text-[24px] leading-snug font-semibold text-on-surface whitespace-nowrap">
+                Gambling
+              </button>
+              <button type="button" class="h-[72px] px-[36px] rounded-full bg-surface border-2 border-outline font-label text-[24px] leading-snug font-semibold text-on-surface whitespace-nowrap">
+                + Add
+              </button>
+            </div>
+          </div>
+
+          <!-- Row 5: Toggle 'Hide blocked channels' ON -->
+          <div class="min-h-[104px] bg-surface-elevated border border-outline rounded-lg px-6 py-4 flex items-center justify-between gap-6">
+            <p class="font-title text-[28px] leading-tight text-on-surface font-bold">Hide blocked channels in guide</p>
+            <button type="button" role="switch" aria-checked="true" aria-label="Hide blocked channels in guide ON" class="h-[72px] flex items-center gap-4 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+              <span class="font-label text-[26px] leading-snug font-bold text-success">ON</span>
+              <span class="w-20 h-11 rounded-full bg-success p-1.5 flex items-center justify-end">
+                <span class="w-8 h-8 rounded-full bg-on-primary block"></span>
+              </span>
+            </button>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- COLUMN 3 (440px): Help & PIN Keypad Preview (80x80 keys) -->
+      <aside aria-label="Parental Control Help and PIN Keypad" class="w-[440px] shrink-0 bg-surface border border-outline rounded-lg p-7 flex flex-col justify-between">
+        <div class="flex flex-col gap-[16px]">
+          <h2 class="font-title text-[28px] leading-tight font-bold text-on-surface">
+            How parental lock works
+          </h2>
+          <p class="font-body text-[24px] leading-snug text-on-surface-secondary">
+            Locked channels ask for your 4-digit PIN before playing.
+          </p>
+        </div>
+
+        <!-- Illustrative Preview of PIN Entry Dialog (4 digit boxes + 3x4 keypad with 80x80 keys) -->
+        <div class="bg-surface-elevated border-2 border-outline rounded-lg p-6 flex flex-col items-center gap-5">
+          <p class="font-label text-[26px] leading-snug text-on-surface font-bold">Enter Parental PIN</p>
+
+          <!-- 4 Big Digit Boxes -->
+          <div class="flex items-center gap-4">
+            <div class="w-14 h-14 rounded-md bg-background border-2 border-outline flex items-center justify-center text-[28px] font-bold text-on-surface">•</div>
+            <div class="w-14 h-14 rounded-md bg-background border-2 border-outline flex items-center justify-center text-[28px] font-bold text-on-surface">•</div>
+            <div class="w-14 h-14 rounded-md bg-background border-4 border-focus-ring flex items-center justify-center text-[28px] font-bold text-on-surface">_</div>
+            <div class="w-14 h-14 rounded-md bg-background border-2 border-outline flex items-center justify-center text-[28px] font-bold text-on-surface-secondary"> </div>
+          </div>
+
+          <!-- 3x4 Numeric Keypad (80x80 keys) -->
+          <div class="grid grid-cols-3 gap-3">
+            <button type="button" class="w-[80px] h-[80px] rounded-md bg-surface border-2 border-outline font-display text-[28px] leading-none font-bold text-on-surface flex items-center justify-center">1</button>
+            <button type="button" class="w-[80px] h-[80px] rounded-md bg-surface border-2 border-outline font-display text-[28px] leading-none font-bold text-on-surface flex items-center justify-center">2</button>
+            <button type="button" class="w-[80px] h-[80px] rounded-md bg-surface border-2 border-outline font-display text-[28px] leading-none font-bold text-on-surface flex items-center justify-center">3</button>
+            <button type="button" class="w-[80px] h-[80px] rounded-md bg-surface border-2 border-outline font-display text-[28px] leading-none font-bold text-on-surface flex items-center justify-center">4</button>
+            <button type="button" class="w-[80px] h-[80px] rounded-md bg-surface border-4 border-focus-ring font-display text-[28px] leading-none font-bold text-on-surface flex items-center justify-center">5</button>
+            <button type="button" class="w-[80px] h-[80px] rounded-md bg-surface border-2 border-outline font-display text-[28px] leading-none font-bold text-on-surface flex items-center justify-center">6</button>
+            <button type="button" class="w-[80px] h-[80px] rounded-md bg-surface border-2 border-outline font-display text-[28px] leading-none font-bold text-on-surface flex items-center justify-center">7</button>
+            <button type="button" class="w-[80px] h-[80px] rounded-md bg-surface border-2 border-outline font-display text-[28px] leading-none font-bold text-on-surface flex items-center justify-center">8</button>
+            <button type="button" class="w-[80px] h-[80px] rounded-md bg-surface border-2 border-outline font-display text-[28px] leading-none font-bold text-on-surface flex items-center justify-center">9</button>
+            <button type="button" aria-label="Clear" class="w-[80px] h-[80px] rounded-md bg-surface border-2 border-outline font-label text-[24px] leading-none font-bold text-on-surface-secondary flex items-center justify-center">CLR</button>
+            <button type="button" class="w-[80px] h-[80px] rounded-md bg-surface border-2 border-outline font-display text-[28px] leading-none font-bold text-on-surface flex items-center justify-center">0</button>
+            <button type="button" aria-label="Backspace" class="w-[80px] h-[80px] rounded-md bg-surface border-2 border-outline text-on-surface-secondary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[30px]" aria-hidden="true">backspace</span>
+            </button>
+          </div>
+
+          <!-- Confirm Button (72px tall, 36px px) -->
+          <button type="button" class="w-full h-[72px] px-[36px] rounded-full bg-primary text-on-primary font-label text-[26px] leading-snug font-bold">
+            Confirm
+          </button>
+        </div>
+      </aside>
+
+    </main>
+
+  </div>
+
+
+</body></html>

@@ -1,11 +1,8 @@
-<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Segoe UI, Arial, sans-serif">
-        <rect width="120" height="120" rx="24" fill="#0B0B0F"></rect>
-        <g transform="translate(58, 42) scale(1.6) translate(-22, -22)">
-          <path d="M 31.8 11.9 A 14 14 0 1 0 31.8 32.1" stroke="#FF5B36" stroke-width="8" stroke-linecap="butt"></path>
-          <circle cx="28.5" cy="22" r="4.6" fill="#FFFFFF"></circle>
-        </g>
-        <g transform="translate(60, 86) skewX(-9)"><text x="0" y="0" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800" letter-spacing="0.7">DEVIZCOMP</text></g>
-        <g transform="translate(60, 97) skewX(-9)"><text x="0" y="0" text-anchor="middle" fill="#A1A1AA" font-size="6" font-weight="600" letter-spacing="2.6">TV CHANNEL</text></g>
-        <line x1="14" y1="103" x2="96" y2="103" stroke="#FFFFFF" stroke-width="1.5"></line>
-        <line x1="96" y1="103" x2="106" y2="103" stroke="#FF5B36" stroke-width="1.5"></line>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="title">
+<title id="title">Devizcomp app icon</title>
+<rect width="512" height="512" fill="#101012"/>
+<g transform="translate(44.80,44.80) scale(1.65000)">
+<path d="M 204.60 63.72 A 100 100 0 1 0 204.60 192.28 L 170.90 164.00 A 56 56 0 1 1 170.90 92.00 Z" fill="#FF5B36"/>
+<circle cx="168" cy="128" r="24" fill="#FFFFFF"/>
+</g>
 </svg>

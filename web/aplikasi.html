@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id" data-ukuran="normal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0B0B0F">
+  <link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="brand/favicon-16.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="brand/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="brand/apple-touch-icon-180.png">
+<title>Aplikasi — Devizcomp</title>
+<meta name="description" content="Buka aplikasi streaming favorit seperti Netflix dan YouTube langsung dari Devizcomp.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Devizcomp">
+<meta property="og:title" content="Aplikasi — Devizcomp">
+<meta property="og:description" content="Buka aplikasi streaming favorit seperti Netflix dan YouTube langsung dari Devizcomp.">
+<meta property="og:image" content="https://ihza-student.github.io/nusatv/web/brand/og-square.png">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="src/style.css">
+<script>
+  // Database ada satu tingkat di atas folder web/ (sama di komputer dan di GitHub Pages).
+  window.NUSATV_CONFIG = Object.assign({ basisData: ".", proxy: null, kualitasAwal: "auto" }, window.NUSATV_CONFIG);
+  try { var u = JSON.parse(localStorage.getItem("nusatv.ukuran")); if (u) document.documentElement.dataset.ukuran = u; } catch (e) {}
+</script>
+<script src="src/layar.js"></script>
+<script src="src/config.js"></script>
+</head>
+<body data-halaman="aplikasi">
+
+<header class="kepala">
+  <div class="kepala-kiri">
+    <a class="logo" href="index.html" aria-label="Devizcomp — ke Beranda">
+      <img class="logo-lebar" src="brand/devizcomp-lockup-white.svg" alt="Devizcomp" width="180" height="48" decoding="async"><img class="logo-simbol" src="brand/devizcomp-mark.svg" alt="" width="40" height="40" aria-hidden="true">
+    </a>
+    <nav class="navigasi" aria-label="Navigasi utama"></nav>
+  </div>
+  <div class="kepala-kanan"></div>
+</header>
+
+<main id="utama" class="tepi halaman-isi">
+  <div class="tumpuk" style="gap:8px">
+    <h1 class="judul-hal">Aplikasi</h1>
+    <p class="ringkas">YouTube diputar langsung di sini, tanpa instal. Netflix, Vidio, dan layanan berbayar lain hanya bisa dibuka di aplikasinya sendiri atau di browser, karena penyedianya melarang diputar di dalam aplikasi lain.</p>
+  </div>
+  <div class="kisi-aplikasi" id="kisiAplikasi" aria-label="Daftar aplikasi"></div>
+</main>
+
+<footer class="kaki"></footer>
+
+<noscript><p style="padding:24px">Devizcomp membutuhkan JavaScript agar bisa memutar siaran.</p></noscript>
+<script src="src/app.js" type="module"></script>
+</body>
+</html>

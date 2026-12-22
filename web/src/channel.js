@@ -1,17 +1,24 @@
-// Direktori channel + pencarian (desain WEB-03): rel saring di kiri, chip saringan aktif,
-// kisi 3 kolom / tampilan daftar, halaman bernomor + "Muat lebih banyak", spanduk playlist.
+// Direktori channel + pencarian global (desain WEB-03): tab kategori yang bisa diganti,
+// pilihan negara cepat, rel saring di kiri, chip saringan aktif, kisi 3 kolom / tampilan daftar,
+// halaman bernomor + "Muat lebih banyak", spanduk playlist.
 // Semua data dari database JSON lewat inti.js — tidak ada daftar channel yang ditulis tangan.
 
 import {
-  $, $$, el, esc, ikon, ambilIndeks, ambilNegara, negaraAktif, namaNegara, namaKategori, namaBahasa, bolehTampil, daftarSaya,
+  $, $$, el, esc, ikon, ambilIndeks, ambilNegara, ambilRingkas, namaNegara, namaKategori, namaBahasa, bolehTampil, daftarSaya,
   kartuChannel, kerangkaKartu, bendera, angka, teksKualitas, kualitasMaks, kelasKualitas, jumlahSumber, pernahGagal,
-  alamatPutar, alihDaftar, diDaftar, logoHtml, inisial, playlistSaya, simpan, toast, KODE_PLAYLIST,
+  alamatPutar, alihDaftar, diDaftar, logoHtml, inisial, playlistSaya, simpan, toast, KODE_PLAYLIST, normalTeks,
+  negaraPilih, aturNegaraPilih,
 } from "./inti.js";
 
 const PER_HALAMAN = 24;
 const KUALITAS = ["SD", "HD", "FHD", "4K"];
 const URUTAN = ["populer", "nomor", "az"];
 const BATAS = { negara: 6, kategori: 8, bahasa: 6 };
+const KATEGORI_UTAMA = [
+  "news", "sports", "movies", "series", "kids", "music", "documentary", "entertainment", "religious",
+  "education", "lifestyle", "cooking", "culture", "business", "travel", "science", "auto", "comedy",
+  "animation", "family", "classic", "outdoor", "relax", "weather", "shop", "legislative", "public", "interactive",
+];
 
 /* ================= Keadaan halaman ================= */
 
@@ -20,6 +27,7 @@ const daftarParam = (n) => (awal.get(n) || "").split(",").map((x) => x.trim()).f
 const modeDaftar = awal.get("daftar") === "saya";
 
 const st = {
+  // Tanpa ?negara= berarti semua negara. Tidak ada lagi saringan Indonesia otomatis.
   negara: new Set(daftarParam("negara").map((x) => x.toUpperCase())),
   kategori: new Set(daftarParam("kategori").map((x) => x.toLowerCase())),
   kualitas: new Set(daftarParam("kualitas").map((x) => x.toUpperCase()).filter((x) => KUALITAS.includes(x))),
@@ -32,23 +40,32 @@ const st = {
   muatan: 1,                 // jumlah halaman yang sedang tampil (bertambah lewat "Muat lebih banyak")
   terbuka: { negara: false, kategori: false, bahasa: false },
 };
-if (!modeDaftar && !st.negara.size) st.negara.add(negaraAktif());
 
 let indeks = null;
-let dimuat = [];             // channel dari negara terpilih (atau Daftar Saya)
+let dimuat = [];             // ringkasan semua channel + playlist (atau Daftar Saya)
 let status = "muat";         // "muat" | "siap" | "galat"
 let pesanGalat = "";
 let tokenMuat = 0;
 let hasilTerakhir = [];
 
-/** Header: kotak cari selalu terbuka, mengetik langsung menyaring kisi. */
+/** Header: kotak cari selalu terbuka, mengetik langsung menyaring kisi ke semua channel. */
 export const opsiKepala = {
   cariTerbuka: true,
   saatCari(teks) {
-    st.q = String(teks || "");
+    const baru = String(teks || "");
+    st.q = baru;
+    // Pencarian selalu ke semua channel: saat mengetik kata kunci, buang semua saringan
+    // (negara, kategori, kualitas, bahasa) supaya hasil tidak terbatas pada pilihan tadi.
+    if (baru.trim()) {
+      const adaSaringan = st.negara.size || st.kategori.size || st.kualitas.size || st.bahasa.size || !st.berfungsi;
+      st.negara.clear(); st.kategori.clear(); st.kualitas.clear(); st.bahasa.clear();
+      st.berfungsi = true;
+      const cariNegara = $("#cariNegaraRel"); if (cariNegara) cariNegara.value = "";
+      if (adaSaringan || negaraPilih()) aturNegaraPilih("");
+    }
     ulangHalaman();
-    gambarHasil();
     sinkronUrl();
+    if (status !== "muat" || dimuat.length) { gambarSaring(); gambarHasil(); }
   },
 };
 
@@ -62,6 +79,13 @@ function teksNegara(kode) {
   return namaNegara(kode, n?.nama);
 }
 
+/** Channel milik pengguna ditandai _playlist; ia hanya tampil di saringan "Playlist saya". */
+function cocokNegara(c) {
+  if (!st.negara.size) return true;
+  if (c._playlist) return st.negara.has(KODE_PLAYLIST);
+  return st.negara.has(c.negara);
+}
+
 /** Nilai "Terpopuler": kualitas tertinggi, banyak sumber cadangan, dan punya logo. */
 function skor(c) { return kualitasMaks(c) / 100 + jumlahSumber(c) * 2 + (c.logo ? 3 : 0); }
 
@@ -69,8 +93,13 @@ function berfungsi(c) { return jumlahSumber(c) > 0 && !pernahGagal(c.id); }
 
 function judulHalaman() {
   if (modeDaftar) return "Daftar Saya";
-  if (st.kategori.size === 1 && st.kategori.has("movies")) return "Film";
-  if (st.kategori.size === 1 && st.kategori.has("series")) return "Serial";
+  if (st.kategori.size === 1) {
+    const k = [...st.kategori][0];
+    if (k === "movies") return "Film";
+    if (k === "series") return "Serial";
+    return namaKategori(k);
+  }
+  if (st.q.trim()) return `Hasil pencarian “${st.q.trim()}”`;
   return "Semua channel";
 }
 
@@ -94,17 +123,19 @@ async function muatData() {
   const token = ++tokenMuat;
   status = "muat";
   gambarMemuat();
+  gambarSaring();
   try {
     if (modeDaftar) {
       dimuat = daftarSaya();
     } else {
-      const kode = [...st.negara];
-      const hasil = await Promise.allSettled(kode.map((k) => ambilNegara(k)));
+      // Ringkasan global (semua negara) + playlist pengguna, supaya ganti kategori/negara instan.
+      const [ringkas, pl] = await Promise.all([
+        ambilRingkas(),
+        ambilNegara(KODE_PLAYLIST).catch(() => ({ channel: [] })),
+      ]);
       if (token !== tokenMuat) return;
-      dimuat = hasil.flatMap((h) => (h.status === "fulfilled" ? h.value.channel || [] : []));
-      const gagal = kode.filter((_, i) => hasil[i].status === "rejected");
-      if (gagal.length && gagal.length === kode.length) throw hasil.find((h) => h.status === "rejected").reason;
-      if (gagal.length) toast(`Channel dari ${gagal.map(teksNegara).join(", ")} gagal dimuat`, "galat");
+      const playlist = (pl.channel || []).map((c) => ({ ...c, _playlist: true }));
+      dimuat = [...(ringkas.channel || []), ...playlist];
     }
     status = "siap";
   } catch (e) {
@@ -112,8 +143,60 @@ async function muatData() {
     status = "galat";
     pesanGalat = e?.message || "Terjadi kesalahan saat memuat data.";
   }
+  isiPilihNegaraCepat();
   gambarSaring();
   gambarHasil();
+}
+
+/* ================= Tab kategori & pilihan negara cepat ================= */
+
+function urutanKategori(peta) {
+  const utama = KATEGORI_UTAMA.filter((k) => (peta[k] || 0) > 0);
+  const sisa = Object.keys(peta).filter((k) => k !== "undefined" && !utama.includes(k))
+    .sort((a, b) => (peta[b] - peta[a]) || namaKategori(a).localeCompare(namaKategori(b), "id"));
+  return [...utama, ...sisa, ...(peta.undefined ? ["undefined"] : [])];
+}
+
+function gambarTabKategori(dasar) {
+  const wadah = $("#tabKategoriDir");
+  if (!wadah) return;
+  const peta = {};
+  for (const c of dasar) {
+    const kat = (c.kategori || []).length ? c.kategori : ["undefined"];
+    for (const k of kat) peta[k] = (peta[k] || 0) + 1;
+  }
+  for (const k of st.kategori) if (!(k in peta)) peta[k] = 0;
+  const semuaAktif = st.kategori.size === 0;
+  const tombol = [`<button type="button" class="chip" data-tab-k="" aria-pressed="${semuaAktif}" title="Semua kategori — ${angka(dasar.length)} channel">Semua</button>`];
+  for (const k of urutanKategori(peta)) {
+    const aktif = st.kategori.size === 1 && st.kategori.has(k);
+    const nama = namaKategori(k);
+    tombol.push(`<button type="button" class="chip" data-tab-k="${esc(k)}" aria-pressed="${aktif}" title="${esc(nama)} — ${angka(peta[k] || 0)} channel">${esc(nama)}</button>`);
+  }
+  wadah.innerHTML = tombol.join("");
+}
+
+function isiPilihNegaraCepat() {
+  const sel = $("#negaraCepat");
+  if (!sel) return;
+  const daftar = sumberNegara().map((n) => ({ ...n, label: teksNegara(n.kode) }));
+  for (const k of st.negara) if (!daftar.some((n) => n.kode === k)) daftar.push({ kode: k, label: teksNegara(k), jumlah: 0 });
+  const atas = daftar.filter((n) => n.kode === KODE_PLAYLIST || n.kode === "ID");
+  atas.sort((a, b) => (a.kode === KODE_PLAYLIST ? -1 : b.kode === KODE_PLAYLIST ? 1 : 0));
+  const sisa = daftar.filter((n) => n.kode !== KODE_PLAYLIST && n.kode !== "ID")
+    .sort((a, b) => a.label.localeCompare(b.label, "id", { sensitivity: "base" }));
+  sel.innerHTML = `<option value="">Semua negara</option><option value="__multi" disabled hidden>Beberapa negara dipilih</option>`
+    + [...atas, ...sisa].map((n) => `<option value="${esc(n.kode)}">${esc(n.label)}${n.jumlah ? ` (${angka(n.jumlah)})` : ""}</option>`).join("");
+  sinkronPilihNegaraCepat();
+}
+
+function sinkronPilihNegaraCepat() {
+  const sel = $("#negaraCepat");
+  if (!sel) return;
+  if (!st.negara.size) sel.value = "";
+  else if (st.negara.size === 1) sel.value = [...st.negara][0];
+  else sel.value = "__multi";
+  if (sel.selectedIndex < 0) sel.selectedIndex = 0;
 }
 
 /* ================= Rel saring ================= */
@@ -140,7 +223,7 @@ function sumberNegara() {
   }
   const pl = playlistSaya();
   const daftar = (indeks?.negara || []).map((n) => ({ kode: n.negara, jumlah: n.jumlah, nama: n.nama }))
-    .sort((a, b) => b.jumlah - a.jumlah);
+    .sort((a, b) => (a.kode === "ID" ? -1 : b.kode === "ID" ? 1 : b.jumlah - a.jumlah));
   if (pl.length) daftar.unshift({ kode: KODE_PLAYLIST, jumlah: pl.reduce((a, p) => a + (p.jumlah || (p.channel || []).length || 0), 0), nama: "Playlist saya" });
   for (const k of st.negara) if (!daftar.some((n) => n.kode === k)) daftar.push({ kode: k, jumlah: 0 });
   return daftar;
@@ -150,10 +233,10 @@ function gambarNegaraRel() {
   const wadah = $("#daftarNegaraRel");
   const tombolSemua = $("#semuaNegara");
   const semua = sumberNegara();
-  const cari = $("#cariNegaraRel").value.trim().toLowerCase();
+  const cari = normalTeks($("#cariNegaraRel").value.trim());
   let daftar;
   if (cari) {
-    daftar = semua.filter((n) => teksNegara(n.kode).toLowerCase().includes(cari) || (n.nama || "").toLowerCase().includes(cari) || n.kode.toLowerCase() === cari);
+    daftar = semua.filter((n) => normalTeks(teksNegara(n.kode)).includes(cari) || normalTeks(n.nama).includes(cari) || normalTeks(n.kode) === cari);
   } else {
     daftar = potongDaftar(semua, st.negara, BATAS.negara, st.terbuka.negara);
   }
@@ -167,8 +250,7 @@ function gambarNegaraRel() {
 }
 
 function dasarHitung() {
-  return dimuat.filter((c) => bolehTampil(c) && (!st.berfungsi || berfungsi(c))
-    && (!modeDaftar || !st.negara.size || st.negara.has(c.negara)));
+  return dimuat.filter((c) => bolehTampil(c) && (!st.berfungsi || berfungsi(c)) && cocokNegara(c));
 }
 
 function gambarGrupHitung(jenis, peta, nama, kosong) {
@@ -197,29 +279,34 @@ function gambarSaring() {
     for (const k of kat) hk[k] = (hk[k] || 0) + 1;
     for (const b of c.bahasa || []) hb[b] = (hb[b] || 0) + 1;
   }
+  gambarTabKategori(dasar);
   gambarGrupHitung("kategori", hk, namaKategori, status === "muat" ? "Memuat kategori…" : "Belum ada kategori untuk negara yang dipilih.");
   gambarGrupHitung("bahasa", hb, namaBahasa, status === "muat" ? "Memuat bahasa…" : "Bahasa belum tercatat di database untuk negara yang dipilih.");
   $$("#pilKualitas [data-q]").forEach((b) => b.setAttribute("aria-pressed", String(st.kualitas.has(b.dataset.q))));
   $("#saklarBerfungsi").setAttribute("aria-checked", String(st.berfungsi));
+  sinkronPilihNegaraCepat();
 }
 
 /* ================= Hasil ================= */
 
 function saring() {
-  const kata = st.q.trim().toLowerCase();
-  const urutNegara = [...st.negara];
+  const kata = normalTeks(st.q.trim());
+  const urutNegara = st.negara.size ? [...st.negara] : (indeks?.negara || []).map((n) => n.negara);
+  const indeksNegara = (kode) => { const i = urutNegara.indexOf(kode); return i < 0 ? 9999 : i; };
   const h = dimuat.filter((c) => bolehTampil(c)
-    && (!modeDaftar || !st.negara.size || st.negara.has(c.negara))
+    && cocokNegara(c)
     && (!st.kategori.size || (c.kategori || []).some((k) => st.kategori.has(k)) || (st.kategori.has("undefined") && !(c.kategori || []).length))
     && (!st.kualitas.size || st.kualitas.has(kelasKualitas(c)))
     && (!st.bahasa.size || (c.bahasa || []).some((b) => st.bahasa.has(b)))
     && (!st.berfungsi || berfungsi(c))
-    && (!kata || c.nama.toLowerCase().includes(kata)
-      || (c.kategori || []).some((k) => k.includes(kata) || namaKategori(k).toLowerCase().includes(kata))
-      || teksNegara(c.negara).toLowerCase().includes(kata)));
+    && (!kata || normalTeks(c.nama).includes(kata)
+      || (c.kategori || []).some((k) => normalTeks(k).includes(kata) || normalTeks(namaKategori(k)).includes(kata))
+      || normalTeks(namaNegara(c.negara, c.negaraNama)).includes(kata)
+      || normalTeks(teksNegara(c.negara)).includes(kata)));
   const banding = {
-    populer: (a, b) => skor(b) - skor(a) || a.nama.localeCompare(b.nama, "id"),
-    nomor: (a, b) => (urutNegara.indexOf(a.negara) - urutNegara.indexOf(b.negara)) || (a._no || 1e9) - (b._no || 1e9) || a.nama.localeCompare(b.nama, "id"),
+    populer: (a, b) => skor(b) - skor(a) || a.nama.localeCompare(b.nama, "id", { sensitivity: "base" }),
+    nomor: (a, b) => (a._playlist ? 1 : 0) - (b._playlist ? 1 : 0) || indeksNegara(a.negara) - indeksNegara(b.negara)
+      || (a._no || 1e9) - (b._no || 1e9) || a.nama.localeCompare(b.nama, "id", { sensitivity: "base" }),
     az: (a, b) => a.nama.localeCompare(b.nama, "id", { sensitivity: "base" }),
   }[st.urut];
   return h.sort(banding);
@@ -285,12 +372,9 @@ function isiPotongan(wadah, daftar) {
 
 function gambarKosong(kisi) {
   const daftarKosong = modeDaftar && !dimuat.length;
-  const tanpaNegara = !modeDaftar && !st.negara.size;
-  const judul = daftarKosong ? "Daftar Saya masih kosong"
-    : tanpaNegara ? "Belum ada negara yang dipilih"
-    : "Tidak ada channel yang cocok dengan saringan Anda";
+  const judul = daftarKosong ? "Daftar Saya masih kosong" : "Tidak ada channel yang cocok dengan saringan Anda";
   const pesan = daftarKosong ? "Tekan tombol + pada kartu channel untuk menyimpannya di sini. Daftar Saya disimpan di perangkat ini."
-    : tanpaNegara ? "Centang satu negara atau lebih di panel Saring untuk melihat channel-nya."
+    : st.q.trim() ? `Tidak ada channel yang cocok dengan “${st.q.trim()}” di semua negara. Coba periksa ejaan atau gunakan kata kunci lain.`
     : "Coba kurangi saringan, periksa ejaan kata pencarian, atau pilih negara lain.";
   kisi.innerHTML = `
     <div class="panel" style="grid-column:1/-1;padding:40px 24px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center">
@@ -342,7 +426,7 @@ function gambarPaginasi(jumlah) {
 function gambarJudul() {
   const judul = judulHalaman();
   $("#judulDir").textContent = judul;
-  document.title = `${judul} — NUSA TV`;
+  document.title = `${judul} — Devizcomp`;
 }
 
 function gambarHasil() {
@@ -391,24 +475,21 @@ function muatLebih() {
 /* ================= Aksi ================= */
 
 function hapusSemua() {
-  st.kategori.clear(); st.kualitas.clear(); st.bahasa.clear();
+  st.negara.clear(); st.kategori.clear(); st.kualitas.clear(); st.bahasa.clear();
   st.berfungsi = true; st.q = "";
   const input = $("#cariKepala"); if (input) input.value = "";
   $("#saranCari")?.setAttribute("hidden", "");
-  $("#cariNegaraRel").value = "";
+  const cariNegara = $("#cariNegaraRel"); if (cariNegara) cariNegara.value = "";
+  if (negaraPilih()) aturNegaraPilih("");
   ulangHalaman();
-  let muatUlang = false;
-  if (modeDaftar) st.negara.clear();
-  else if (!(st.negara.size === 1 && st.negara.has(negaraAktif()))) { st.negara = new Set([negaraAktif()]); muatUlang = true; }
   sinkronUrl();
-  if (muatUlang) { muatData(); return; }
   gambarSaring(); gambarHasil();
 }
 
 function ubahNegara() {
   ulangHalaman();
   sinkronUrl();
-  if (modeDaftar) { gambarSaring(); gambarHasil(); } else muatData();
+  gambarSaring(); gambarHasil();
 }
 
 function saringBerubah() { ulangHalaman(); sinkronUrl(); gambarSaring(); gambarHasil(); }
@@ -416,6 +497,16 @@ function saringBerubah() { ulangHalaman(); sinkronUrl(); gambarSaring(); gambarH
 /* ================= Mulai ================= */
 
 export async function mulai() {
+  // HP: panel Saring dilipat, dibuka lewat satu tombol supaya daftar channel langsung terlihat.
+  const rel = $("#relSaring");
+  if (rel && !$("#tombolSaringHp")) {
+    const b = document.createElement("button");
+    b.type = "button"; b.id = "tombolSaringHp"; b.className = "tombol tombol-kedua tombol-saring-hp";
+    b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", "relSaring");
+    b.innerHTML = `${ikon("tune")}<span>Saring channel</span>`;
+    b.addEventListener("click", () => { const buka = rel.classList.toggle("terbuka"); b.setAttribute("aria-expanded", String(buka)); b.querySelector("span").textContent = buka ? "Tutup saringan" : "Saring channel"; });
+    rel.before(b);
+  }
   gambarJudul();
   // urutan & mode tampilan
   $("#urutan").value = st.urut;
@@ -432,6 +523,24 @@ export async function mulai() {
       if (status === "siap") gambarHasil();
     });
   }
+
+  // tab kategori di atas hasil: ganti kategori dengan satu klik
+  $("#tabKategoriDir")?.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-tab-k]");
+    if (!b) return;
+    const k = b.dataset.tabK;
+    st.kategori = new Set(k ? [k] : []);
+    saringBerubah();
+  });
+
+  // pilihan negara cepat di dekat judul: ikut memperbarui tombol negara di kepala
+  $("#negaraCepat")?.addEventListener("change", (e) => {
+    const v = e.target.value;
+    if (v === "__multi") return;
+    if (v !== negaraPilih()) { aturNegaraPilih(v); return; } // listener nusatv:negara di bawah yang menggambar ulang
+    st.negara = new Set(v ? [v] : []);
+    ubahNegara();
+  });
 
   // grup negara bisa dilipat
   $("#bukaNegara").addEventListener("click", (e) => {
@@ -503,11 +612,19 @@ export async function mulai() {
 
   // peristiwa dari header / kontrol orang tua
   document.addEventListener("nusatv:negara", (e) => {
-    if (modeDaftar || !e.detail) return;
-    st.negara = new Set([String(e.detail)]);
-    ulangHalaman(); sinkronUrl(); muatData();
+    const k = String(e.detail || "");
+    st.negara = k ? new Set([k]) : new Set();
+    ubahNegara();
   });
   document.addEventListener("nusatv:saring", () => { gambarSaring(); gambarHasil(); });
+
+  // Samakan tombol negara di kepala dengan saringan negara direktori saat halaman dibuka.
+  if (st.negara.size === 1) {
+    const satu = [...st.negara][0];
+    if (satu !== negaraPilih()) aturNegaraPilih(satu);
+  } else if (!st.negara.size && negaraPilih()) {
+    aturNegaraPilih("");
+  }
 
   sinkronUrl();
   await mulaiData();
@@ -533,7 +650,7 @@ async function mulaiData() {
     const negara = new Set(d.map((c) => c.negara)).size;
     $("#ringkasDir").textContent = `${angka(d.length)} channel tersimpan dari ${angka(negara)} negara`;
   } else if (indeks) {
-    $("#ringkasDir").textContent = `${angka(indeks.totalChannel)} channel dari ${angka(indeks.totalNegara)} negara`;
+    $("#ringkasDir").textContent = `${angka(indeks.totalChannel)} channel dari ${angka(indeks.totalNegara)} negara · pilih kategori atau saring negara`;
   }
   await muatData();
 }

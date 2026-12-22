@@ -1,11 +1,11 @@
-// NUSA TV — inti bersama semua halaman web.
-// - Tema dibaca saat jalan dari ../data/schema/tema.json (wajib gelap).
-// - Channel dibaca dari ../data/channels/index.json dan ../data/channels/by-country/KODE.json.
+// Devizcomp — inti bersama semua halaman web.
+// - Tema dibaca saat jalan dari data/schema/tema.json (di dalam folder web) (wajib gelap).
+// - Channel dibaca dari data/channels/index.json dan data/channels/by-country/KODE.json (di dalam folder web).
 // - Pengaturan pengguna disimpan di perangkat ini (localStorage).
 
 /* ================= Konfigurasi & database ================= */
 
-const bawaan = { basisData: "..", proxy: null, kualitasAwal: "auto", batasKartu: 300 };
+const bawaan = { basisData: ".", proxy: null, kualitasAwal: "auto", batasKartu: 300 };
 export const konfigurasi = { ...bawaan, ...(window.NUSATV_CONFIG || {}) };
 
 export function alamatData(path) {
@@ -19,21 +19,159 @@ export function lewatProxy(url) {
   return konfigurasi.proxy + encodeURIComponent(url);
 }
 
+/* ---------- Pembaruan otomatis untuk APK / aplikasi terpasang ----------
+   Di APK (Capacitor) atau file lokal, database diambil dulu dari situs online supaya selalu terbaru;
+   kalau internet mati / lambat, pakai salinan bawaan di dalam aplikasi. */
+export const VERSI_APLIKASI = "2026.12.21.2";
+const SITUS_ONLINE = "https://ihza-student.github.io/nusatv";
+export const modePaket = !!window.Capacitor || location.protocol === "file:";
+const dataOnline = konfigurasi.dataOnline === undefined ? (modePaket ? SITUS_ONLINE : null) : konfigurasi.dataOnline;
+
+async function ambilDenganBatas(url, ms, init) {
+  const kendali = new AbortController();
+  const t = setTimeout(() => kendali.abort(), ms);
+  try { return await fetch(url, { ...init, signal: kendali.signal }); } finally { clearTimeout(t); }
+}
+
+async function ambilJsonMentah(path, segar) {
+  if (dataOnline && navigator.onLine !== false) {
+    try {
+      const res = await ambilDenganBatas(`${dataOnline}/data/${String(path).replace(/^\/+/, "")}`, 8000, { cache: "no-cache" });
+      if (res.ok) return await res.json();
+    } catch { /* jatuh ke salinan bawaan */ }
+  }
+  const init = segar ? { cache: "no-cache" } : undefined;
+  let res = null;
+  try { res = await fetch(alamatData(path), init); } catch { res = null; }
+  // Satu folder: data ada di dalam folder web (./data). Kalau tidak ada, coba folder lama di sebelahnya (../data).
+  if ((!res || !res.ok) && String(konfigurasi.basisData) === ".") {
+    try { const r2 = await fetch(`../${String(path).replace(/^\/+/, "")}`, init); if (r2.ok) res = r2; } catch { /* abaikan */ }
+  }
+  if (!res) throw new Error(`Gagal memuat ${path} (periksa koneksi)`);
+  if (!res.ok) throw new Error(`Gagal memuat ${path} (kode ${res.status})`);
+  return res.json();
+}
+
+/** APK: sekali sehari cek apakah tampilan di situs sudah lebih baru, lalu beri tahu. */
+export async function cekVersiBaru() {
+  if (!modePaket) return null;
+  try {
+    const kunci = "nusatv.cekVersi";
+    const lalu = Number(localStorage.getItem(kunci) || 0);
+    if (Date.now() - lalu < 6 * 3600000) return null;
+    localStorage.setItem(kunci, String(Date.now()));
+    const res = await ambilDenganBatas(`${SITUS_ONLINE}/web/src/inti.js`, 8000, { cache: "no-cache" });
+    const m = /VERSI_APLIKASI = "([^"]+)"/.exec(await res.text());
+    return m && m[1] !== VERSI_APLIKASI ? m[1] : null;
+  } catch { return null; }
+}
+
 const simpananJson = new Map();
 export async function ambilJson(path, opsi = {}) {
   if (!opsi.segar && simpananJson.has(path)) return simpananJson.get(path);
-  const janji = fetch(alamatData(path), opsi.segar ? { cache: "no-cache" } : undefined).then((res) => {
-    if (!res.ok) throw new Error(`Gagal memuat ${path} (kode ${res.status})`);
-    return res.json();
-  });
+  const janji = ambilJsonMentah(path, opsi.segar);
   simpananJson.set(path, janji);
   try { return await janji; } catch (e) { simpananJson.delete(path); throw e; }
 }
 
 export const KODE_PLAYLIST = "_PL";
+/** Koleksi channel olahraga (web/src/data-olahraga.js, dibuat tools/fetch-channels.mjs dari konfigurasi DopamineTV). */
+export const KODE_OLAHRAGA = "_OR";
+let janjiOlahraga = null;
+export function ambilOlahraga() {
+  if (!janjiOlahraga) {
+    janjiOlahraga = Promise.all([import("./data-olahraga.js"), ambilCadangan()])
+      .then(([m, cad]) => {
+        const d = m.default || {};
+        // Channel olahraga Free-TV yang lolos uji ditambahkan ke "Olahraga lainnya" / kelompok yang cocok.
+        const ekstra = Object.values(cad.tambahan || {}).flat().filter((c) => (c.kategori || []).includes("sports"))
+          .map((c) => ({ ...c, negaraNama: namaNegara(c.negara, c.negaraNama), kelompok: [c.negara === "ID" ? "indonesia" : "lainnya"] }));
+        const channel = gabungCadangan([...(d.channel || [])], ekstra, cad)
+          .map((c, i) => ({ ...c, _no: i + 1, _olahraga: true }));
+        return { ...d, negara: KODE_OLAHRAGA, negaraNama: "Olahraga", channel };
+      })
+      .catch((e) => { janjiOlahraga = null; throw e; });
+  }
+  return janjiOlahraga;
+}
+
+/* ---------- Sumber cadangan & hasil uji siaran (tools/cek-siaran.mjs) ---------- */
+let janjiCadangan = null;
+let statusSiap = null; // status channel hasil uji (berkas kecil, dipakai bolehTampil yang sinkron)
+let janjiStatus = null;
+export function ambilStatus() {
+  if (!janjiStatus) janjiStatus = import("./data-status.js").then((m) => (statusSiap = m.default || {})).catch(() => (statusSiap = {}));
+  return janjiStatus;
+}
+/** Daftar lengkap (alamat teruji + channel Free-TV): hanya dimuat saat daftar channel / pemutar dibuka. */
+export function ambilCadangan() {
+  if (!janjiCadangan) janjiCadangan = import("./data-cadangan.js").then((m) => m.default || {}).catch(() => ({}));
+  return janjiCadangan;
+}
+/** true kalau hasil uji menyatakan channel ini tidak bisa dibuka di perangkat ini. */
+let setHidup = null, setApk = null;
+function tidakJalan(ch) {
+  if (ch._mati) return true;
+  if (ch.negara === KODE_PLAYLIST || ch._playlist) return false; // playlist pribadi pengguna tidak disaring
+  if (statusSiap?.lengkap) {
+    // Uji lengkap: HANYA channel yang lolos uji yang ditampilkan, supaya yang tampil pasti bisa diputar.
+    if (!setHidup) { setHidup = new Set(statusSiap.hidup || []); setApk = new Set(statusSiap.apk || []); }
+    return !(setHidup.has(ch.id) || (diApk() && setApk.has(ch.id)));
+  }
+  const st = statusSiap?.status?.[ch.id];
+  return st === "mati" || (st === "apk" && !diApk());
+}
+const kunciNama = (t) => String(t || "").toLowerCase().replace(/\b(hd|fhd|sd|tv|channel)\b/g, "").replace(/[^a-z0-9]/g, "");
+const diApk = () => !!window.Capacitor?.isNativePlatform?.();
+/** Nilai sehat satu sumber: 0 = lolos uji, 1 = belum diuji, 2 = hanya APK, 3 = mati. */
+export function nilaiSehat(url, cad) {
+  // Situs https (GitHub Pages) tanpa relay: browser memblokir siaran http, jadi dianggap tidak bisa di sini.
+  if (/^http:/i.test(url) && location.protocol === "https:" && !diApk() && !konfigurasi.proxy) return 2;
+  const s = cad?.sehat?.[url];
+  if (s === "ok") return 0;
+  if (s === "apk") return diApk() ? 0 : 2;
+  if (s === "mati") return 3;
+  return cad?.lengkap ? 3 : 1; // uji lengkap: alamat yang tidak tercatat hidup = mati
+}
+/** Tambah sumber Free-TV, urutkan sumber dari yang lolos uji, tandai channel yang semua sumbernya mati. */
+function gabungCadangan(daftar, ekstra, cad) {
+  if (!cad?.sehat) return daftar;
+  const peta = new Map(daftar.map((c) => [kunciNama(c.nama), c]));
+  for (const e of ekstra || []) {
+    const ada = peta.get(kunciNama(e.nama));
+    if (ada) {
+      const baru = (e.sumber || []).filter((s) => !(ada.sumber || []).some((x) => x.url === s.url));
+      ada.sumber = [...(ada.sumber || []), ...baru];
+    } else { daftar.push(e); peta.set(kunciNama(e.nama), e); }
+  }
+  for (const c of daftar) {
+    if (!c.sumber?.length) continue;
+    c.sumber = c.sumber.map((s, i) => ({ s, i, n: nilaiSehat(s.url, cad) })).sort((a, b) => a.n - b.n || a.i - b.i).map((x) => x.s);
+    // Uji lengkap: buang sumber yang gagal uji supaya pemutar tidak membuang waktu (dan tidak muncul galat).
+    if (cad.lengkap) { const hidup = c.sumber.filter((s) => nilaiSehat(s.url, cad) === 0); if (hidup.length) c.sumber = hidup; }
+    const terbaik = nilaiSehat(c.sumber[0].url, cad);
+    c._mati = terbaik >= 2;          // semua sumber mati / diblokir browser
+    c._teruji = terbaik === 0;       // minimal satu sumber lolos uji
+  }
+  return daftar;
+}
 
 /** Daftar negara + jumlah channel. */
-export function ambilIndeks(opsi) { return ambilJson("data/channels/index.json", opsi); }
+export async function ambilIndeks(opsi) {
+  const [indeks] = await Promise.all([ambilJson("data/channels/index.json", opsi), ambilStatus()]);
+  if (!statusSiap?.lengkap || indeks._disaring) return indeks;
+  // Hitung ulang jumlah per negara dari channel yang lolos uji; negara tanpa channel hidup disembunyikan.
+  const hitung = {};
+  const ids = [...(statusSiap.hidup || []), ...(diApk() ? statusSiap.apk || [] : [])];
+  for (const id of ids) {
+    const m = /^ft:([A-Z]{2}):/.exec(id) || /\.([a-z]{2})(?:@|$)/.exec(id);
+    if (m) { const k = m[1].toUpperCase(); hitung[k] = (hitung[k] || 0) + 1; }
+  }
+  indeks.negara = (indeks.negara || []).map((n) => ({ ...n, jumlah: hitung[n.negara] || 0 })).filter((n) => n.jumlah > 0);
+  indeks.totalChannel = indeks.negara.reduce((a, n) => a + n.jumlah, 0);
+  indeks._disaring = true;
+  return indeks;
+}
 
 /** Semua channel satu negara. Kode khusus _PL = gabungan playlist milik pengguna. */
 export async function ambilNegara(kode) {
@@ -42,9 +180,43 @@ export async function ambilNegara(kode) {
     for (const p of urutkanPlaylist()) for (const c of p.channel || []) channel.push(c);
     return { negara: KODE_PLAYLIST, negaraNama: "Playlist saya", jumlah: channel.length, channel };
   }
-  const data = await ambilJson(`data/channels/by-country/${String(kode).toUpperCase()}.json`);
+  if (String(kode).toUpperCase() === KODE_OLAHRAGA) return ambilOlahraga();
+  const [data, cad] = await Promise.all([ambilJson(`data/channels/by-country/${String(kode).toUpperCase()}.json`), ambilCadangan()]);
+  if (!data._cadangan) {
+    const ekstra = (cad.tambahan?.[String(kode).toUpperCase()] || []).map((c) => ({ ...c, negaraNama: data.negaraNama || c.negaraNama }));
+    data.channel = gabungCadangan(data.channel || [], ekstra, cad);
+    data._cadangan = true;
+  }
   const daftar = (data.channel || []).map((c, i) => (c._no ? c : Object.assign(c, { _no: i + 1 })));
   return { ...data, channel: daftar };
+}
+
+/** Ringkasan semua channel dari semua negara (tanpa alamat stream) untuk kategori, saringan, dan pencarian. */
+async function muatRingkas(opsi) {
+  const data = await ambilJson("data/channels/semua-ringkas.json", opsi);
+  // Berkas dari generator memakai bentuk kolom (hemat ukuran); ubah kembali menjadi objek channel.
+  if (Array.isArray(data.kolom) && Array.isArray(data.channel)) {
+    const kolom = data.kolom;
+    const channel = data.channel.map((baris) => {
+      if (!Array.isArray(baris)) return baris;
+      const c = {};
+      kolom.forEach((k, i) => { c[k] = baris[i]; });
+      return c;
+    });
+    return { ...data, channel };
+  }
+  return data;
+}
+let janjiRingkas = null;
+export function ambilRingkas(opsi) {
+  if (opsi?.segar) return muatRingkas(opsi);
+  if (!janjiRingkas) janjiRingkas = muatRingkas().catch((e) => { janjiRingkas = null; throw e; });
+  return janjiRingkas;
+}
+
+/** Huruf kecil tanpa tanda baca huruf, supaya "televisi" cocok dengan "télévision". */
+export function normalTeks(t) {
+  return String(t ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 }
 
 /* ================= Tema dari database ================= */
@@ -97,6 +269,23 @@ export const simpan = {
 };
 
 export function negaraAktif() { return simpan.ambil("negara", "ID"); }
+
+/** Negara pilihan untuk Beranda dan direktori. String kosong berarti semua negara. */
+export function negaraPilih() {
+  const k = simpan.ambil("negaraPilih", "");
+  return typeof k === "string" ? k : "";
+}
+export function namaNegaraPilih(kode = negaraPilih()) { return kode ? namaNegara(kode) : "Semua negara"; }
+
+/** Simpan pilihan negara dari tombol negara di kepala atau pilihan negara di Beranda. */
+export function aturNegaraPilih(kode) {
+  const k = String(kode || "");
+  simpan.taruh("negaraPilih", k);
+  if (k && k !== KODE_PLAYLIST && k !== KODE_OLAHRAGA) simpan.taruh("negara", k);
+  const label = $("#labelNegara");
+  if (label) label.textContent = k ? namaNegara(k) : "Semua negara";
+  document.dispatchEvent(new CustomEvent("nusatv:negara", { detail: k }));
+}
 
 export function ukuranHuruf() { return simpan.ambil("ukuran", "normal"); }
 export function aturUkuran(u) {
@@ -170,9 +359,9 @@ export const PROFIL_BAWAAN = [
 ];
 export function daftarProfil() { return simpan.ambil("profil", PROFIL_BAWAAN); }
 export function profilAktif() {
-  const id = simpan.ambil("profilAktif", "p1");
+  // Profil keluarga tidak dipakai lagi (permintaan pemilik): selalu profil utama dewasa.
   const d = daftarProfil();
-  return d.find((p) => p.id === id) || d[0];
+  return d.find((p) => !p.anak) || d[0];
 }
 export function inisial(nama) {
   const k = String(nama || "?").replace(/[^\p{L}\p{N} ]/gu, " ").trim().split(/\s+/).filter(Boolean);
@@ -182,6 +371,7 @@ export function inisial(nama) {
 
 /** Apakah channel boleh tampil untuk profil & kontrol orang tua saat ini. */
 export function bolehTampil(ch) {
+  if (tidakJalan(ch)) return false; // semua sumbernya gagal diuji: tidak ditampilkan supaya yang tampil pasti bisa dibuka
   const o = orangTua();
   const anak = profilAktif()?.anak;
   if (!o.aktif && !anak) return true;
@@ -216,6 +406,7 @@ try { pengNegara = new Intl.DisplayNames(["id"], { type: "region" }); } catch { 
 try { pengBahasa = new Intl.DisplayNames(["id"], { type: "language" }); } catch { /* browser lama */ }
 export function namaNegara(kode, cadangan) {
   if (kode === KODE_PLAYLIST) return "Playlist saya";
+  if (kode === KODE_OLAHRAGA) return "Olahraga";
   const k = kode === "UK" ? "GB" : String(kode || "").toUpperCase();
   try { const n = pengNegara?.of(k); if (n && n !== k) return n; } catch { /* kode tidak dikenal */ }
   return cadangan || kode;
@@ -271,6 +462,11 @@ const P = {
   chevron_left: '<path d="M15 6l-6 6 6 6"/>', chevron_right: '<path d="M9 6l6 6-6 6"/>',
   arrow_forward: '<path d="M5 12h14M13 6l6 6-6 6"/>',
   skip_next: '<path d="M6 5l10 7-10 7z"/><path d="M18 5v14"/>',
+  sports: '<circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 5h-5L8 10z"/><path d="M12 3v4M21 10l-5 0M3 10h5M7 20l2-5M17 20l-2-5"/>',
+  home: '<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-6h4v6"/>',
+  bookmark: '<path d="M7 4h10v16l-5-4-5 4z"/>',
+  apps: '<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>',
+  open_in_new: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
   text_fields: '<path d="M3 7V5h11v2M8.5 5v14M6.5 19h4M14 12v-1.5h7V12M17.5 10.5V19M16 19h3"/>',
   notifications: '<path d="M18 16V11a6 6 0 0 0-12 0v5l-2 2h16z"/><path d="M10 21h4"/>',
   play: '<path class="ikon-isi" d="M8 5v14l11-7z"/>',
@@ -357,6 +553,7 @@ export function bendera(kode, besar = false) {
   };
   g.GB = g.UK;
   if (k === KODE_PLAYLIST) return ikon("playlist_play");
+  if (k === KODE_OLAHRAGA) return ikon("sports");
   if (g[k]) return `<svg class="bendera" viewBox="0 0 28 20" ${besar ? 'width="36" height="24"' : 'width="20" height="14"'} aria-hidden="true">${g[k]}</svg>`;
   return `<span class="bendera-kode" aria-hidden="true">${esc(k.slice(0, 3))}</span>`;
 }
@@ -377,7 +574,7 @@ document.addEventListener("error", (e) => {
 }, true);
 
 export function alamatPutar(ch) {
-  return `tv-langsung.html?negara=${encodeURIComponent(ch.negara)}&ch=${encodeURIComponent(ch.id)}`;
+  return `tv-langsung.html?negara=${encodeURIComponent(ch._olahraga ? KODE_OLAHRAGA : ch.negara)}&ch=${encodeURIComponent(ch.id)}`;
 }
 export function putar(ch) { location.href = alamatPutar(ch); }
 
@@ -475,7 +672,7 @@ export function tampilkanInfo(ch) {
         <dt>Sumber siaran</dt><dd class="angka">${sumber.length ? sumber.map((s, i) => `${i + 1}. ${esc(s.kualitas || "otomatis")}`).join(" · ") : `${jumlahSumber(ch)} sumber`}</dd>
         ${ch.situs ? `<dt>Situs resmi</dt><dd><a href="${esc(ch.situs)}" target="_blank" rel="noopener">${esc(ch.situs)}</a></dd>` : ""}
       </dl>
-      <p class="ringkas">Kalau satu sumber gagal, NUSA TV otomatis pindah ke sumber berikutnya.</p>
+      <p class="ringkas">Kalau satu sumber gagal, Devizcomp otomatis pindah ke sumber berikutnya.</p>
       <div class="baris-aksi">
         <a class="tombol tombol-utama" href="${alamatPutar(ch)}">${ikon("play")}<span>Tonton sekarang</span></a>
         <button type="button" class="tombol tombol-kedua" data-ubah="daftar">${ikon(ada ? "check" : "add")}<span>${ada ? "Ada di Daftar Saya" : "Tambah ke Daftar Saya"}</span></button>
@@ -526,7 +723,7 @@ export function mintaPin(judul = "Masukkan PIN orang tua") {
 
 const NAV = [
   ["beranda", "Beranda", "index.html"], ["langsung", "TV Langsung", "tv-langsung.html"], ["channel", "Channel", "channel.html"],
-  ["film", "Film", "channel.html?kategori=movies"], ["serial", "Serial", "channel.html?kategori=series"], ["daftar", "Daftar Saya", "channel.html?daftar=saya"],
+  ["olahraga", "Olahraga", "olahraga.html"], ["aplikasi", "Aplikasi", "aplikasi.html"], ["daftar", "Daftar Saya", "channel.html?daftar=saya"],
 ];
 
 function navAktif() {
@@ -534,8 +731,6 @@ function navAktif() {
   const q = new URLSearchParams(location.search);
   if (hal === "channel") {
     if (q.get("daftar") === "saya") return "daftar";
-    if (q.get("kategori") === "movies") return "film";
-    if (q.get("kategori") === "series") return "serial";
   }
   return hal;
 }
@@ -583,7 +778,7 @@ export async function pasangKepala(opsi = {}) {
     </div>
     <div class="wadah-pop sembunyi-hp">
       <button type="button" class="pil-kepala" id="tombolNegara" data-pop="popNegara" aria-haspopup="listbox" aria-expanded="false" title="Pilih negara siaran">
-        ${ikon("globe")}<span class="label" id="labelNegara">${esc(namaNegara(negaraAktif()))}</span>${ikon("expand_more", "ikon-kecil")}
+        ${ikon("globe")}<span class="label" id="labelNegara">${esc(namaNegaraPilih())}</span>${ikon("expand_more", "ikon-kecil")}
       </button>
       <div class="pop pop-negara" id="popNegara" hidden>
         <label class="isian">${ikon("search")}<span class="sr">Cari negara</span><input type="search" placeholder="Cari negara…" id="cariNegara" autocomplete="off"></label>
@@ -594,15 +789,14 @@ export async function pasangKepala(opsi = {}) {
       title="Perbesar huruf supaya lebih mudah dibaca" aria-label="Huruf lebih besar">
       ${ikon("text_fields")}<span class="label">Huruf lebih besar</span><span class="saklar-mini" aria-hidden="true"></span>
     </button>
-    <div class="wadah-pop sembunyi-hp">
+    <div class="wadah-pop" style="display:none" aria-hidden="true">
       <button type="button" class="bulat-kecil" data-pop="popLonceng" id="tombolLonceng" aria-expanded="false" title="Pemberitahuan" aria-label="Pemberitahuan">${ikon("notifications")}<span class="titik-merah" id="titikLonceng" hidden></span></button>
       <div class="pop pop-teks" id="popLonceng" hidden></div>
     </div>
-    <div class="wadah-pop">
-      <button type="button" class="pil-kepala pil-profil" id="tombolProfil" data-pop="popProfil" aria-haspopup="menu" aria-expanded="false" title="Akun dan profil" aria-label="Menu profil">
-        <span class="avatar">${esc(inisial(profil?.nama))}</span>${ikon("expand_more", "ikon-kecil")}
-      </button>
-      <div class="pop pop-menu" id="popProfil" role="menu" hidden style="width:288px"></div>
+    <a class="bulat-kecil" href="akun.html" title="Pengaturan" aria-label="Pengaturan"${document.body.dataset.halaman === "akun" ? ' aria-current="page"' : ""}>${ikon("tune")}</a>
+    <div class="wadah-pop" style="display:none" aria-hidden="true">
+      <button type="button" class="pil-kepala pil-profil" id="tombolProfil" data-pop="popProfil" tabindex="-1"></button>
+      <div class="pop pop-menu" id="popProfil" role="menu" hidden></div>
     </div>
     <div class="wadah-pop tombol-menu">
       <button type="button" class="bulat-kecil" id="tombolMenu" data-pop="popMenu" aria-expanded="false" aria-label="Menu utama">${ikon("menu")}</button>
@@ -618,24 +812,52 @@ export async function pasangKepala(opsi = {}) {
     kotak.hidden = true; buka.hidden = false; saran.hidden = true; buka.focus();
   });
   let daftarSaran = [];
-  let pilih = 0;
+  let pilih = -1;
+  let tokenSaran = 0;
+  let janjiDaftarCari = null;
+  const muatSemuaUntukCari = () => {
+    if (!janjiDaftarCari) janjiDaftarCari = ambilRingkas().then((d) => d.channel || []);
+    return janjiDaftarCari;
+  };
   const gambarSaran = async () => {
-    const q = input.value.trim().toLowerCase();
+    if (opsi.tanpaSaran) { saran.hidden = true; return; }
+    const teks = input.value.trim();
+    const q = normalTeks(teks);
+    const token = ++tokenSaran;
     if (!q) { saran.hidden = true; return; }
     let semua = [];
-    try { semua = (await ambilNegara(negaraAktif())).channel || []; } catch { /* abaikan */ }
-    daftarSaran = semua.filter((c) => bolehTampil(c) && (c.nama.toLowerCase().includes(q) || (c.kategori || []).some((k) => namaKategori(k).toLowerCase().includes(q)))).slice(0, 5);
-    pilih = 0;
-    saran.innerHTML = daftarSaran.length
+    try { semua = await muatSemuaUntukCari(); } catch { /* pesan kosong di bawah */ }
+    if (token !== tokenSaran) return;
+    // Pencarian selalu ke semua negara, bukan hanya negara yang sedang dipilih.
+    const cocok = (c) => {
+      if (!bolehTampil(c)) return -1;
+      const nama = normalTeks(c.nama);
+      if (nama === q) return 3;
+      if (nama.startsWith(q)) return 2;
+      if (nama.includes(q)) return 1;
+      if ((c.kategori || []).some((k) => normalTeks(namaKategori(k)).includes(q) || normalTeks(k).includes(q))) return 1;
+      if (normalTeks(namaNegara(c.negara, c.negaraNama)).includes(q)) return 1;
+      return -1;
+    };
+    daftarSaran = semua.map((c) => ({ c, skor: cocok(c) })).filter((x) => x.skor >= 0)
+      .sort((a, b) => b.skor - a.skor || a.c.nama.localeCompare(b.c.nama, "id", { sensitivity: "base" }))
+      .slice(0, 6).map((x) => x.c);
+    pilih = -1;
+    const tujuan = `channel.html?q=${encodeURIComponent(teks)}`;
+    const qr = q.replace(/\s+/g, "");
+    const pintasMotogp = /spotv|motogp|moto|balap/.test(qr)
+      ? `<a href="olahraga.html" style="min-height:56px;color:var(--live);font-weight:600">MotoGP &amp; SPOTV: buka halaman Olahraga (Trans7 gratis, YouTube resmi SPOTV)</a>`
+      : "";
+    saran.innerHTML = pintasMotogp + (daftarSaran.length
       ? daftarSaran.map((c, i) => `
-        <a href="${alamatPutar(c)}" role="option" aria-selected="${i === 0}" class="${i === 0 ? "aktif" : ""}">
+        <a href="${alamatPutar(c)}" role="option" aria-selected="false">
           <span style="display:flex;align-items:center;gap:16px;min-width:0">
             <span class="ubin-logo" style="width:40px;height:40px;background:var(--surface)">${c.logo ? `<img src="${esc(c.logo)}" alt="" referrerpolicy="no-referrer" data-inisial="${esc(inisial(c.nama))}">` : esc(inisial(c.nama))}</span>
             <span style="display:flex;flex-direction:column;gap:14px;min-width:0"><span class="potong" style="font-weight:500">${esc(c.nama)}</span><span class="teks2" style="font-size:.944rem">${esc(namaNegara(c.negara, c.negaraNama))}</span></span>
           </span>
           <span class="lencana">Langsung</span>
-        </a>`).join("") + `<a href="channel.html?q=${encodeURIComponent(input.value.trim())}" style="min-height:56px;color:var(--live)">Lihat semua hasil untuk “${esc(input.value.trim())}”</a>`
-      : `<p class="kosong">Tidak ada channel yang cocok di ${esc(namaNegara(negaraAktif()))}. <a href="channel.html?q=${encodeURIComponent(input.value.trim())}" style="color:var(--live)">Cari di direktori</a></p>`;
+        </a>`).join("") + `<a href="${tujuan}" style="min-height:56px;color:var(--live)">Lihat semua hasil untuk “${esc(teks)}” di semua negara</a>`
+      : (pintasMotogp ? "" : `<p class="kosong">Tidak ada channel yang cocok di semua negara. <a href="${tujuan}" style="color:var(--live)">Buka direktori channel</a></p>`));
     saran.hidden = false;
   };
   input.addEventListener("input", () => { opsi.saatCari?.(input.value); gambarSaran(); });
@@ -645,12 +867,16 @@ export async function pasangKepala(opsi = {}) {
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
       if (!item.length) return;
-      pilih = (pilih + (e.key === "ArrowDown" ? 1 : -1) + item.length) % item.length;
+      pilih = pilih < 0
+        ? (e.key === "ArrowDown" ? 0 : item.length - 1)
+        : (pilih + (e.key === "ArrowDown" ? 1 : -1) + item.length) % item.length;
       item.forEach((a, i) => { a.classList.toggle("aktif", i === pilih); a.setAttribute("aria-selected", String(i === pilih)); });
     } else if (e.key === "Enter") {
       e.preventDefault();
-      if (item[pilih] && !saran.hidden) location.href = item[pilih].href;
-      else location.href = `channel.html?q=${encodeURIComponent(input.value.trim())}`;
+      const teks = input.value.trim();
+      if (pilih >= 0 && item[pilih] && !saran.hidden) { location.href = item[pilih].href; return; }
+      if (opsi.saatCari) { saran.hidden = true; return; } // direktori sudah menyaring langsung saat mengetik
+      if (teks) location.href = `channel.html?q=${encodeURIComponent(teks)}`;
     }
   });
 
@@ -659,12 +885,18 @@ export async function pasangKepala(opsi = {}) {
   pasangPop($("#tombolNegara"), popNegara);
   ambilIndeks().then((indeks) => {
     const ul = $("#daftarNegara");
-    const daftar = [...(playlistSaya().length ? [{ negara: KODE_PLAYLIST, nama: "Playlist saya", jumlah: playlistSaya().reduce((a, p) => a + (p.jumlah || 0), 0) }] : []), ...indeks.negara];
+    const daftar = [
+      { negara: "", nama: "Semua negara", jumlah: indeks.totalChannel || 0 },
+      ...(playlistSaya().length ? [{ negara: KODE_PLAYLIST, nama: "Playlist saya", jumlah: playlistSaya().reduce((a, p) => a + (p.jumlah || 0), 0) }] : []),
+      ...indeks.negara,
+    ];
+    const labelDaftar = (n) => (n.negara ? namaNegara(n.negara, n.nama) : "Semua negara");
     const gambar = (q = "") => {
-      const k = q.trim().toLowerCase();
-      ul.innerHTML = daftar.filter((n) => !k || namaNegara(n.negara, n.nama).toLowerCase().includes(k) || n.nama.toLowerCase().includes(k))
-        .map((n) => `<li><button type="button" role="option" data-kode="${esc(n.negara)}" class="${n.negara === negaraAktif() ? "aktif" : ""}" aria-selected="${n.negara === negaraAktif()}">
-          <span style="display:flex;align-items:center;gap:12px">${bendera(n.negara)}<span>${esc(namaNegara(n.negara, n.nama))}</span></span><span class="teks2 angka">${angka(n.jumlah)}</span></button></li>`).join("")
+      const k = normalTeks(q.trim());
+      const aktif = negaraPilih();
+      ul.innerHTML = daftar.filter((n) => !k || normalTeks(labelDaftar(n)).includes(k) || normalTeks(n.nama).includes(k))
+        .map((n) => `<li><button type="button" role="option" data-kode="${esc(n.negara)}" class="${n.negara === aktif ? "aktif" : ""}" aria-selected="${n.negara === aktif}">
+          <span style="display:flex;align-items:center;gap:12px">${n.negara ? bendera(n.negara) : ikon("globe")}<span>${esc(labelDaftar(n))}</span></span><span class="teks2 angka">${angka(n.jumlah)}</span></button></li>`).join("")
         || '<li style="padding:12px 20px;color:var(--teks2)">Negara tidak ditemukan</li>';
     };
     gambar();
@@ -672,12 +904,13 @@ export async function pasangKepala(opsi = {}) {
     ul.addEventListener("click", (e) => {
       const b = e.target.closest("[data-kode]");
       if (!b) return;
-      simpan.taruh("negara", b.dataset.kode);
-      $("#labelNegara").textContent = namaNegara(b.dataset.kode);
+      const kode = b.dataset.kode;
       popNegara.hidden = true; $("#tombolNegara").setAttribute("aria-expanded", "false");
+      aturNegaraPilih(kode);
       gambar($("#cariNegara").value);
-      document.dispatchEvent(new CustomEvent("nusatv:negara", { detail: b.dataset.kode }));
     });
+    // Pilihan negara dari kontrol lain (mis. pilihan negara di Beranda) ikut memperbarui tanda aktif.
+    document.addEventListener("nusatv:negara", () => gambar($("#cariNegara").value));
   }).catch(() => { $("#daftarNegara").innerHTML = '<li style="padding:12px 20px;color:var(--teks2)">Daftar negara gagal dimuat.</li>'; });
 
   // huruf lebih besar
@@ -703,13 +936,10 @@ export async function pasangKepala(opsi = {}) {
         ${p.anak ? ikon("verified", "") : ""}
       </button>`).join("") + `
       <hr>
-      <a href="akun.html#akun" role="menuitem">${ikon("person")}<span>Akun</span></a>
       <a href="akun.html#playlist" role="menuitem" ${halAkun ? 'aria-current="page"' : ""}>${ikon("playlist_play")}<span>Playlist &amp; sumber</span></a>
       <a href="akun.html#orang-tua" role="menuitem">${ikon("shield")}<span>Kontrol orang tua</span></a>
       <a href="akun.html#bantuan" role="menuitem">${ikon("help")}<span>Bantuan</span></a>
-      <hr>
-      ${akun ? `<button type="button" class="item" role="menuitem" data-keluar>${ikon("logout")}<span>Keluar</span></button>`
-             : `<a href="masuk.html" role="menuitem">${ikon("logout")}<span>Masuk</span></a>`}`;
+`;
   pasangPop($("#tombolProfil"), popProfil);
   popProfil.addEventListener("click", async (e) => {
     const b = e.target.closest("[data-profil]");
@@ -719,10 +949,31 @@ export async function pasangKepala(opsi = {}) {
       simpan.taruh("profilAktif", b.dataset.profil);
       location.reload();
     }
-    if (e.target.closest("[data-keluar]")) { simpan.hapus("akun"); toast("Anda sudah keluar"); setTimeout(() => (location.href = "masuk.html"), 600); }
+    if (e.target.closest("[data-keluar]")) { simpan.hapus("akun"); toast("Anda sudah keluar"); setTimeout(() => (location.href = "index.html"), 600); }
   });
   pasangPop($("#tombolMenu"), $("#popMenu"));
+  pasangNavBawah(aktif);
   pasangMuat(kepala);
+  cekVersiBaru().then((v) => {
+    if (v) toast("Versi baru Devizcomp sudah ada. Daftar channel sudah otomatis terbaru; tampilan baru ikut setelah aplikasi diperbarui.");
+  });
+}
+
+/** Menu bawah untuk HP / APK: 5 tujuan utama dalam jangkauan jempol (tampil hanya di layar sempit). */
+const NAV_BAWAH = [
+  ["beranda", "Beranda", "index.html", "home"], ["langsung", "TV Live", "tv-langsung.html", "tv"],
+  ["olahraga", "Olahraga", "olahraga.html", "sports"], ["aplikasi", "Aplikasi", "aplikasi.html", "apps"],
+  ["daftar", "Daftar", "channel.html?daftar=saya", "bookmark"],
+];
+function pasangNavBawah(aktif) {
+  if (document.querySelector(".nav-bawah")) return;
+  const nav = document.createElement("nav");
+  nav.className = "nav-bawah";
+  nav.setAttribute("aria-label", "Menu utama bawah");
+  nav.innerHTML = NAV_BAWAH.map(([k, t, h, ik]) =>
+    `<a href="${h}"${k === aktif ? ' aria-current="page"' : ""}>${ikon(ik)}<span>${t}</span></a>`).join("");
+  document.body.append(nav);
+  document.body.classList.add("ada-nav-bawah");
 }
 
 /** Kepala tidak boleh meluap: kalau sempit, sembunyikan nama negara, lalu pindahkan navigasi ke tombol menu. */
@@ -761,8 +1012,8 @@ export function pasangKaki() {
   if (!kaki) return;
   kaki.innerHTML = `
     <div class="kaki-kolom">
-      <div><h3>Perusahaan</h3><ul><li><a href="akun.html#bantuan">Tentang NUSA TV</a></li><li><a href="channel.html">Direktori Channel</a></li><li><a href="akun.html#bantuan">Pers &amp; Mitra</a></li></ul></div>
-      <div><h3>Bantuan</h3><ul><li><a href="akun.html#bantuan">Pusat Bantuan</a></li><li><a href="akun.html#aksesibilitas">Panduan Aksesibilitas</a></li><li><a href="masuk.html#status">Arti pesan di layar</a></li></ul></div>
+      <div><h3>Perusahaan</h3><ul><li><a href="akun.html#bantuan">Tentang Devizcomp</a></li><li><a href="channel.html">Direktori Channel</a></li><li><a href="akun.html#bantuan">Pers &amp; Mitra</a></li></ul></div>
+      <div><h3>Bantuan</h3><ul><li><a href="akun.html#bantuan">Pusat Bantuan</a></li><li><a href="akun.html#aksesibilitas">Panduan Aksesibilitas</a></li></ul></div>
       <div><h3>Legal</h3><ul><li><a href="akun.html#bantuan">Ketentuan Penggunaan</a></li><li><a href="akun.html#bantuan">Kebijakan Privasi</a></li><li><a href="akun.html#bantuan">Preferensi Cookie</a></li></ul></div>
       <div><h3>Aplikasi</h3><ul><li><a href="akun.html#perangkat">Windows</a></li><li><a href="akun.html#perangkat">Android</a></li><li><a href="akun.html#perangkat">Smart TV</a></li></ul></div>
     </div>
@@ -771,13 +1022,14 @@ export function pasangKaki() {
         <select id="pilihBahasa" class="pilihan"><option value="id" selected>Bahasa Indonesia</option></select></div>
       <p>Kualitas siaran menyesuaikan koneksi Anda secara otomatis</p>
     </div>
-    <p class="kaki-sumber">Daftar channel dari <a href="https://github.com/iptv-org/iptv" target="_blank" rel="noopener">iptv-org</a> — siaran publik / free-to-air.
+    <p class="kaki-sumber">Daftar channel dari konfigurasi aplikasi DopamineTV — dikelola ulang oleh Devizcomp.
       Kalau ada channel yang tidak boleh ditayangkan, laporkan dan akan kami hapus.</p>`;
 }
 
 /* ================= Mulai halaman ================= */
 
 export async function mulaiHalaman(opsi = {}) {
+  await ambilStatus(); // status hasil uji dulu (±15 KB), supaya channel mati tidak sempat tampil
   document.documentElement.dataset.ukuran = ukuranHuruf();
   aturKontras(simpan.ambil("kontras", false));
   isiIkon();
@@ -789,7 +1041,7 @@ export async function mulaiHalaman(opsi = {}) {
   const o = orangTua();
   if (o.pin && o.pinSaatMulai && !sessionStorage.getItem("nusatv.pinOk")) {
     let ok = false;
-    while (!ok) ok = await mintaPin("Masukkan PIN untuk membuka NUSA TV");
+    while (!ok) ok = await mintaPin("Masukkan PIN untuk membuka Devizcomp");
     sessionStorage.setItem("nusatv.pinOk", "1");
   }
 }

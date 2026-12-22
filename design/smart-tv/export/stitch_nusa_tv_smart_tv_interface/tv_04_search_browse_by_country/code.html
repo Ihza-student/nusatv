@@ -1,0 +1,389 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1920, initial-scale=1.0">
+  <title>NUSA TV — TV-04 Search + Browse by Country</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0B0B0F',
+        'surface': '#16161C',
+        'surface-elevated': '#1F1F28',
+        'primary': '#E50914',
+        'on-primary': '#FFFFFF',
+        'secondary': '#22D3EE',
+        'on-secondary': '#0B0B0F',
+        'on-surface': '#FFFFFF',
+        'on-surface-secondary': '#A1A1AA',
+        'success': '#22C55E',
+        'on-success': '#0B0B0F',
+        'warning': '#F59E0B',
+        'on-warning': '#0B0B0F',
+        'outline': '#303036',
+        'focus-ring': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '8px',
+        'sm': '16px',
+        'md': '24px',
+        'lg': '32px',
+        'xl': '48px',
+        '2xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '72px', letterSpacing: '-1.0px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['22px', { lineHeight: '28px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-md': ['20px', { lineHeight: '26px', letterSpacing: '0.25px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'focus-scale': '150ms',
+        'sidebar-expand': '200ms',
+      },
+      transitionDelay: {
+        'focus-scale': '0ms',
+        'sidebar-expand': '0ms',
+      },
+      transitionTimingFunction: {
+        'focus-scale': 'ease-out',
+        'sidebar-expand': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .tv-focus-ring {
+      transform: scale(1.06);
+      border-color: #FFFFFF !important;
+      box-shadow: 0 12px 36px rgba(229, 9, 20, 0.45), 0 8px 24px rgba(0, 0, 0, 0.85);
+      z-index: 20;
+    }
+    #tv-sidebar { width: 96px; transition: width 200ms cubic-bezier(0.2, 0, 0, 1); }
+    #tv-sidebar:focus-within,
+    #tv-sidebar.is-expanded { width: 300px; }
+    #tv-sidebar .nav-label-full { display: none; }
+    #tv-sidebar:focus-within .nav-label-full,
+    #tv-sidebar.is-expanded .nav-label-full { display: inline; }
+    @keyframes caretBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .caret-blink { animation: caretBlink 1s step-end infinite; }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary w-[1920px] h-[1080px] overflow-hidden">
+  <div class="relative w-[1920px] h-[1080px] overflow-hidden bg-background flex">
+
+    <!-- Left Vertical Navigation Rail (96px collapsed, expands to 300px on focus) -->
+    <aside id="tv-sidebar" aria-label="Primary TV Navigation" class="fixed top-0 left-0 z-40 h-[1080px] bg-surface border-r border-outline flex flex-col justify-between py-[72px] px-4 shrink-0">
+      <div class="flex flex-col gap-6">
+        <!-- Brand Mark -->
+        <div class="flex items-center gap-4 px-2 h-[56px]">
+          <div class="w-12 h-12 rounded-md bg-primary flex items-center justify-center shrink-0">
+            <span class="font-display text-[28px] leading-none font-extrabold text-on-primary">N</span>
+          </div>
+          <span class="nav-label-full font-display text-[28px] leading-none font-extrabold tracking-tight text-on-surface whitespace-nowrap">NUSA TV</span>
+        </div>
+
+        <!-- Navigation Items (72px tall, 28px labels, Search active with red left bar) -->
+        <nav class="flex flex-col gap-2" aria-label="Main Menu">
+          <button type="button" data-nav="sidebar" aria-current="page" class="tv-focusable relative group flex items-center h-[72px] px-4 rounded-md border-4 border-transparent bg-primary/20 text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus:bg-surface-elevated focus:border-focus-ring focus:scale-[1.08] focus:shadow-[0_12px_36px_rgba(229,9,20,0.45)] transition-transform duration-focus-scale ease-focus-scale">
+            <span class="absolute -left-4 top-2 bottom-2 w-1.5 rounded-r bg-primary" aria-hidden="true"></span>
+            <div class="flex items-center gap-4 w-full justify-center group-focus:justify-start">
+              <span class="material-symbols-outlined text-[32px] text-primary shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">search</span>
+              <span class="nav-label-full font-label text-[28px] leading-snug font-semibold text-on-surface whitespace-nowrap">Search</span>
+            </div>
+          </button>
+
+          <button type="button" data-nav="sidebar" class="tv-focusable group flex items-center h-[72px] px-4 rounded-md border-4 border-transparent text-on-surface-secondary hover:text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus:bg-surface-elevated focus:text-on-surface focus:border-focus-ring focus:scale-[1.08] focus:shadow-[0_12px_36px_rgba(229,9,20,0.45)] transition-transform duration-focus-scale ease-focus-scale">
+            <div class="flex items-center gap-4 w-full justify-center group-focus:justify-start">
+              <span class="material-symbols-outlined text-[32px] shrink-0" aria-hidden="true">home</span>
+              <span class="nav-label-full font-label text-[28px] leading-snug font-semibold whitespace-nowrap">Home</span>
+            </div>
+          </button>
+
+          <button type="button" data-nav="sidebar" class="tv-focusable group flex items-center h-[72px] px-4 rounded-md border-4 border-transparent text-on-surface-secondary hover:text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus:bg-surface-elevated focus:text-on-surface focus:border-focus-ring focus:scale-[1.08] focus:shadow-[0_12px_36px_rgba(229,9,20,0.45)] transition-transform duration-focus-scale ease-focus-scale">
+            <div class="flex items-center gap-4 w-full justify-center group-focus:justify-start">
+              <span class="material-symbols-outlined text-[32px] shrink-0" aria-hidden="true">live_tv</span>
+              <span class="nav-label-full font-label text-[28px] leading-snug font-semibold whitespace-nowrap">Live TV</span>
+            </div>
+          </button>
+
+          <button type="button" data-nav="sidebar" class="tv-focusable group flex items-center h-[72px] px-4 rounded-md border-4 border-transparent text-on-surface-secondary hover:text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus:bg-surface-elevated focus:text-on-surface focus:border-focus-ring focus:scale-[1.08] focus:shadow-[0_12px_36px_rgba(229,9,20,0.45)] transition-transform duration-focus-scale ease-focus-scale">
+            <div class="flex items-center gap-4 w-full justify-center group-focus:justify-start">
+              <span class="material-symbols-outlined text-[32px] shrink-0" aria-hidden="true">grid_view</span>
+              <span class="nav-label-full font-label text-[28px] leading-snug font-semibold whitespace-nowrap">Channels</span>
+            </div>
+          </button>
+
+          <button type="button" data-nav="sidebar" class="tv-focusable group flex items-center h-[72px] px-4 rounded-md border-4 border-transparent text-on-surface-secondary hover:text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus:bg-surface-elevated focus:text-on-surface focus:border-focus-ring focus:scale-[1.08] focus:shadow-[0_12px_36px_rgba(229,9,20,0.45)] transition-transform duration-focus-scale ease-focus-scale">
+            <div class="flex items-center gap-4 w-full justify-center group-focus:justify-start">
+              <span class="material-symbols-outlined text-[32px] shrink-0" aria-hidden="true">movie</span>
+              <span class="nav-label-full font-label text-[28px] leading-snug font-semibold whitespace-nowrap">Movies</span>
+            </div>
+          </button>
+
+          <button type="button" data-nav="sidebar" class="tv-focusable group flex items-center h-[72px] px-4 rounded-md border-4 border-transparent text-on-surface-secondary hover:text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus:bg-surface-elevated focus:text-on-surface focus:border-focus-ring focus:scale-[1.08] focus:shadow-[0_12px_36px_rgba(229,9,20,0.45)] transition-transform duration-focus-scale ease-focus-scale">
+            <div class="flex items-center gap-4 w-full justify-center group-focus:justify-start">
+              <span class="material-symbols-outlined text-[32px] shrink-0" aria-hidden="true">tv</span>
+              <span class="nav-label-full font-label text-[28px] leading-snug font-semibold whitespace-nowrap">Series</span>
+            </div>
+          </button>
+
+          <button type="button" data-nav="sidebar" class="tv-focusable group flex items-center h-[72px] px-4 rounded-md border-4 border-transparent text-on-surface-secondary hover:text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus:bg-surface-elevated focus:text-on-surface focus:border-focus-ring focus:scale-[1.08] focus:shadow-[0_12px_36px_rgba(229,9,20,0.45)] transition-transform duration-focus-scale ease-focus-scale">
+            <div class="flex items-center gap-4 w-full justify-center group-focus:justify-start">
+              <span class="material-symbols-outlined text-[32px] shrink-0" aria-hidden="true">favorite</span>
+              <span class="nav-label-full font-label text-[28px] leading-snug font-semibold whitespace-nowrap">Favorites</span>
+            </div>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Bottom Settings -->
+      <div>
+        <button type="button" data-nav="sidebar" class="tv-focusable w-full group flex items-center h-[72px] px-4 rounded-md border-4 border-transparent text-on-surface-secondary hover:text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus:bg-surface-elevated focus:text-on-surface focus:border-focus-ring focus:scale-[1.08] focus:shadow-[0_12px_36px_rgba(229,9,20,0.45)] transition-transform duration-focus-scale ease-focus-scale">
+          <div class="flex items-center gap-4 w-full justify-center group-focus:justify-start">
+            <span class="material-symbols-outlined text-[32px] shrink-0" aria-hidden="true">settings</span>
+            <span class="nav-label-full font-label text-[28px] leading-snug font-semibold whitespace-nowrap">Settings</span>
+          </div>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main 10-Foot TV Content Stage (144px left to clear 96px sidebar + 48px air, 96px right, 72px top/bottom, 64px vertical section gaps) -->
+    <main class="w-[1920px] h-[1080px] pl-[144px] pr-[96px] py-[72px] bg-background flex flex-col gap-[64px] overflow-hidden">
+
+      <!-- SECTION 1: Search Input + Voice Search Button (72px+ tall) + Clock -->
+      <header class="h-[88px] shrink-0 flex items-center justify-between gap-[24px]">
+        <div class="flex items-center gap-[24px] flex-1 min-w-0">
+          <!-- Search Input -->
+          <div role="search" aria-label="Channel and program search" class="flex-1 h-[88px] bg-surface-elevated border-2 border-outline rounded-md px-8 flex items-center gap-5">
+            <span class="material-symbols-outlined text-[36px] text-on-surface-secondary shrink-0" aria-hidden="true">search</span>
+            <div class="flex items-center">
+              <span id="search-query" class="font-display text-[36px] leading-tight font-bold text-on-surface tracking-tight">news</span>
+              <span class="caret-blink inline-block w-1 h-10 bg-primary ml-1" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <!-- Voice Search Button (88px tall, 36px px) -->
+          <button type="button" class="tv-focusable h-[88px] px-[36px] rounded-md bg-surface-elevated border-4 border-outline text-on-surface flex items-center gap-4 hover:border-focus-ring focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring shrink-0">
+            <span class="material-symbols-outlined text-[32px] text-primary" aria-hidden="true">mic</span>
+            <span class="font-label text-[26px] leading-snug font-bold whitespace-nowrap">Voice Search</span>
+          </button>
+        </div>
+
+        <!-- Top-Right Clock & Date -->
+        <div class="h-[88px] flex items-center gap-4 bg-surface px-6 rounded-md border border-outline tabular-nums shrink-0">
+          <span class="font-title text-[28px] leading-snug text-on-surface font-bold">20:48</span>
+          <span class="w-px h-7 bg-outline" aria-hidden="true"></span>
+          <span class="font-body text-[24px] leading-snug text-on-surface-secondary whitespace-nowrap">Fri, 19 Dec</span>
+        </div>
+      </header>
+
+      <!-- SECTION 2: On-Screen Keyboard (Left, 80px keys) + Search Results (Right, 104px rows) -->
+      <div class="flex-1 min-h-0 flex items-stretch gap-[40px]">
+
+        <!-- ON-SCREEN QWERTY KEYBOARD (80x80 keys, 28px letters, 'S' focused) -->
+        <section aria-label="On-Screen Keyboard" class="w-[868px] shrink-0 bg-surface border border-outline rounded-lg p-4 flex flex-col justify-between">
+          <div class="flex flex-col gap-2">
+            <!-- Row 1: Q - P -->
+            <div class="flex gap-1 justify-center">
+              <button type="button" class="tv-key w-[80px] h-[80px] rounded-md bg-surface-elevated border-4 border-outline text-[28px] leading-none font-bold text-on-surface flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">Q</button>
+              <button type="button" class="tv-key w-[80px] h-[80px] rounded-md bg-surface-elevated border-4 border-outline text-[28px] leading-none font-bold text-on-surface flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">W</button>
+              <button type="button" class="tv-key w-[80px] h-[80px] rounded-md bg-surface-elevated border-4 border-outline text-[28px] leading-none font-bold text-on-surface flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">E</button>
+              <button type="button" class="tv-key w-[80px] h-[80px] rounded-md bg-surface-elevated border-4 border-outline text-[28px] leading-none font-bold text-on-surface flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">R</button>
+              <button type="button" class="tv-key w-[80px] h-[80px] rounded-md bg-surface-elevated border-4 border-outline text-[28px] leading-none font-bold text-on-surface flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">T</button>
+              <button type="button" class="tv-key w-[80px] h-[80px] rounded-md bg-surface-elevated border-4 border-outline text-[28px] leading-none font-bold text-on-surface flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">Y</button>
+              <button type="button" class="tv-key w-[80px] h-[80px] rounded-md bg-surface-elevated border-4 border-outline text-[28px] leading-none font-bold text-on-surface flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">U</button>
+              <button type="button" class="tv-key w-[80px] h-[80px] rounded-md bg-surface-elevated border-4 border-outline text-[28px] leading-none font-bold text-on-surface flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">I</button>
+              <button type="button" class="tv-key w-[80px] h-[80px] rounded-md bg-surface-elevated border-4 border-outline text-[28px] leading-none font-bold text-on-surface flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">O</button>
+              <button type="button" class="tv-key w-[80px] h-[80px] rounded-md bg-surface-elevated border-4 border-outline text-[28px] leading-none font-bold text-on-surface flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">P</button>
+            </div>
+
+            <!-- Row 2: A - L ('S' is FOCUSED) -->
+            <div class="flex gap-1 justify-center">
+              <button type="button" class="tv-key w-[80px] h-[80px] rounded-md bg-surface-elevated border-4 border-outline text-[28px] leading-none font-bold text-on-surface flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">A</button>
+              <button type="button" aria-label="Key S focused" class="tv-key tv-focus-ring w-[80px] h-[80px] rounded-md bg-primary border-4 border-focus-ring text-[28px] leading-none font-bold text-on-primary flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">S</button>
+              <button type="button" class="tv-key w-[80px] h-[80px] rounded-md bg-surface-elevated border-4 border-outline text-[28px] leading-none font-bold text-on-surface flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">D</button>
+              <button type="button" class="tv-key w-[80px] h-[80px] rounded-md bg-surface-elevated border-4 border-outline text-[28px] leading-none font-bold text-on-surface flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">F</button>
+              <button type="button" class="tv-key w-[80px] h-[80px] rounded-md bg-surface-elevated border-4 border-outline text-[28px] leading-none font-bold text-on-surface flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">G</button>
+              <button type="button" class="tv-key w-[80px] h-[80px] rounded-md bg-surface-elevated border-4 border-outline text-[28px] leading-none font-bold text-on-surface flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">H</button>
+              <button type="button" class="tv-key w-[80px] h-[80px] rounded-md bg-surface-elevated border-4 border-outline text-[28px] leading-none font-bold text-on-surface flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">J</button>
+              <button type="button" class="tv-key w-[80px] h-[80px] rounded-md bg-surface-elevated border-4 border-outline text-[28px] leading-none font-bold text-on-surface flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">K</button>
+              <button type="button" class="tv-key w-[80px] h-[80px] rounded-md bg-surface-elevated border-4 border-outline text-[28px] leading-none font-bold text-on-surface flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">L</button>
+            </div>
+
+            <!-- Row 3: Z - M -->
+            <div class="flex gap-1 justify-center">
+              <button type="button" class="tv-key w-[80px] h-[80px] rounded-md bg-surface-elevated border-4 border-outline text-[28px] leading-none font-bold text-on-surface flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">Z</button>
+              <button type="button" class="tv-key w-[80px] h-[80px] rounded-md bg-surface-elevated border-4 border-outline text-[28px] leading-none font-bold text-on-surface flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">X</button>
+              <button type="button" class="tv-key w-[80px] h-[80px] rounded-md bg-surface-elevated border-4 border-outline text-[28px] leading-none font-bold text-on-surface flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">C</button>
+              <button type="button" class="tv-key w-[80px] h-[80px] rounded-md bg-surface-elevated border-4 border-outline text-[28px] leading-none font-bold text-on-surface flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">V</button>
+              <button type="button" class="tv-key w-[80px] h-[80px] rounded-md bg-surface-elevated border-4 border-outline text-[28px] leading-none font-bold text-on-surface flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">B</button>
+              <button type="button" class="tv-key w-[80px] h-[80px] rounded-md bg-surface-elevated border-4 border-outline text-[28px] leading-none font-bold text-on-surface flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">N</button>
+              <button type="button" class="tv-key w-[80px] h-[80px] rounded-md bg-surface-elevated border-4 border-outline text-[28px] leading-none font-bold text-on-surface flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">M</button>
+            </div>
+
+            <!-- Row 4: Wide Action Keys (80px tall) -->
+            <div class="flex gap-2 mt-1">
+              <button type="button" class="flex-[2] h-[80px] rounded-md bg-surface-elevated border-4 border-outline font-label text-[24px] leading-snug font-bold text-on-surface flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">SPACE</button>
+              <button type="button" class="flex-1 h-[80px] rounded-md bg-surface-elevated border-4 border-outline font-label text-[24px] leading-snug font-bold text-on-surface flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">DELETE</button>
+              <button type="button" class="flex-1 h-[80px] rounded-md bg-surface-elevated border-4 border-outline font-label text-[24px] leading-snug font-bold text-on-surface flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">CLEAR</button>
+              <button type="button" class="flex-1 h-[80px] rounded-md bg-surface-elevated border-4 border-outline font-label text-[24px] leading-snug font-bold text-on-surface flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">123</button>
+            </div>
+          </div>
+
+          <!-- Hint Line (24px, >= 16px clear gap above) -->
+          <p class="font-body text-[24px] leading-snug text-on-surface-secondary text-center mt-4">
+            Press OK to type, hold BACK to delete all
+          </p>
+        </section>
+
+        <!-- RESULTS AREA (3 spacious channel rows >= 88px tall, 28px labels, 16px line gap) -->
+        <section aria-label="Search Results" class="flex-1 min-w-0 flex flex-col justify-between">
+          <!-- Tabbed Row (72px tall buttons, 36px px, 24px gap) -->
+          <div class="flex items-center gap-[24px] shrink-0" role="tablist">
+            <button type="button" role="tab" aria-selected="false" class="h-[72px] px-[36px] rounded-full bg-surface border-2 border-outline font-label text-[26px] leading-snug font-semibold text-on-surface-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring whitespace-nowrap">
+              All 128
+            </button>
+            <button type="button" role="tab" aria-selected="true" class="h-[72px] px-[36px] rounded-full bg-primary text-on-primary font-label text-[26px] leading-snug font-bold focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring whitespace-nowrap">
+              Channels 86
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="h-[72px] px-[36px] rounded-full bg-surface border-2 border-outline font-label text-[26px] leading-snug font-semibold text-on-surface-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring whitespace-nowrap">
+              Movies 11
+            </button>
+          </div>
+
+          <!-- Channel Result Rows (104px tall each >= 88px, 28px title, 24px subtitle, 16px gap) -->
+          <div class="flex flex-col gap-4">
+            <!-- Row 1: BBC News UK (FOCUSED) -->
+            <button type="button" class="tv-focus-ring h-[104px] w-full rounded-lg bg-surface-elevated border-4 border-focus-ring px-5 flex items-center justify-between gap-6 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+              <div class="flex items-center gap-6 min-w-0 flex-1">
+                <img src="images/image_1.png" alt="BBC News UK" class="w-[144px] h-[80px] rounded-md object-cover shrink-0 border border-outline">
+                <div class="min-w-0 flex-1 flex flex-col justify-center gap-[16px]">
+                  <h3 class="font-title text-[28px] leading-tight font-bold text-on-surface truncate">BBC News</h3>
+                  <p class="font-body text-[24px] leading-snug text-on-surface-secondary truncate">United Kingdom · World News</p>
+                </div>
+              </div>
+              <span class="px-4 py-1.5 rounded-sm bg-primary text-on-primary font-label text-[24px] leading-none font-bold shrink-0">LIVE</span>
+            </button>
+
+            <!-- Row 2: CNN USA -->
+            <button type="button" class="h-[104px] w-full rounded-lg bg-surface border-2 border-outline px-5 flex items-center justify-between gap-6 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+              <div class="flex items-center gap-6 min-w-0 flex-1">
+                <img src="images/image_2.png" alt="CNN USA" class="w-[144px] h-[80px] rounded-md object-cover shrink-0 border border-outline opacity-85">
+                <div class="min-w-0 flex-1 flex flex-col justify-center gap-[16px]">
+                  <h3 class="font-title text-[28px] leading-tight font-bold text-on-surface truncate">CNN</h3>
+                  <p class="font-body text-[24px] leading-snug text-on-surface-secondary truncate">United States · Amanpour</p>
+                </div>
+              </div>
+              <span class="px-4 py-1.5 rounded-sm bg-surface-elevated text-on-surface font-label text-[24px] leading-none font-semibold shrink-0">LIVE</span>
+            </button>
+
+            <!-- Row 3: Al Jazeera Qatar -->
+            <button type="button" class="h-[104px] w-full rounded-lg bg-surface border-2 border-outline px-5 flex items-center justify-between gap-6 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+              <div class="flex items-center gap-6 min-w-0 flex-1">
+                <img src="images/image_3.png" alt="Al Jazeera Qatar" class="w-[144px] h-[80px] rounded-md object-cover shrink-0 border border-outline opacity-85">
+                <div class="min-w-0 flex-1 flex flex-col justify-center gap-[16px]">
+                  <h3 class="font-title text-[28px] leading-tight font-bold text-on-surface truncate">Al Jazeera</h3>
+                  <p class="font-body text-[24px] leading-snug text-on-surface-secondary truncate">Qatar · Inside Story</p>
+                </div>
+              </div>
+              <span class="px-4 py-1.5 rounded-sm bg-surface-elevated text-on-surface font-label text-[24px] leading-none font-semibold shrink-0">LIVE</span>
+            </button>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- SECTION 3: Browse by Country (40px bold title, 4 cards max with 40px gap) -->
+      <section aria-label="Browse by Country" class="shrink-0 flex flex-col gap-6">
+        <h2 class="font-display text-[40px] leading-tight font-bold text-on-surface">
+          Browse by Country
+        </h2>
+        <div class="grid grid-cols-4 gap-[40px]">
+
+          <!-- Indonesia 312 (FOCUSED) -->
+          <button type="button" class="tv-focus-ring h-[144px] rounded-lg bg-surface-elevated border-4 border-focus-ring px-6 py-5 flex items-center gap-5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+            <svg class="w-16 h-11 rounded-sm shrink-0" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="8" fill="#CE1126"></rect><rect y="8" width="24" height="8" fill="#FFF"></rect></svg>
+            <div class="min-w-0 flex flex-col gap-[16px]">
+              <p class="font-title text-[28px] leading-tight text-on-surface font-bold truncate">Indonesia</p>
+              <p class="font-label text-[24px] leading-snug text-on-surface-secondary tabular-nums truncate">312 channels</p>
+            </div>
+          </button>
+
+          <!-- United States 940 -->
+          <button type="button" class="h-[144px] rounded-lg bg-surface border-2 border-outline px-6 py-5 flex items-center gap-5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+            <svg class="w-16 h-11 rounded-sm shrink-0" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#B22234"></rect><path d="M0 2.5H24M0 6H24M0 9.5H24M0 13H24" stroke="#FFF" stroke-width="1.6"></path><rect width="11" height="9" fill="#3C3B6E"></rect></svg>
+            <div class="min-w-0 flex flex-col gap-[16px]">
+              <p class="font-title text-[28px] leading-tight text-on-surface font-bold truncate">United States</p>
+              <p class="font-label text-[24px] leading-snug text-on-surface-secondary tabular-nums truncate">940 channels</p>
+            </div>
+          </button>
+
+          <!-- United Kingdom 420 -->
+          <button type="button" class="h-[144px] rounded-lg bg-surface border-2 border-outline px-6 py-5 flex items-center gap-5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+            <svg class="w-16 h-11 rounded-sm shrink-0" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#012169"></rect><path d="M0 0L24 16M24 0L0 16" stroke="#FFF" stroke-width="3"></path><path d="M0 0L24 16M24 0L0 16" stroke="#C8102E" stroke-width="1.4"></path><path d="M12 0V16M0 8H24" stroke="#FFF" stroke-width="4.5"></path><path d="M12 0V16M0 8H24" stroke="#C8102E" stroke-width="2.5"></path></svg>
+            <div class="min-w-0 flex flex-col gap-[16px]">
+              <p class="font-title text-[28px] leading-tight text-on-surface font-bold truncate">United Kingdom</p>
+              <p class="font-label text-[24px] leading-snug text-on-surface-secondary tabular-nums truncate">420 channels</p>
+            </div>
+          </button>
+
+          <!-- Japan 180 -->
+          <button type="button" class="h-[144px] rounded-lg bg-surface border-2 border-outline px-6 py-5 flex items-center gap-5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+            <svg class="w-16 h-11 rounded-sm shrink-0" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#FFF"></rect><circle cx="12" cy="8" r="4.5" fill="#BC002D"></circle></svg>
+            <div class="min-w-0 flex flex-col gap-[16px]">
+              <p class="font-title text-[28px] leading-tight text-on-surface font-bold truncate">Japan</p>
+              <p class="font-label text-[24px] leading-snug text-on-surface-secondary tabular-nums truncate">180 channels</p>
+            </div>
+          </button>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+
+</body></html>

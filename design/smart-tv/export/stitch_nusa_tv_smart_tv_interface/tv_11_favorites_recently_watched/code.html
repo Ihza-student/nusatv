@@ -1,0 +1,376 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1920, initial-scale=1.0">
+  <title>NUSA TV — TV-11 Favorites &amp; Recently Watched</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0B0B0F',
+        'surface': '#16161C',
+        'surface-elevated': '#1F1F28',
+        'primary': '#E50914',
+        'on-primary': '#FFFFFF',
+        'secondary': '#22D3EE',
+        'on-secondary': '#0B0B0F',
+        'on-surface': '#FFFFFF',
+        'on-surface-secondary': '#A1A1AA',
+        'success': '#22C55E',
+        'on-success': '#0B0B0F',
+        'warning': '#F59E0B',
+        'on-warning': '#0B0B0F',
+        'outline': '#303036',
+        'focus-ring': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '8px',
+        'sm': '16px',
+        'md': '24px',
+        'lg': '32px',
+        'xl': '48px',
+        '2xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '72px', letterSpacing: '-1.0px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['22px', { lineHeight: '28px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-md': ['20px', { lineHeight: '26px', letterSpacing: '0.25px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'focus-scale': '150ms',
+        'sidebar-expand': '200ms',
+      },
+      transitionDelay: {
+        'focus-scale': '0ms',
+        'sidebar-expand': '0ms',
+      },
+      transitionTimingFunction: {
+        'focus-scale': 'ease-out',
+        'sidebar-expand': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .tv-focus-ring {
+      transform: scale(1.08);
+      border-color: #FFFFFF !important;
+      box-shadow: 0 12px 36px rgba(229, 9, 20, 0.45), 0 8px 24px rgba(0, 0, 0, 0.85);
+      z-index: 20;
+    }
+    #tv-sidebar { width: 96px; transition: width 150ms cubic-bezier(0.2, 0.0, 0.0, 1.0); }
+    #tv-sidebar:focus-within,
+    #tv-sidebar.is-expanded { width: 300px; }
+    #tv-sidebar .nav-label-full { display: none; }
+    #tv-sidebar:focus-within .nav-label-full,
+    #tv-sidebar.is-expanded .nav-label-full { display: inline; }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary w-[1920px] h-[1080px] overflow-hidden">
+  <div class="relative w-[1920px] h-[1080px] overflow-hidden bg-background flex">
+
+    <!-- Left Vertical Navigation Rail (96px collapsed, expands to 300px on focus) -->
+    <aside id="tv-sidebar" aria-label="Primary TV Navigation" class="fixed top-0 left-0 z-40 h-[1080px] bg-surface border-r border-outline flex flex-col justify-between py-[72px] px-4 shrink-0">
+      <div class="flex flex-col gap-6">
+        <!-- Brand Mark -->
+        <div class="flex items-center gap-4 px-2 h-[56px]">
+          <div class="w-12 h-12 rounded-md bg-primary flex items-center justify-center shrink-0">
+            <span class="font-display text-[28px] leading-none font-extrabold text-on-primary">N</span>
+          </div>
+          <span class="nav-label-full font-display text-[28px] leading-none font-extrabold tracking-tight text-on-surface whitespace-nowrap">NUSA TV</span>
+        </div>
+
+        <!-- Navigation Items (72px tall, 28px labels) -->
+        <nav class="flex flex-col gap-2" aria-label="Main Menu">
+          <button type="button" data-nav="sidebar" class="tv-focusable group flex items-center h-[72px] px-4 rounded-md border-4 border-transparent text-on-surface-secondary hover:text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus:bg-surface-elevated focus:text-on-surface focus:border-focus-ring focus:scale-[1.08] transition-transform">
+            <div class="flex items-center gap-4 w-full justify-center group-focus:justify-start">
+              <span class="material-symbols-outlined text-[32px] shrink-0" aria-hidden="true">search</span>
+              <span class="nav-label-full font-label text-[28px] leading-snug font-semibold whitespace-nowrap">Search</span>
+            </div>
+          </button>
+
+          <button type="button" data-nav="sidebar" class="tv-focusable group flex items-center h-[72px] px-4 rounded-md border-4 border-transparent text-on-surface-secondary hover:text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus:bg-surface-elevated focus:text-on-surface focus:border-focus-ring focus:scale-[1.08] transition-transform">
+            <div class="flex items-center gap-4 w-full justify-center group-focus:justify-start">
+              <span class="material-symbols-outlined text-[32px] shrink-0" aria-hidden="true">home</span>
+              <span class="nav-label-full font-label text-[28px] leading-snug font-semibold whitespace-nowrap">Home</span>
+            </div>
+          </button>
+
+          <button type="button" data-nav="sidebar" class="tv-focusable group flex items-center h-[72px] px-4 rounded-md border-4 border-transparent text-on-surface-secondary hover:text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus:bg-surface-elevated focus:text-on-surface focus:border-focus-ring focus:scale-[1.08] transition-transform">
+            <div class="flex items-center gap-4 w-full justify-center group-focus:justify-start">
+              <span class="material-symbols-outlined text-[32px] shrink-0" aria-hidden="true">live_tv</span>
+              <span class="nav-label-full font-label text-[28px] leading-snug font-semibold whitespace-nowrap">Live TV</span>
+            </div>
+          </button>
+
+          <button type="button" data-nav="sidebar" class="tv-focusable group flex items-center h-[72px] px-4 rounded-md border-4 border-transparent text-on-surface-secondary hover:text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus:bg-surface-elevated focus:text-on-surface focus:border-focus-ring focus:scale-[1.08] transition-transform">
+            <div class="flex items-center gap-4 w-full justify-center group-focus:justify-start">
+              <span class="material-symbols-outlined text-[32px] shrink-0" aria-hidden="true">grid_view</span>
+              <span class="nav-label-full font-label text-[28px] leading-snug font-semibold whitespace-nowrap">Channels</span>
+            </div>
+          </button>
+
+          <button type="button" data-nav="sidebar" class="tv-focusable group flex items-center h-[72px] px-4 rounded-md border-4 border-transparent text-on-surface-secondary hover:text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus:bg-surface-elevated focus:text-on-surface focus:border-focus-ring focus:scale-[1.08] transition-transform">
+            <div class="flex items-center gap-4 w-full justify-center group-focus:justify-start">
+              <span class="material-symbols-outlined text-[32px] shrink-0" aria-hidden="true">movie</span>
+              <span class="nav-label-full font-label text-[28px] leading-snug font-semibold whitespace-nowrap">Movies</span>
+            </div>
+          </button>
+
+          <button type="button" data-nav="sidebar" class="tv-focusable group flex items-center h-[72px] px-4 rounded-md border-4 border-transparent text-on-surface-secondary hover:text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus:bg-surface-elevated focus:text-on-surface focus:border-focus-ring focus:scale-[1.08] transition-transform">
+            <div class="flex items-center gap-4 w-full justify-center group-focus:justify-start">
+              <span class="material-symbols-outlined text-[32px] shrink-0" aria-hidden="true">tv</span>
+              <span class="nav-label-full font-label text-[28px] leading-snug font-semibold whitespace-nowrap">Series</span>
+            </div>
+          </button>
+
+          <button type="button" data-nav="sidebar" aria-current="page" class="tv-focusable group flex items-center h-[72px] px-4 rounded-md border-4 border-transparent bg-primary/20 text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus:bg-surface-elevated focus:border-focus-ring focus:scale-[1.08] transition-transform">
+            <div class="flex items-center gap-4 w-full justify-center group-focus:justify-start">
+              <span class="material-symbols-outlined text-[32px] text-primary shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+              <span class="nav-label-full font-label text-[28px] leading-snug font-semibold text-on-surface whitespace-nowrap">Favorites</span>
+            </div>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Bottom Settings -->
+      <div>
+        <button type="button" data-nav="sidebar" class="tv-focusable w-full group flex items-center h-[72px] px-4 rounded-md border-4 border-transparent text-on-surface-secondary hover:text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus:bg-surface-elevated focus:text-on-surface focus:border-focus-ring focus:scale-[1.08] transition-transform">
+          <div class="flex items-center gap-4 w-full justify-center group-focus:justify-start">
+            <span class="material-symbols-outlined text-[32px] shrink-0" aria-hidden="true">settings</span>
+            <span class="nav-label-full font-label text-[28px] leading-snug font-semibold whitespace-nowrap">Settings</span>
+          </div>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main 10-Foot TV Content Stage (96px right, 72px top/bottom, 144px left to clear 96px sidebar) -->
+    <main class="w-[1920px] h-[1080px] pl-[144px] pr-[96px] py-[72px] flex flex-col gap-[64px] overflow-hidden bg-background">
+
+      <!-- SECTION 1: Your favorites -->
+      <section aria-label="Your favorites" class="flex flex-col gap-[24px]">
+        <!-- Section Header + Top-Right Action Buttons -->
+        <div class="flex items-start justify-between gap-[32px]">
+          <div class="flex flex-col gap-[16px]">
+            <h1 class="font-headline text-[40px] leading-tight font-bold text-on-surface">
+              Your favorites
+            </h1>
+            <p class="font-body text-[24px] leading-snug text-on-surface-secondary">
+              Press the red button on your remote to add or remove a favorite.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-[24px] shrink-0">
+            <button type="button" class="h-[72px] px-[36px] rounded-full bg-surface-elevated text-on-surface border-2 border-outline font-label text-[26px] leading-snug font-bold inline-flex items-center gap-3 whitespace-nowrap">
+              <span class="material-symbols-outlined text-[28px]" aria-hidden="true">swap_vert</span>
+              <span>Reorder favorites</span>
+            </button>
+            <button type="button" class="h-[72px] px-[36px] rounded-full bg-surface-elevated text-on-surface border-2 border-outline font-label text-[26px] leading-snug font-bold inline-flex items-center gap-3 whitespace-nowrap">
+              <span class="material-symbols-outlined text-[28px] text-primary" aria-hidden="true">delete</span>
+              <span>Remove from favorites</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Favorite Channel Cards (1 row only, first card focused) -->
+        <div class="grid grid-cols-4 gap-[28px]">
+
+          <!-- Card 1 (FOCUSED): 101 Trans7 HD -->
+          <button type="button" aria-current="true" class="group flex flex-col text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring rounded-xl">
+            <div class="tv-focus-ring relative w-full h-[224px] rounded-xl overflow-hidden bg-surface border-4 border-focus-ring">
+              <img src="images/image_1.png" alt="Trans7 HD live broadcast" class="w-full h-full object-cover">
+              <div class="absolute top-3 left-3 w-[48px] h-[48px] rounded-xl bg-surface border border-outline flex items-center justify-center font-display text-[22px] font-extrabold text-on-surface">
+                T7
+              </div>
+              <span class="absolute top-3 right-3 px-3 py-1 rounded-md bg-primary text-on-primary font-label text-[22px] leading-none font-bold">
+                LIVE
+              </span>
+            </div>
+            <div class="mt-[16px] flex flex-col gap-[16px]">
+              <h2 class="font-display text-[28px] leading-tight font-bold text-on-surface truncate">
+                <span class="text-secondary tabular-nums">101</span> Trans7 HD
+              </h2>
+              <p class="font-body text-[24px] leading-snug text-on-surface-secondary truncate">
+                Lapor Pak! Malam
+              </p>
+            </div>
+          </button>
+
+          <!-- Card 2: 105 CNN Indonesia -->
+          <button type="button" class="group flex flex-col text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring rounded-xl">
+            <div class="relative w-full h-[224px] rounded-xl overflow-hidden bg-surface border-2 border-outline">
+              <img src="images/image_2.png" alt="CNN Indonesia live broadcast" class="w-full h-full object-cover">
+              <div class="absolute top-3 left-3 w-[48px] h-[48px] rounded-xl bg-primary flex items-center justify-center font-display text-[22px] font-extrabold text-on-primary">
+                CNN
+              </div>
+              <span class="absolute top-3 right-3 px-3 py-1 rounded-md bg-primary text-on-primary font-label text-[22px] leading-none font-bold">
+                LIVE
+              </span>
+            </div>
+            <div class="mt-[16px] flex flex-col gap-[16px]">
+              <h2 class="font-display text-[28px] leading-tight font-bold text-on-surface truncate">
+                <span class="text-on-surface-secondary tabular-nums">105</span> CNN Indonesia
+              </h2>
+              <p class="font-body text-[24px] leading-snug text-on-surface-secondary truncate">
+                Evening News Live
+              </p>
+            </div>
+          </button>
+
+          <!-- Card 3: 106 beIN Sports 1 -->
+          <button type="button" class="group flex flex-col text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring rounded-xl">
+            <div class="relative w-full h-[224px] rounded-xl overflow-hidden bg-surface border-2 border-outline">
+              <img src="images/image_3.png" alt="beIN Sports 1 live football match" class="w-full h-full object-cover">
+              <div class="absolute top-3 left-3 w-[48px] h-[48px] rounded-xl bg-secondary flex items-center justify-center font-display text-[22px] font-extrabold text-on-secondary">
+                b1
+              </div>
+              <span class="absolute top-3 right-3 px-3 py-1 rounded-md bg-primary text-on-primary font-label text-[22px] leading-none font-bold">
+                LIVE
+              </span>
+            </div>
+            <div class="mt-[16px] flex flex-col gap-[16px]">
+              <h2 class="font-display text-[28px] leading-tight font-bold text-on-surface truncate">
+                <span class="text-on-surface-secondary tabular-nums">106</span> beIN Sports 1
+              </h2>
+              <p class="font-body text-[24px] leading-snug text-on-surface-secondary truncate">
+                UEFA Champions League
+              </p>
+            </div>
+          </button>
+
+          <!-- Card 4: 107 NHK World -->
+          <button type="button" class="group flex flex-col text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring rounded-xl">
+            <div class="relative w-full h-[224px] rounded-xl overflow-hidden bg-surface border-2 border-outline">
+              <img src="images/image_4.png" alt="NHK World live broadcast" class="w-full h-full object-cover">
+              <div class="absolute top-3 left-3 w-[48px] h-[48px] rounded-xl bg-surface border border-outline flex items-center justify-center font-display text-[22px] font-extrabold text-on-surface">
+                NHK
+              </div>
+              <span class="absolute top-3 right-3 px-3 py-1 rounded-md bg-primary text-on-primary font-label text-[22px] leading-none font-bold">
+                LIVE
+              </span>
+            </div>
+            <div class="mt-[16px] flex flex-col gap-[16px]">
+              <h2 class="font-display text-[28px] leading-tight font-bold text-on-surface truncate">
+                <span class="text-on-surface-secondary tabular-nums">107</span> NHK World
+              </h2>
+              <p class="font-body text-[24px] leading-snug text-on-surface-secondary truncate">
+                Japan Railway Journal
+              </p>
+            </div>
+          </button>
+
+        </div>
+      </section>
+
+      <!-- SECTION 2: Recently watched (64px vertical gap above) -->
+      <section aria-label="Recently watched" class="flex flex-col gap-[24px]">
+        <h2 class="font-headline text-[40px] leading-tight font-bold text-on-surface">
+          Recently watched
+        </h2>
+
+        <div class="grid grid-cols-4 gap-[28px]">
+
+          <!-- Recent 1: BBC One UK -->
+          <button type="button" class="group flex flex-col text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring rounded-xl">
+            <div class="relative w-full h-[224px] rounded-xl overflow-hidden bg-surface border-2 border-outline">
+              <img src="images/image_5.png" alt="BBC One UK" class="w-full h-full object-cover">
+              <div class="absolute bottom-0 inset-x-0 h-[8px] bg-surface-elevated">
+                <div class="h-full w-[65%] bg-primary"></div>
+              </div>
+            </div>
+            <div class="mt-[16px] flex flex-col gap-[16px]">
+              <h3 class="font-display text-[28px] leading-tight font-bold text-on-surface truncate">BBC One UK</h3>
+              <p class="font-body text-[24px] leading-snug text-on-surface-secondary tabular-nums truncate">Watched 19:20 today</p>
+            </div>
+          </button>
+
+          <!-- Recent 2: HBO Asia -->
+          <button type="button" class="group flex flex-col text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring rounded-xl">
+            <div class="relative w-full h-[224px] rounded-xl overflow-hidden bg-surface border-2 border-outline">
+              <img src="images/image_6.png" alt="HBO Asia" class="w-full h-full object-cover">
+              <div class="absolute bottom-0 inset-x-0 h-[8px] bg-surface-elevated">
+                <div class="h-full w-[42%] bg-primary"></div>
+              </div>
+            </div>
+            <div class="mt-[16px] flex flex-col gap-[16px]">
+              <h3 class="font-display text-[28px] leading-tight font-bold text-on-surface truncate">HBO Asia</h3>
+              <p class="font-body text-[24px] leading-snug text-on-surface-secondary tabular-nums truncate">Watched 18:05 today</p>
+            </div>
+          </button>
+
+          <!-- Recent 3: Al Jazeera -->
+          <button type="button" class="group flex flex-col text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring rounded-xl">
+            <div class="relative w-full h-[224px] rounded-xl overflow-hidden bg-surface border-2 border-outline">
+              <img src="images/image_7.png" alt="Al Jazeera" class="w-full h-full object-cover">
+              <div class="absolute bottom-0 inset-x-0 h-[8px] bg-surface-elevated">
+                <div class="h-full w-[80%] bg-primary"></div>
+              </div>
+            </div>
+            <div class="mt-[16px] flex flex-col gap-[16px]">
+              <h3 class="font-display text-[28px] leading-tight font-bold text-on-surface truncate">Al Jazeera</h3>
+              <p class="font-body text-[24px] leading-snug text-on-surface-secondary tabular-nums truncate">Watched 16:40 today</p>
+            </div>
+          </button>
+
+          <!-- Recent 4: France 24 -->
+          <button type="button" class="group flex flex-col text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring rounded-xl">
+            <div class="relative w-full h-[224px] rounded-xl overflow-hidden bg-surface border-2 border-outline">
+              <img src="images/image_8.png" alt="France 24" class="w-full h-full object-cover">
+              <div class="absolute bottom-0 inset-x-0 h-[8px] bg-surface-elevated">
+                <div class="h-full w-[30%] bg-primary"></div>
+              </div>
+            </div>
+            <div class="mt-[16px] flex flex-col gap-[16px]">
+              <h3 class="font-display text-[28px] leading-tight font-bold text-on-surface truncate">France 24</h3>
+              <p class="font-body text-[24px] leading-snug text-on-surface-secondary tabular-nums truncate">Watched 14:15 today</p>
+            </div>
+          </button>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+
+</body></html>

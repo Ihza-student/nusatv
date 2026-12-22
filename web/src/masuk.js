@@ -1,4 +1,4 @@
-// NUSA TV — Masuk & langkah awal (desain WEB-05).
+// Devizcomp — Masuk & langkah awal (desain WEB-05).
 // 1. Masuk (lokal, tanpa server)  2. Pilih profil + kemudahan membaca  3. Tambah playlist (boleh dilewati)
 // Lalu panel "Arti pesan di layar dan pemutar" (#status).
 // Situs ini statis: akun hanya disimpan di perangkat ini, kata sandi tidak pernah disimpan.
@@ -101,7 +101,7 @@ function pasangMasuk() {
     const d = bukaDialog(`
       <div class="dialog-isi">
         <div class="dialog-kepala"><h2>Lupa kata sandi?</h2><button type="button" class="tombol-ikon" data-tutup aria-label="Tutup">${ikon("close")}</button></div>
-        <p class="ringkas">NUSA TV versi web belum memakai server akun. Email Anda hanya disimpan di perangkat ini, dan kata sandi tidak disimpan di mana pun.</p>
+        <p class="ringkas">Devizcomp versi web belum memakai server akun. Email Anda hanya disimpan di perangkat ini, dan kata sandi tidak disimpan di mana pun.</p>
         <p class="ringkas">Jadi cukup masuk lagi dengan email yang sama dan kata sandi baru (minimal 6 karakter). Profil, Daftar Saya, dan playlist Anda tetap ada.</p>
         <div class="baris-aksi" style="justify-content:flex-end"><button type="button" class="tombol tombol-utama" data-tutup>Mengerti</button></div>
       </div>`);

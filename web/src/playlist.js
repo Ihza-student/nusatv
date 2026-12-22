@@ -4,7 +4,7 @@
 
 import { simpan, playlistSaya, urutanSumber, lewatProxy, esc, ikon, toast, angka, KODE_PLAYLIST } from "./inti.js";
 
-/** Pecah teks M3U menjadi channel berformat database NUSA TV. */
+/** Pecah teks M3U menjadi channel berformat database Devizcomp. */
 export async function uraiM3U(teks, idPlaylist, kemajuan = () => {}) {
   const baris = String(teks).split(/\r?\n/);
   if (!baris.some((b) => b.startsWith("#EXTINF"))) throw new Error("Isi file bukan playlist M3U yang dikenali.");

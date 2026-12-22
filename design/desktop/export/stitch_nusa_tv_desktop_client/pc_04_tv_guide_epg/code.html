@@ -1,0 +1,696 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NUSA TV — PC-04 TV Guide (EPG)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0B0B0F',
+        'on-background': '#FFFFFF',
+        'surface': '#16161C',
+        'on-surface': '#FFFFFF',
+        'elevated': '#1F1F28',
+        'on-elevated': '#FFFFFF',
+        'primary': '#E50914',
+        'on-primary': '#FFFFFF',
+        'live': '#22D3EE',
+        'on-live': '#0B0B0F',
+        'secondary': '#A1A1AA',
+        'on-secondary': '#0B0B0F',
+        'success': '#22C55E',
+        'on-success': '#0B0B0F',
+        'warning': '#F59E0B',
+        'on-warning': '#0B0B0F',
+        'outline': '#303036',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    body.large-text-mode { font-size: 19px !important; }
+    body.large-text-mode .lt-body { font-size: 19px !important; }
+    body.large-text-mode .lt-label { font-size: 18px !important; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0B0B0F; }
+    ::-webkit-scrollbar-thumb { background: #303036; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #A1A1AA; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[1024px] h-[1024px] overflow-hidden flex flex-col selection:bg-primary selection:text-on-primary" data-stitch-vh="min-h-[1024px]===min-h-screen|||h-[1024px]===h-screen">
+
+  <!-- 1. CUSTOM WINDOW TITLE BAR (36px) -->
+  <header class="h-9 bg-surface border-b border-outline px-10 flex items-center justify-between gap-4 shrink-0 select-none">
+    <div class="flex items-center gap-4">
+      <div class="flex items-center gap-2.5">
+        <span class="w-5 h-5 rounded-sm bg-primary text-on-primary flex items-center justify-center" aria-hidden="true">
+          <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">live_tv</span>
+        </span>
+        <span class="font-headline text-[16px] leading-snug font-bold text-on-surface tracking-tight">NUSA TV</span>
+      </div>
+      <div class="h-4 w-px bg-outline" aria-hidden="true"></div>
+      <div class="flex items-center gap-2">
+        <button type="button" aria-label="Navigate back" class="w-7 h-7 rounded flex items-center justify-center text-secondary hover:bg-elevated hover:text-on-surface active:bg-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-live transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        </button>
+        <button type="button" aria-label="Navigate forward" disabled class="w-7 h-7 rounded flex items-center justify-center text-secondary opacity-50 cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="flex-1 max-w-xl">
+      <label for="global-search" class="sr-only">Search channels, programs, movies, or countries</label>
+      <div class="relative flex items-center">
+        <span class="material-symbols-outlined text-[16px] text-secondary absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+        <input id="global-search" type="search" placeholder="Search channels, programs, movies, or countries..." class="w-full h-7 bg-background border border-outline rounded pl-9 pr-4 text-[15px] leading-snug text-on-background placeholder:text-secondary hover:border-secondary focus:outline-none focus:border-live focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2" role="group" aria-label="Window controls">
+      <button type="button" aria-label="Minimize window" class="w-8 h-7 rounded flex items-center justify-center text-secondary hover:bg-elevated hover:text-on-surface active:bg-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-live transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">remove</span>
+      </button>
+      <button type="button" aria-label="Maximize window" class="w-8 h-7 rounded flex items-center justify-center text-secondary hover:bg-elevated hover:text-on-surface active:bg-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-live transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[15px]" aria-hidden="true">crop_square</span>
+      </button>
+      <button type="button" aria-label="Close window" class="w-8 h-7 rounded flex items-center justify-center text-secondary hover:bg-primary hover:text-on-primary active:bg-primary/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-live transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 2. PRIMARY TOOLBAR (72px, 40px page margin, 20px gaps, >=44px buttons) — Live TV active -->
+  <nav aria-label="Primary sections" class="h-[72px] bg-surface border-b border-outline px-10 flex items-center justify-between gap-5 shrink-0">
+    <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" role="tablist" aria-label="Main views" class="flex items-center gap-4 h-full">
+      <button role="tab" aria-selected="false" tabindex="-1" class="min-h-[44px] h-full px-5 flex items-center border-b-2 border-transparent text-[17px] leading-snug font-medium text-secondary hover:text-on-surface hover:bg-elevated/40 active:bg-elevated focus-visible:outline focus-visible:outline-2 focus-visible:outline-live transition-colors duration-state-change lt-label">
+        Home
+      </button>
+      <button role="tab" aria-selected="true" tabindex="0" class="min-h-[44px] h-full px-5 flex items-center border-b-2 border-primary text-[17px] leading-snug font-semibold text-on-surface bg-elevated/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-live lt-label">
+        Live TV
+      </button>
+      <button role="tab" aria-selected="false" tabindex="-1" class="min-h-[44px] h-full px-5 flex items-center border-b-2 border-transparent text-[17px] leading-snug font-medium text-secondary hover:text-on-surface hover:bg-elevated/40 active:bg-elevated focus-visible:outline focus-visible:outline-2 focus-visible:outline-live transition-colors duration-state-change lt-label">
+        Channels
+      </button>
+      <button role="tab" aria-selected="false" tabindex="-1" class="min-h-[44px] h-full px-5 flex items-center border-b-2 border-transparent text-[17px] leading-snug font-medium text-secondary hover:text-on-surface hover:bg-elevated/40 active:bg-elevated focus-visible:outline focus-visible:outline-2 focus-visible:outline-live transition-colors duration-state-change lt-label">
+        Movies
+      </button>
+      <button role="tab" aria-selected="false" tabindex="-1" class="min-h-[44px] h-full px-5 flex items-center border-b-2 border-transparent text-[17px] leading-snug font-medium text-secondary hover:text-on-surface hover:bg-elevated/40 active:bg-elevated focus-visible:outline focus-visible:outline-2 focus-visible:outline-live transition-colors duration-state-change lt-label">
+        Series
+      </button>
+      <button role="tab" aria-selected="false" tabindex="-1" class="min-h-[44px] h-full px-5 flex items-center border-b-2 border-transparent text-[17px] leading-snug font-medium text-secondary hover:text-on-surface hover:bg-elevated/40 active:bg-elevated focus-visible:outline focus-visible:outline-2 focus-visible:outline-live transition-colors duration-state-change lt-label">
+        Favorites
+      </button>
+    </div>
+
+    <div class="flex items-center gap-4">
+      <button id="large-text-toggle" type="button" aria-pressed="false" title="Accessibility mode: scales text for elderly readability" class="min-h-[44px] px-5 inline-flex items-center gap-2.5 rounded bg-elevated border border-outline text-[17px] leading-snug font-medium text-on-elevated hover:border-secondary active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-live transition-colors duration-state-change lt-label">
+        <span class="material-symbols-outlined text-[20px] text-live" aria-hidden="true">text_fields</span>
+        <span>Large text</span>
+      </button>
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Cast to TV or Chromecast" class="min-w-[44px] min-h-[44px] rounded flex items-center justify-center text-on-surface hover:bg-elevated active:bg-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-live transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">cast</span>
+      </button>
+      <button type="button" aria-label="Notifications (unread alerts)" class="relative min-w-[44px] min-h-[44px] rounded flex items-center justify-center text-on-surface hover:bg-elevated active:bg-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-live transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">notifications</span>
+        <span data-component-id="badge-dot-notification" data-component-type="badge" data-component-variant="error" class="absolute top-2.5 right-2.5 w-2.5 h-2.5 rounded-full bg-primary" aria-hidden="true"></span>
+      </button>
+      <div class="h-6 w-px bg-outline" aria-hidden="true"></div>
+      <button type="button" class="min-h-[44px] px-5 flex items-center gap-3 rounded hover:bg-elevated active:bg-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-live transition-colors duration-state-change">
+        <img src="images/image_1.png" alt="Hendra Wijaya" class="w-8 h-8 rounded-full object-cover border border-outline">
+        <span class="text-[17px] leading-snug font-medium text-on-surface lt-label">Hendra Wijaya</span>
+        <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">expand_more</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- 3. GUIDE TOOLBAR (68px, 40px page margin, >=44px controls, 16px gaps) -->
+  <section aria-label="TV Guide controls" class="min-h-[68px] bg-surface border-b border-outline px-10 py-3 flex items-center justify-between gap-4 shrink-0">
+    <!-- Left: Day selector + Dropdown filters + Search -->
+    <div class="flex items-center gap-4 min-w-0">
+      <div role="tablist" aria-label="Guide day selector" class="flex items-center gap-4 shrink-0">
+        <button type="button" role="tab" aria-selected="false" class="min-h-[44px] px-5 border-b-2 border-transparent text-[17px] leading-snug font-medium text-secondary hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-live whitespace-nowrap">Yesterday</button>
+        <button type="button" role="tab" aria-selected="true" class="min-h-[44px] px-5 border-b-2 border-primary text-[17px] leading-snug font-semibold text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-live whitespace-nowrap">Today</button>
+        <button type="button" role="tab" aria-selected="false" class="min-h-[44px] px-5 border-b-2 border-transparent text-[17px] leading-snug font-medium text-secondary hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-live whitespace-nowrap">Tomorrow</button>
+        <button type="button" role="tab" aria-selected="false" class="min-h-[44px] px-5 border-b-2 border-transparent text-[17px] leading-snug font-medium text-secondary hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-live whitespace-nowrap tabular-nums">Thu 20</button>
+      </div>
+
+      <div class="h-6 w-px bg-outline shrink-0" aria-hidden="true"></div>
+
+      <div class="flex items-center gap-4 shrink-0">
+        <button type="button" class="min-h-[44px] px-5 rounded bg-background border border-outline inline-flex items-center gap-2 text-[17px] leading-snug font-medium text-on-surface hover:border-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-live whitespace-nowrap">
+          <span>All countries</span>
+          <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">expand_more</span>
+        </button>
+        <button type="button" class="min-h-[44px] px-5 rounded bg-background border border-outline inline-flex items-center gap-2 text-[17px] leading-snug font-medium text-on-surface hover:border-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-live whitespace-nowrap">
+          <span>All genres</span>
+          <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">expand_more</span>
+        </button>
+      </div>
+
+      <div class="relative w-64 shrink-0">
+        <span class="material-symbols-outlined text-[20px] text-secondary absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+        <label for="guide-search" class="sr-only">Find a channel or program</label>
+        <input id="guide-search" type="search" placeholder="Find channel or program" class="w-full min-h-[44px] bg-background border border-outline rounded pl-11 pr-4 text-[17px] leading-snug text-on-surface placeholder:text-secondary focus:outline-none focus:border-live focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+      </div>
+    </div>
+
+    <!-- Right: Jump to now + Time zone + Live clock + Zoom -->
+    <div class="flex items-center gap-4 shrink-0">
+      <button type="button" id="jump-to-now-btn" class="min-h-[44px] px-5 rounded bg-elevated border border-outline inline-flex items-center gap-2.5 text-[17px] leading-snug font-medium text-on-elevated hover:border-secondary active:bg-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-live whitespace-nowrap">
+        <span class="w-2.5 h-2.5 rounded-full bg-primary" aria-hidden="true"></span>
+        <span>Jump to now</span>
+      </button>
+
+      <div class="flex items-center gap-2.5 text-[16px] leading-snug whitespace-nowrap">
+        <span class="text-secondary">GMT+7 Jakarta</span>
+        <span class="text-on-surface font-semibold tabular-nums">20:48</span>
+      </div>
+
+      <div class="flex items-center min-h-[44px] bg-background border border-outline rounded overflow-hidden" role="group" aria-label="Timeline zoom">
+        <button type="button" aria-label="Zoom out timeline" class="min-w-[44px] min-h-[44px] flex items-center justify-center text-secondary hover:bg-elevated hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">remove</span>
+        </button>
+        <span class="px-4 text-[16px] leading-snug font-medium text-on-surface border-x border-outline tabular-nums whitespace-nowrap">30 min</span>
+        <button type="button" aria-label="Zoom in timeline" class="min-w-[44px] min-h-[44px] flex items-center justify-center text-secondary hover:bg-elevated hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. EPG GRID (40px page margins, >=64px rows, no page scroll) + FLOATING HOVER POPOVER + DOCKED MINI PLAYER -->
+  <div class="flex-1 min-h-0 relative flex flex-col overflow-hidden bg-background px-10 py-6">
+    <div id="epg-scroll-container" class="flex-1 min-h-0 overflow-auto relative border border-outline rounded-md bg-background">
+      <div class="w-full min-w-[1800px] flex flex-col relative">
+
+        <!-- Sticky Top Header Row: Channels + Time Ruler -->
+        <div class="sticky top-0 z-30 flex h-14 bg-elevated border-b border-outline shrink-0">
+          <!-- Sticky Left Corner (360px) -->
+          <div class="w-[360px] shrink-0 sticky left-0 z-40 bg-elevated border-r border-outline px-4 flex items-center justify-between">
+            <span class="text-[17px] leading-snug font-semibold text-on-elevated">Channels</span>
+            <span class="text-[16px] leading-snug text-secondary tabular-nums">1,284</span>
+          </div>
+
+          <!-- Time Ruler (20:00 to 00:00 in 30-min slots = 8 slots = 1440px) -->
+          <div class="flex-1 min-w-[1440px] relative flex items-center bg-elevated">
+            <div class="w-[12.5%] h-full border-r border-outline px-4 flex items-center text-[16px] leading-snug text-secondary tabular-nums">20:00</div>
+            <div class="w-[12.5%] h-full border-r border-outline px-4 flex items-center text-[16px] leading-snug text-secondary tabular-nums">20:30</div>
+            <div class="w-[12.5%] h-full border-r border-outline px-4 flex items-center text-[16px] leading-snug text-secondary tabular-nums">21:00</div>
+            <div class="w-[12.5%] h-full border-r border-outline px-4 flex items-center text-[16px] leading-snug text-secondary tabular-nums">21:30</div>
+            <div class="w-[12.5%] h-full border-r border-outline px-4 flex items-center text-[16px] leading-snug text-secondary tabular-nums">22:00</div>
+            <div class="w-[12.5%] h-full border-r border-outline px-4 flex items-center text-[16px] leading-snug text-secondary tabular-nums">22:30</div>
+            <div class="w-[12.5%] h-full border-r border-outline px-4 flex items-center text-[16px] leading-snug text-secondary tabular-nums">23:00</div>
+            <div class="w-[12.5%] h-full px-4 flex items-center justify-between text-[16px] leading-snug text-secondary tabular-nums">
+              <span>23:30</span>
+              <span>00:00</span>
+            </div>
+
+            <!-- Floating Now Indicator on Ruler at 20:48 (48/240 = 20%) -->
+            <div class="absolute top-1/2 -translate-y-1/2 left-[20%] -translate-x-1/2 flex flex-col items-center z-40 pointer-events-none">
+              <span class="px-2 py-0.5 rounded-sm bg-primary text-on-primary text-[15px] leading-snug font-semibold tabular-nums shadow">20:48</span>
+              <span class="w-3 h-3 rounded-full bg-primary border-2 border-background -mt-0.5" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Channel Rows Container (with vertical red Now line at 20:48 across timeline) -->
+        <div class="relative flex flex-col">
+          <!-- Vertical Red Now Line across all rows (360px + 20% of 1440px = 360 + 288 = 648px) -->
+          <div class="absolute top-0 bottom-0 left-[648px] w-0.5 bg-primary z-20 pointer-events-none" aria-hidden="true"></div>
+
+          <!-- ROW 1: 101 BBC One UK (Program 1 is HOVERED) -->
+          <div class="flex min-h-[88px] border-b border-outline">
+            <div class="w-[360px] shrink-0 sticky left-0 z-10 bg-surface border-r border-outline px-4 py-3 flex items-center gap-3 group">
+              <span class="w-9 text-[17px] leading-snug font-medium text-secondary tabular-nums shrink-0">101</span>
+              <div class="w-10 h-10 rounded bg-elevated border border-outline flex items-center justify-center text-[14px] leading-snug font-bold text-on-surface shrink-0">BBC1</div>
+              <div class="flex-1 min-w-0 flex flex-col gap-3">
+                <div class="text-[17px] leading-snug font-medium text-on-surface truncate lt-body">BBC One UK</div>
+                <div class="flex items-center gap-2">
+                  <svg class="w-5 h-3.5 rounded-sm shrink-0" viewBox="0 0 24 16" aria-label="United Kingdom"><rect width="24" height="16" fill="#012169"></rect><path d="M0 0L24 16M24 0L0 16" stroke="#FFFFFF" stroke-width="2.5"></path><path d="M0 0L24 16M24 0L0 16" stroke="#C8102E" stroke-width="1.2"></path><path d="M12 0V16M0 8H24" stroke="#FFFFFF" stroke-width="4"></path><path d="M12 0V16M0 8H24" stroke="#C8102E" stroke-width="2.4"></path></svg>
+                  <span class="text-[16px] leading-snug text-secondary tabular-nums">EN - HD</span>
+                </div>
+              </div>
+              <button type="button" aria-label="Favorite BBC One UK" class="min-w-[44px] min-h-[44px] rounded flex items-center justify-center text-warning focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+                <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              </button>
+            </div>
+            <div class="flex-1 min-w-[1440px] flex p-1.5 gap-1.5 bg-background">
+              <!-- Hovered Program Block (20:00 - 21:00 = 60m = 25%) -->
+              <div class="w-[25%] h-full rounded-sm bg-elevated border border-live px-4 py-2.5 flex flex-col justify-center gap-3 relative shadow-lg cursor-pointer">
+                <span class="text-[17px] leading-snug font-semibold text-on-elevated truncate lt-body">Planet Earth III: Highlands</span>
+                <span class="text-[16px] leading-snug text-secondary tabular-nums">20:00 - 21:00</span>
+                <div class="absolute bottom-0 left-0 right-0 h-1 bg-outline">
+                  <div class="h-full bg-primary w-[80%]"></div>
+                </div>
+              </div>
+              <!-- 21:00 - 22:00 -->
+              <div class="w-[25%] h-full rounded-sm bg-surface border border-outline px-4 py-2.5 flex flex-col justify-center gap-3 hover:bg-elevated cursor-pointer">
+                <span class="text-[17px] leading-snug font-medium text-on-surface truncate lt-body">BBC Ten O&#39;Clock News</span>
+                <span class="text-[16px] leading-snug text-secondary tabular-nums">21:00 - 22:00</span>
+              </div>
+              <!-- 22:00 - 23:00 -->
+              <div class="w-[25%] h-full rounded-sm bg-surface border border-outline px-4 py-2.5 flex flex-col justify-center gap-3 hover:bg-elevated cursor-pointer">
+                <span class="text-[17px] leading-snug font-medium text-on-surface truncate lt-body">The Graham Norton Show</span>
+                <span class="text-[16px] leading-snug text-secondary tabular-nums">22:00 - 23:00</span>
+              </div>
+              <!-- 23:00 - 00:00 -->
+              <div class="w-[25%] h-full rounded-sm bg-surface border border-outline px-4 py-2.5 flex flex-col justify-center gap-3 hover:bg-elevated cursor-pointer">
+                <span class="text-[17px] leading-snug font-medium text-on-surface truncate lt-body">Match of the Day</span>
+                <span class="text-[16px] leading-snug text-secondary tabular-nums">23:00 - 00:00</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ROW 2: 102 CNN USA -->
+          <div class="flex min-h-[88px] border-b border-outline">
+            <div class="w-[360px] shrink-0 sticky left-0 z-10 bg-surface border-r border-outline px-4 py-3 flex items-center gap-3 group">
+              <span class="w-9 text-[17px] leading-snug font-medium text-secondary tabular-nums shrink-0">102</span>
+              <div class="w-10 h-10 rounded bg-primary text-on-primary flex items-center justify-center text-[14px] leading-snug font-bold shrink-0">CNN</div>
+              <div class="flex-1 min-w-0 flex flex-col gap-3">
+                <div class="text-[17px] leading-snug font-medium text-on-surface truncate lt-body">CNN USA</div>
+                <div class="flex items-center gap-2">
+                  <svg class="w-5 h-3.5 rounded-sm shrink-0" viewBox="0 0 24 16" aria-label="United States"><rect width="24" height="16" fill="#B22234"></rect><path d="M0 2H24M0 6H24M0 10H24M0 14H24" stroke="#FFFFFF" stroke-width="1.4"></path><rect width="10" height="8" fill="#3C3B6E"></rect></svg>
+                  <span class="text-[16px] leading-snug text-secondary tabular-nums">EN - HD</span>
+                </div>
+              </div>
+              <button type="button" aria-label="Favorite CNN USA" class="min-w-[44px] min-h-[44px] rounded flex items-center justify-center text-secondary opacity-0 group-hover:opacity-100 hover:text-warning focus-visible:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">star</span>
+              </button>
+            </div>
+            <div class="flex-1 min-w-[1440px] flex p-1.5 gap-1.5 bg-background">
+              <div class="w-[25%] h-full rounded-sm bg-surface border border-outline px-4 py-2.5 flex flex-col justify-center gap-3 relative hover:bg-elevated cursor-pointer">
+                <span class="text-[17px] leading-snug font-medium text-on-surface truncate lt-body">Amanpour</span>
+                <span class="text-[16px] leading-snug text-secondary tabular-nums">20:00 - 21:00</span>
+                <div class="absolute bottom-0 left-0 right-0 h-1 bg-outline"><div class="h-full bg-primary w-[80%]"></div></div>
+              </div>
+              <div class="w-[25%] h-full rounded-sm bg-surface border border-outline px-4 py-2.5 flex flex-col justify-center gap-3 hover:bg-elevated cursor-pointer">
+                <span class="text-[17px] leading-snug font-medium text-on-surface truncate lt-body">Anderson Cooper 360</span>
+                <span class="text-[16px] leading-snug text-secondary tabular-nums">21:00 - 22:00</span>
+              </div>
+              <div class="w-[25%] h-full rounded-sm bg-surface border border-outline px-4 py-2.5 flex flex-col justify-center gap-3 hover:bg-elevated cursor-pointer">
+                <span class="text-[17px] leading-snug font-medium text-on-surface truncate lt-body">The Source</span>
+                <span class="text-[16px] leading-snug text-secondary tabular-nums">22:00 - 23:00</span>
+              </div>
+              <div class="w-[25%] h-full rounded-sm bg-surface border border-outline px-4 py-2.5 flex flex-col justify-center gap-3 hover:bg-elevated cursor-pointer">
+                <span class="text-[17px] leading-snug font-medium text-on-surface truncate lt-body">CNN NewsNight</span>
+                <span class="text-[16px] leading-snug text-secondary tabular-nums">23:00 - 00:00</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ROW 3: 103 Al Jazeera Qatar -->
+          <div class="flex min-h-[88px] border-b border-outline">
+            <div class="w-[360px] shrink-0 sticky left-0 z-10 bg-surface border-r border-outline px-4 py-3 flex items-center gap-3 group">
+              <span class="w-9 text-[17px] leading-snug font-medium text-secondary tabular-nums shrink-0">103</span>
+              <div class="w-10 h-10 rounded bg-elevated border border-outline flex items-center justify-center text-[14px] leading-snug font-bold text-warning shrink-0">AJE</div>
+              <div class="flex-1 min-w-0 flex flex-col gap-3">
+                <div class="text-[17px] leading-snug font-medium text-on-surface truncate lt-body">Al Jazeera Qatar</div>
+                <div class="flex items-center gap-2">
+                  <svg class="w-5 h-3.5 rounded-sm shrink-0" viewBox="0 0 24 16" aria-label="Qatar"><rect width="24" height="16" fill="#8D1B3D"></rect><path d="M0 0H7L9 2L7 4L9 6L7 8L9 10L7 12L9 14L7 16H0Z" fill="#FFFFFF"></path></svg>
+                  <span class="text-[16px] leading-snug text-secondary tabular-nums">EN - HD</span>
+                </div>
+              </div>
+              <button type="button" aria-label="Favorite Al Jazeera Qatar" class="min-w-[44px] min-h-[44px] rounded flex items-center justify-center text-secondary opacity-0 group-hover:opacity-100 hover:text-warning focus-visible:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">star</span>
+              </button>
+            </div>
+            <div class="flex-1 min-w-[1440px] flex p-1.5 gap-1.5 bg-background">
+              <div class="w-[12.5%] h-full rounded-sm bg-surface border border-outline px-3 py-2.5 flex flex-col justify-center gap-3 hover:bg-elevated cursor-pointer">
+                <span class="text-[17px] leading-snug font-medium text-on-surface truncate lt-body">NewsHour</span>
+                <span class="text-[16px] leading-snug text-secondary tabular-nums">20:00 - 20:30</span>
+              </div>
+              <div class="w-[25%] h-full rounded-sm bg-surface border border-outline px-4 py-2.5 flex flex-col justify-center gap-3 relative hover:bg-elevated cursor-pointer">
+                <span class="text-[17px] leading-snug font-medium text-on-surface truncate lt-body">Inside Story</span>
+                <span class="text-[16px] leading-snug text-secondary tabular-nums">20:30 - 21:30</span>
+                <div class="absolute bottom-0 left-0 right-0 h-1 bg-outline"><div class="h-full bg-primary w-[30%]"></div></div>
+              </div>
+              <div class="w-[25%] h-full rounded-sm bg-surface border border-outline px-4 py-2.5 flex flex-col justify-center gap-3 hover:bg-elevated cursor-pointer">
+                <span class="text-[17px] leading-snug font-medium text-on-surface truncate lt-body">Witness: Coastal Cities</span>
+                <span class="text-[16px] leading-snug text-secondary tabular-nums">21:30 - 22:30</span>
+              </div>
+              <div class="w-[37.5%] h-full rounded-sm bg-surface border border-outline px-4 py-2.5 flex flex-col justify-center gap-3 hover:bg-elevated cursor-pointer">
+                <span class="text-[17px] leading-snug font-medium text-on-surface truncate lt-body">Al Jazeera World Report</span>
+                <span class="text-[16px] leading-snug text-secondary tabular-nums">22:30 - 00:00</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ROW 4: 104 NHK General Japan -->
+          <div class="flex min-h-[88px] border-b border-outline">
+            <div class="w-[360px] shrink-0 sticky left-0 z-10 bg-surface border-r border-outline px-4 py-3 flex items-center gap-3 group">
+              <span class="w-9 text-[17px] leading-snug font-medium text-secondary tabular-nums shrink-0">104</span>
+              <div class="w-10 h-10 rounded bg-elevated border border-outline flex items-center justify-center text-[14px] leading-snug font-bold text-on-surface shrink-0">NHK</div>
+              <div class="flex-1 min-w-0 flex flex-col gap-3">
+                <div class="text-[17px] leading-snug font-medium text-on-surface truncate lt-body">NHK General Japan</div>
+                <div class="flex items-center gap-2">
+                  <svg class="w-5 h-3.5 rounded-sm shrink-0" viewBox="0 0 24 16" aria-label="Japan"><rect width="24" height="16" fill="#FFFFFF"></rect><circle cx="12" cy="8" r="4" fill="#BC002D"></circle></svg>
+                  <span class="text-[16px] leading-snug text-secondary tabular-nums">JA - HD</span>
+                </div>
+              </div>
+              <button type="button" aria-label="Favorite NHK General Japan" class="min-w-[44px] min-h-[44px] rounded flex items-center justify-center text-secondary opacity-0 group-hover:opacity-100 hover:text-warning focus-visible:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">star</span>
+              </button>
+            </div>
+            <div class="flex-1 min-w-[1440px] flex p-1.5 gap-1.5 bg-background">
+              <div class="w-[25%] h-full rounded-sm bg-surface border border-outline px-4 py-2.5 flex flex-col justify-center gap-3 relative hover:bg-elevated cursor-pointer">
+                <span class="text-[17px] leading-snug font-medium text-on-surface truncate lt-body">NHK News 9</span>
+                <span class="text-[16px] leading-snug text-secondary tabular-nums">20:00 - 21:00</span>
+                <div class="absolute bottom-0 left-0 right-0 h-1 bg-outline"><div class="h-full bg-primary w-[80%]"></div></div>
+              </div>
+              <div class="w-[25%] h-full rounded-sm bg-surface border border-outline px-4 py-2.5 flex flex-col justify-center gap-3 hover:bg-elevated cursor-pointer">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[17px] leading-snug font-medium text-on-surface truncate lt-body">Tokyo Eye 2026: Shinkansen</span>
+                  <span class="material-symbols-outlined text-[18px] text-live shrink-0" aria-label="Reminder set">notifications_active</span>
+                </div>
+                <span class="text-[16px] leading-snug text-secondary tabular-nums">21:00 - 22:00</span>
+              </div>
+              <div class="w-[25%] h-full rounded-sm bg-surface border border-outline px-4 py-2.5 flex flex-col justify-center gap-3 hover:bg-elevated cursor-pointer">
+                <span class="text-[17px] leading-snug font-medium text-on-surface truncate lt-body">NHK Special: Kyoto Craft</span>
+                <span class="text-[16px] leading-snug text-secondary tabular-nums">22:00 - 23:00</span>
+              </div>
+              <div class="w-[25%] h-full rounded-sm bg-surface border border-outline px-4 py-2.5 flex flex-col justify-center gap-3 hover:bg-elevated cursor-pointer">
+                <span class="text-[17px] leading-snug font-medium text-on-surface truncate lt-body">Midnight Sumo Highlights</span>
+                <span class="text-[16px] leading-snug text-secondary tabular-nums">23:00 - 00:00</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ROW 5: 105 TRANS7 Indonesia -->
+          <div class="flex min-h-[88px] border-b border-outline">
+            <div class="w-[360px] shrink-0 sticky left-0 z-10 bg-surface border-r border-outline px-4 py-3 flex items-center gap-3 group">
+              <span class="w-9 text-[17px] leading-snug font-medium text-secondary tabular-nums shrink-0">105</span>
+              <div class="w-10 h-10 rounded bg-elevated border border-outline flex items-center justify-center text-[14px] leading-snug font-bold text-live shrink-0">TR7</div>
+              <div class="flex-1 min-w-0 flex flex-col gap-3">
+                <div class="text-[17px] leading-snug font-medium text-on-surface truncate lt-body">TRANS7 Indonesia</div>
+                <div class="flex items-center gap-2">
+                  <svg class="w-5 h-3.5 rounded-sm shrink-0" viewBox="0 0 24 16" aria-label="Indonesia"><rect width="24" height="8" fill="#CE1126"></rect><rect y="8" width="24" height="8" fill="#FFFFFF"></rect></svg>
+                  <span class="text-[16px] leading-snug text-secondary tabular-nums">ID - HD</span>
+                </div>
+              </div>
+              <button type="button" aria-label="Favorite TRANS7 Indonesia" class="min-w-[44px] min-h-[44px] rounded flex items-center justify-center text-secondary opacity-0 group-hover:opacity-100 hover:text-warning focus-visible:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">star</span>
+              </button>
+            </div>
+            <div class="flex-1 min-w-[1440px] flex p-1.5 gap-1.5 bg-background">
+              <div class="w-[25%] h-full rounded-sm bg-surface border border-outline px-4 py-2.5 flex flex-col justify-center gap-3 relative hover:bg-elevated cursor-pointer">
+                <span class="text-[17px] leading-snug font-medium text-on-surface truncate lt-body">On The Spot</span>
+                <span class="text-[16px] leading-snug text-secondary tabular-nums">20:00 - 21:00</span>
+                <div class="absolute bottom-0 left-0 right-0 h-1 bg-outline"><div class="h-full bg-primary w-[80%]"></div></div>
+              </div>
+              <div class="w-[25%] h-full rounded-sm bg-surface border border-outline px-4 py-2.5 flex flex-col justify-center gap-3 hover:bg-elevated cursor-pointer">
+                <span class="text-[17px] leading-snug font-medium text-on-surface truncate lt-body">Lapor Pak!</span>
+                <span class="text-[16px] leading-snug text-secondary tabular-nums">21:00 - 22:00</span>
+              </div>
+              <div class="w-[25%] h-full rounded-sm bg-surface border border-outline px-4 py-2.5 flex flex-col justify-center gap-3 hover:bg-elevated cursor-pointer">
+                <span class="text-[17px] leading-snug font-medium text-on-surface truncate lt-body">The Police</span>
+                <span class="text-[16px] leading-snug text-secondary tabular-nums">22:00 - 23:00</span>
+              </div>
+              <div class="w-[25%] h-full rounded-sm bg-surface border border-outline px-4 py-2.5 flex flex-col justify-center gap-3 hover:bg-elevated cursor-pointer">
+                <span class="text-[17px] leading-snug font-medium text-on-surface truncate lt-body">Misteri Dunia</span>
+                <span class="text-[16px] leading-snug text-secondary tabular-nums">23:00 - 00:00</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ROW 6: 106 beIN Sports 1 France (NOW PLAYING with red left bar) -->
+          <div class="flex min-h-[88px] border-b border-outline bg-elevated/30">
+            <div class="w-[360px] shrink-0 sticky left-0 z-10 bg-elevated border-r border-outline border-l-4 border-l-primary px-4 py-3 flex items-center gap-3 group">
+              <span class="w-9 text-[17px] leading-snug font-semibold text-on-elevated tabular-nums shrink-0">106</span>
+              <div class="w-10 h-10 rounded bg-background border border-outline flex items-center justify-center text-[14px] leading-snug font-bold text-on-surface shrink-0">beIN</div>
+              <div class="flex-1 min-w-0 flex flex-col gap-3">
+                <span class="text-[17px] leading-snug font-semibold text-on-elevated truncate lt-body">beIN Sports 1 France</span>
+                <div class="flex items-center gap-2">
+                  <svg class="w-5 h-3.5 rounded-sm shrink-0" viewBox="0 0 24 16" aria-label="France"><rect width="8" height="16" fill="#0055A4"></rect><rect x="8" width="8" height="16" fill="#FFFFFF"></rect><rect x="16" width="8" height="16" fill="#EF4135"></rect></svg>
+                  <span class="text-[16px] leading-snug text-secondary tabular-nums">FR - 4K</span>
+                </div>
+              </div>
+              <button type="button" aria-label="Favorite beIN Sports 1 France" class="min-w-[44px] min-h-[44px] rounded flex items-center justify-center text-warning focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+                <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              </button>
+            </div>
+            <div class="flex-1 min-w-[1440px] flex p-1.5 gap-1.5 bg-background">
+              <!-- 20:00 - 22:00 (120m = 50%) -->
+              <div class="w-[50%] h-full rounded-sm bg-elevated border border-primary px-4 py-2.5 flex flex-col justify-center gap-3 relative cursor-pointer">
+                <div class="flex items-center justify-between gap-3">
+                  <span class="text-[17px] leading-snug font-semibold text-on-elevated truncate lt-body">UEFA Champions League: PSG vs Real Madrid</span>
+                  <span class="px-2.5 py-0.5 rounded-sm bg-live text-on-live text-[14px] leading-snug font-bold shrink-0">LIVE</span>
+                </div>
+                <span class="text-[16px] leading-snug text-secondary tabular-nums">20:00 - 22:00</span>
+                <div class="absolute bottom-0 left-0 right-0 h-1 bg-outline"><div class="h-full bg-primary w-[40%]"></div></div>
+              </div>
+              <div class="w-[25%] h-full rounded-sm bg-surface border border-outline px-4 py-2.5 flex flex-col justify-center gap-3 hover:bg-elevated cursor-pointer">
+                <span class="text-[17px] leading-snug font-medium text-on-surface truncate lt-body">Champions League Post-Match</span>
+                <span class="text-[16px] leading-snug text-secondary tabular-nums">22:00 - 23:00</span>
+              </div>
+              <div class="w-[25%] h-full rounded-sm bg-surface border border-outline px-4 py-2.5 flex flex-col justify-center gap-3 hover:bg-elevated cursor-pointer">
+                <span class="text-[17px] leading-snug font-medium text-on-surface truncate lt-body">Ligue 1 Show</span>
+                <span class="text-[16px] leading-snug text-secondary tabular-nums">23:00 - 00:00</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ROW 7: 107 Star Plus India -->
+          <div class="flex min-h-[88px] border-b border-outline">
+            <div class="w-[360px] shrink-0 sticky left-0 z-10 bg-surface border-r border-outline px-4 py-3 flex items-center gap-3 group">
+              <span class="w-9 text-[17px] leading-snug font-medium text-secondary tabular-nums shrink-0">107</span>
+              <div class="w-10 h-10 rounded bg-elevated border border-outline flex items-center justify-center text-[14px] leading-snug font-bold text-on-surface shrink-0">STAR</div>
+              <div class="flex-1 min-w-0 flex flex-col gap-3">
+                <div class="text-[17px] leading-snug font-medium text-on-surface truncate lt-body">Star Plus India</div>
+                <div class="flex items-center gap-2">
+                  <svg class="w-5 h-3.5 rounded-sm shrink-0" viewBox="0 0 24 16" aria-label="India"><rect width="24" height="5.3" fill="#FF9933"></rect><rect y="5.3" width="24" height="5.4" fill="#FFFFFF"></rect><rect y="10.7" width="24" height="5.3" fill="#138808"></rect><circle cx="12" cy="8" r="2" fill="#000080"></circle></svg>
+                  <span class="text-[16px] leading-snug text-secondary tabular-nums">HI - HD</span>
+                </div>
+              </div>
+              <button type="button" aria-label="Favorite Star Plus India" class="min-w-[44px] min-h-[44px] rounded flex items-center justify-center text-secondary opacity-0 group-hover:opacity-100 hover:text-warning focus-visible:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">star</span>
+              </button>
+            </div>
+            <div class="flex-1 min-w-[1440px] flex p-1.5 gap-1.5 bg-background">
+              <div class="w-[12.5%] h-full rounded-sm bg-surface border border-outline px-3 py-2.5 flex flex-col justify-center gap-3 hover:bg-elevated cursor-pointer">
+                <span class="text-[17px] leading-snug font-medium text-on-surface truncate lt-body">Anupamaa</span>
+                <span class="text-[16px] leading-snug text-secondary tabular-nums">20:00 - 20:30</span>
+              </div>
+              <div class="w-[25%] h-full rounded-sm bg-surface border border-outline px-4 py-2.5 flex flex-col justify-center gap-3 relative hover:bg-elevated cursor-pointer">
+                <span class="text-[17px] leading-snug font-medium text-on-surface truncate lt-body">Yeh Rishta Kya Kehlata Hai</span>
+                <span class="text-[16px] leading-snug text-secondary tabular-nums">20:30 - 21:30</span>
+                <div class="absolute bottom-0 left-0 right-0 h-1 bg-outline"><div class="h-full bg-primary w-[30%]"></div></div>
+              </div>
+              <div class="w-[25%] h-full rounded-sm bg-surface border border-outline px-4 py-2.5 flex flex-col justify-center gap-3 hover:bg-elevated cursor-pointer">
+                <span class="text-[17px] leading-snug font-medium text-on-surface truncate lt-body">Ghum Hai Kisikey Pyaar Meiin</span>
+                <span class="text-[16px] leading-snug text-secondary tabular-nums">21:30 - 22:30</span>
+              </div>
+              <div class="w-[37.5%] h-full rounded-sm bg-surface border border-outline px-4 py-2.5 flex flex-col justify-center gap-3 hover:bg-elevated cursor-pointer">
+                <span class="text-[17px] leading-snug font-medium text-on-surface truncate lt-body">Star Screen Awards Encore</span>
+                <span class="text-[16px] leading-snug text-secondary tabular-nums">22:30 - 00:00</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ROW 8: 108 DAZN 1 Germany -->
+          <div class="flex min-h-[88px] border-b border-outline">
+            <div class="w-[360px] shrink-0 sticky left-0 z-10 bg-surface border-r border-outline px-4 py-3 flex items-center gap-3 group">
+              <span class="w-9 text-[17px] leading-snug font-medium text-secondary tabular-nums shrink-0">108</span>
+              <div class="w-10 h-10 rounded bg-elevated border border-outline flex items-center justify-center text-[14px] leading-snug font-bold text-on-surface shrink-0">DAZN</div>
+              <div class="flex-1 min-w-0 flex flex-col gap-3">
+                <div class="text-[17px] leading-snug font-medium text-on-surface truncate lt-body">DAZN 1 Germany</div>
+                <div class="flex items-center gap-2">
+                  <svg class="w-5 h-3.5 rounded-sm shrink-0" viewBox="0 0 24 16" aria-label="Germany"><rect width="24" height="5.3" fill="#000000"></rect><rect y="5.3" width="24" height="5.4" fill="#DD0000"></rect><rect y="10.7" width="24" height="5.3" fill="#FFCE00"></rect></svg>
+                  <span class="text-[16px] leading-snug text-secondary tabular-nums">DE - 4K</span>
+                </div>
+              </div>
+              <button type="button" aria-label="Favorite DAZN 1 Germany" class="min-w-[44px] min-h-[44px] rounded flex items-center justify-center text-secondary opacity-0 group-hover:opacity-100 hover:text-warning focus-visible:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">star</span>
+              </button>
+            </div>
+            <div class="flex-1 min-w-[1440px] flex p-1.5 gap-1.5 bg-background">
+              <div class="w-[37.5%] h-full rounded-sm bg-surface border border-outline px-4 py-2.5 flex flex-col justify-center gap-3 relative hover:bg-elevated cursor-pointer">
+                <span class="text-[17px] leading-snug font-medium text-on-surface truncate lt-body">Bundesliga: Bayern vs Dortmund</span>
+                <span class="text-[16px] leading-snug text-secondary tabular-nums">20:00 - 21:30</span>
+                <div class="absolute bottom-0 left-0 right-0 h-1 bg-outline"><div class="h-full bg-primary w-[53%]"></div></div>
+              </div>
+              <div class="w-[25%] h-full rounded-sm bg-surface border border-outline px-4 py-2.5 flex flex-col justify-center gap-3 hover:bg-elevated cursor-pointer">
+                <span class="text-[17px] leading-snug font-medium text-on-surface truncate lt-body">Bundesliga Analyse</span>
+                <span class="text-[16px] leading-snug text-secondary tabular-nums">21:30 - 22:30</span>
+              </div>
+              <div class="w-[37.5%] h-full rounded-sm bg-surface border border-outline px-4 py-2.5 flex flex-col justify-center gap-3 hover:bg-elevated cursor-pointer">
+                <span class="text-[17px] leading-snug font-medium text-on-surface truncate lt-body">NBA: Celtics vs Lakers</span>
+                <span class="text-[16px] leading-snug text-secondary tabular-nums">22:30 - 00:00</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- FLOATING HOVER DETAIL POPOVER (20px internal padding, 26px title, >=44px buttons with 16px gaps) -->
+    <aside aria-label="Program details" class="w-[460px] bg-elevated border border-outline rounded-md p-5 shadow-2xl absolute top-20 left-[780px] z-40">
+      <div class="relative w-full aspect-video rounded-sm overflow-hidden bg-background mb-4">
+        <img src="images/image_2.png" alt="Planet Earth III: Highlands" class="w-full h-full object-cover">
+        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-sm bg-live text-on-live text-[14px] leading-snug font-bold">LIVE</span>
+      </div>
+
+      <div class="flex flex-col gap-3">
+        <h3 class="text-[26px] leading-snug font-bold text-on-elevated">Planet Earth III: Highlands</h3>
+        <p class="text-[16px] leading-snug text-secondary tabular-nums">20:00 - 21:00 (60 min) - Documentary</p>
+        <p class="text-[17px] leading-snug text-secondary line-clamp-2">
+          Sir David Attenborough explores the extreme mountain ridges of the Scottish Highlands, where red deer stags and golden eagles adapt to winter storms.
+        </p>
+
+        <div class="flex items-center gap-4 pt-2">
+          <button type="button" class="flex-1 min-h-[44px] px-5 rounded bg-primary text-on-primary text-[17px] leading-snug font-semibold inline-flex items-center justify-center gap-2 hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+            <span>Watch now</span>
+          </button>
+          <button type="button" class="min-h-[44px] px-5 rounded bg-surface border border-outline text-[17px] leading-snug font-medium text-on-surface inline-flex items-center gap-2 hover:border-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+            <span class="w-2.5 h-2.5 rounded-full bg-primary" aria-hidden="true"></span>
+            <span>Record</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- DOCKED MINI PLAYER (420x236, bottom right above status bar, >=44px controls, 16px gaps) -->
+    <aside aria-label="Mini player" class="w-[420px] h-[236px] rounded-md border border-outline bg-surface shadow-2xl overflow-hidden absolute right-14 bottom-10 z-40">
+      <img src="images/image_3.png" alt="beIN Sports 1 France live match" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-background/80"></div>
+
+      <!-- Mini Player Top Overlay -->
+      <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="px-2 py-0.5 rounded-sm bg-primary text-on-primary text-[14px] leading-snug font-bold shrink-0">LIVE</span>
+          <span class="text-[17px] leading-snug font-semibold text-on-surface truncate">106 beIN Sports 1</span>
+        </div>
+        <button type="button" aria-label="Expand player" class="min-h-[44px] px-5 rounded bg-elevated border border-outline text-[16px] leading-snug font-medium text-on-elevated inline-flex items-center gap-2 hover:border-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-live shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_full</span>
+          <span>Expand</span>
+        </button>
+      </div>
+
+      <!-- Mini Player Bottom Control Bar -->
+      <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-4">
+        <div class="min-w-0 flex flex-col gap-3">
+          <p class="text-[17px] leading-snug font-semibold text-on-surface truncate">PSG vs Real Madrid</p>
+          <p class="text-[16px] leading-snug text-secondary tabular-nums">67 min - 2nd half</p>
+        </div>
+        <div class="flex items-center gap-4 shrink-0">
+          <button type="button" aria-label="Pause" class="min-w-[44px] min-h-[44px] rounded bg-elevated border border-outline flex items-center justify-center text-on-elevated hover:border-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">pause</span>
+          </button>
+          <button type="button" aria-label="Mute" class="min-w-[44px] min-h-[44px] rounded bg-elevated border border-outline flex items-center justify-center text-on-elevated hover:border-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">volume_up</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- 5. BOTTOM STATUS BAR (44px, 40px page margin, >=15px text) -->
+  <footer class="h-11 bg-surface border-t border-outline px-10 flex items-center justify-between gap-6 shrink-0 text-[15px] leading-snug text-secondary select-none">
+    <div class="flex items-center gap-6 min-w-0">
+      <div class="flex items-center gap-2.5 shrink-0">
+        <span class="w-2.5 h-2.5 rounded-full bg-success" aria-hidden="true"></span>
+        <span class="font-medium text-on-surface tabular-nums">Connected - 12.4 Mbps</span>
+      </div>
+      <div class="h-4 w-px bg-outline shrink-0" aria-hidden="true"></div>
+      <span class="truncate">Source: Xtream Main Server</span>
+      <div class="h-4 w-px bg-outline shrink-0" aria-hidden="true"></div>
+      <span class="tabular-nums truncate">EPG updated 12 minutes ago</span>
+    </div>
+    <div class="flex items-center gap-2 shrink-0 tabular-nums">
+      <span>G guide, R record, Enter watch</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const largeTextBtn = document.getElementById('large-text-toggle');
+      if (largeTextBtn) {
+        largeTextBtn.addEventListener('click', function () {
+          const isLarge = document.body.classList.toggle('large-text-mode');
+          largeTextBtn.setAttribute('aria-pressed', String(isLarge));
+        });
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          const searchInput = document.getElementById('global-search');
+          if (searchInput) searchInput.focus();
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

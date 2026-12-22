@@ -1,0 +1,546 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AND-05 Onboarding + Playback States — NUSA TV</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#E50914',
+        'on-primary': '#FFFFFF',
+        'live-cyan': '#22D3EE',
+        'on-live-cyan': '#0B0B0F',
+        'background': '#0B0B0F',
+        'on-background': '#FFFFFF',
+        'surface': '#16161C',
+        'on-surface': '#FFFFFF',
+        'surface-elevated': '#1F1F28',
+        'on-surface-elevated': '#FFFFFF',
+        'on-surface-secondary': '#A1A1AA',
+        'success': '#22C55E',
+        'on-success': '#0B0B0F',
+        'warning': '#F59E0B',
+        'on-warning': '#0B0B0F',
+        'outline': '#303036',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Roboto"', 'sans-serif'],
+        'label': ['"Roboto"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-sm': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background antialiased">
+  <div class="w-full max-w-[1440px] mx-auto min-h-[1024px] bg-background text-on-background p-8 flex flex-col gap-8" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <header class="flex items-center justify-between border-b border-outline pb-4">
+      <div class="flex items-center gap-3">
+        <span class="w-1.5 h-7 rounded-sm bg-primary" aria-hidden="true"></span>
+        <h1 class="font-headline text-headline-lg text-on-background" data-design-text-token="headline-lg">AND-05 Onboarding + Playback States</h1>
+      </div>
+      <span class="font-label text-label-lg text-on-surface-secondary" data-design-text-token="label-lg">6 Android Phone Frames · 412x915 dp</span>
+    </header>
+
+    <!-- 2x3 Grid of 412x915 Phone Frames -->
+    <main class="grid grid-cols-1 lg:grid-cols-3 gap-8 justify-items-center">
+
+      <!-- FRAME 1: Sign in -->
+      <section class="flex flex-col gap-4 w-[412px]">
+        <h2 class="font-body text-[17px] leading-snug font-semibold text-on-background">1. Sign in</h2>
+        <div class="w-[412px] h-[915px] bg-background border border-outline rounded-lg overflow-hidden flex flex-col">
+          <!-- Status bar -->
+          <div class="w-full px-5 pt-2.5 pb-1.5 bg-background flex items-center justify-between shrink-0">
+            <span class="font-label text-label-lg text-on-background tabular-nums" data-design-text-token="label-lg">20:48</span>
+            <div class="flex items-center gap-2 text-on-background">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">signal_cellular_alt</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">wifi</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">battery_full</span>
+            </div>
+          </div>
+
+          <div class="flex-1 px-5 py-6 flex flex-col justify-between">
+            <div class="flex flex-col gap-7">
+              <div class="flex flex-col gap-2.5">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-1.5 h-6 rounded-sm bg-primary" aria-hidden="true"></span>
+                  <span class="font-display text-display-sm text-on-background" data-design-text-token="display-sm">NUSA <span class="text-primary">TV</span></span>
+                </div>
+                <h3 class="font-headline text-headline-lg text-on-background" data-design-text-token="headline-lg">Welcome to NUSA TV</h3>
+              </div>
+
+              <div class="flex flex-col gap-4">
+                <!-- Email -->
+                <div class="flex flex-col gap-2.5">
+                  <label class="font-body text-body-md text-on-surface-secondary" data-design-text-token="body-md">Email</label>
+                  <div class="min-h-[56px] px-5 rounded-md bg-surface border border-outline flex items-center">
+                    <span class="font-body text-[17px] leading-snug text-on-surface">ibu.sari@nusatv.id</span>
+                  </div>
+                </div>
+
+                <!-- Password (dots only + eye icon) -->
+                <div class="flex flex-col gap-2.5">
+                  <label class="font-body text-body-md text-on-surface-secondary" data-design-text-token="body-md">Password</label>
+                  <div class="min-h-[56px] pl-5 pr-1 rounded-md bg-surface border border-outline flex items-center justify-between">
+                    <span class="font-body text-[17px] leading-snug text-on-surface tracking-widest">••••••••••</span>
+                    <button type="button" aria-label="Show password" class="w-[56px] h-[56px] rounded-full text-on-surface-secondary inline-flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[24px]" aria-hidden="true">visibility_off</span>
+                    </button>
+                  </div>
+                </div>
+
+                <button type="button" class="min-h-[56px] w-full px-5 rounded-md bg-primary text-on-primary font-body text-[17px] leading-snug font-semibold mt-1">
+                  <span>Sign in</span>
+                </button>
+              </div>
+
+              <div class="flex flex-col gap-4">
+                <button type="button" class="min-h-[56px] w-full px-5 rounded-md bg-surface border border-outline text-on-surface inline-flex items-center justify-center gap-3 font-body text-[17px] leading-snug font-medium">
+                  <span class="material-symbols-outlined text-[24px]" aria-hidden="true">account_circle</span>
+                  <span>Continue with Google</span>
+                </button>
+
+                <button type="button" class="min-h-[56px] w-full px-5 rounded-md bg-surface border border-outline text-on-surface inline-flex items-center justify-center gap-3 font-body text-[17px] leading-snug font-medium">
+                  <span class="material-symbols-outlined text-[24px]" aria-hidden="true">tv</span>
+                  <span>Sign in with a TV code</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="text-center py-2">
+              <span class="font-body text-body-md text-on-surface-secondary" data-design-text-token="body-md">New here? </span>
+              <span class="font-body text-[17px] leading-snug font-semibold text-on-surface underline">Create an account</span>
+            </div>
+          </div>
+
+          <div class="w-full h-6 bg-background flex items-center justify-center shrink-0" aria-hidden="true">
+            <span class="w-28 h-1 rounded-full bg-on-surface-secondary/60"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- FRAME 2: Add your playlist -->
+      <section class="flex flex-col gap-4 w-[412px]">
+        <h2 class="font-body text-[17px] leading-snug font-semibold text-on-background">2. Add your playlist</h2>
+        <div class="w-[412px] h-[915px] bg-background border border-outline rounded-lg overflow-hidden flex flex-col">
+          <!-- Status bar -->
+          <div class="w-full px-5 pt-2.5 pb-1.5 bg-background flex items-center justify-between shrink-0">
+            <span class="font-label text-label-lg text-on-background tabular-nums" data-design-text-token="label-lg">20:48</span>
+            <div class="flex items-center gap-2 text-on-background">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">signal_cellular_alt</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">wifi</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">battery_full</span>
+            </div>
+          </div>
+
+          <div class="flex-1 px-5 py-5 flex flex-col justify-between">
+            <div class="flex flex-col gap-6">
+              <h3 class="font-headline text-headline-lg text-on-background" data-design-text-token="headline-lg">Add your playlist</h3>
+
+              <!-- Segmented control: M3U URL | Xtream | Upload -->
+              <div class="flex items-center gap-4" role="group" aria-label="Playlist type">
+                <button type="button" class="flex-1 min-h-[56px] px-3 rounded-md bg-surface border border-outline text-on-surface-secondary font-body text-body-md whitespace-nowrap">
+                  <span>M3U</span>
+                </button>
+                <button type="button" aria-pressed="true" class="flex-1 min-h-[56px] px-3 rounded-md bg-primary text-on-primary font-body text-[17px] leading-snug font-semibold whitespace-nowrap">
+                  <span>Xtream</span>
+                </button>
+                <button type="button" class="flex-1 min-h-[56px] px-3 rounded-md bg-surface border border-outline text-on-surface-secondary font-body text-body-md whitespace-nowrap">
+                  <span>Upload</span>
+                </button>
+              </div>
+
+              <!-- Fields 56dp tall -->
+              <div class="flex flex-col gap-4">
+                <div class="flex flex-col gap-2.5">
+                  <label class="font-body text-body-md text-on-surface-secondary" data-design-text-token="body-md">Server URL</label>
+                  <div class="min-h-[56px] px-5 rounded-md bg-surface border border-outline flex items-center">
+                    <span class="font-body text-[17px] leading-snug text-on-surface truncate">http://stream.nusatv.net:8080</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-2.5">
+                  <label class="font-body text-body-md text-on-surface-secondary" data-design-text-token="body-md">Username</label>
+                  <div class="min-h-[56px] px-5 rounded-md bg-surface border border-outline flex items-center">
+                    <span class="font-body text-[17px] leading-snug text-on-surface">keluarga_sari</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-2.5">
+                  <label class="font-body text-body-md text-on-surface-secondary" data-design-text-token="body-md">Password</label>
+                  <div class="min-h-[56px] px-5 rounded-md bg-surface border border-outline flex items-center">
+                    <span class="font-body text-[17px] leading-snug text-on-surface tracking-widest">••••••••</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Checkbox -->
+              <div class="min-h-[56px] flex items-center gap-3">
+                <span class="w-7 h-7 rounded-sm bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+                </span>
+                <span class="font-body text-[17px] leading-snug text-on-surface">Remember this playlist</span>
+              </div>
+
+              <!-- Progress line -->
+              <div class="p-4 rounded-md bg-surface border border-outline flex flex-col gap-2.5">
+                <span class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">Checking 1,284 channels... 62%</span>
+                <div class="w-full h-2 rounded-full bg-surface-elevated overflow-hidden">
+                  <div class="h-full w-[62%] bg-primary rounded-full"></div>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="min-h-[56px] w-full px-5 rounded-md bg-primary text-on-primary font-body text-[17px] leading-snug font-semibold">
+              <span>Continue</span>
+            </button>
+          </div>
+
+          <div class="w-full h-6 bg-background flex items-center justify-center shrink-0" aria-hidden="true">
+            <span class="w-28 h-1 rounded-full bg-on-surface-secondary/60"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- FRAME 3: Who is watching -->
+      <section class="flex flex-col gap-4 w-[412px]">
+        <h2 class="font-body text-[17px] leading-snug font-semibold text-on-background">3. Who is watching</h2>
+        <div class="w-[412px] h-[915px] bg-background border border-outline rounded-lg overflow-hidden flex flex-col">
+          <!-- Status bar -->
+          <div class="w-full px-5 pt-2.5 pb-1.5 bg-background flex items-center justify-between shrink-0">
+            <span class="font-label text-label-lg text-on-background tabular-nums" data-design-text-token="label-lg">20:48</span>
+            <div class="flex items-center gap-2 text-on-background">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">signal_cellular_alt</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">wifi</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">battery_full</span>
+            </div>
+          </div>
+
+          <div class="flex-1 px-5 py-5 flex flex-col gap-6 justify-between">
+            <h3 class="font-headline text-headline-lg text-on-background text-center" data-design-text-token="headline-lg">Who is watching?</h3>
+
+            <!-- 2x2 Grid of Profile Tiles -->
+            <div class="grid grid-cols-2 gap-4">
+              <!-- Bapak -->
+              <div class="h-[136px] rounded-md bg-surface border border-outline p-3.5 flex flex-col items-center justify-center gap-2.5">
+                <span class="w-14 h-14 rounded-full bg-surface-elevated border border-outline text-on-surface inline-flex items-center justify-center font-headline text-headline-md" data-design-text-token="headline-md">B</span>
+                <span class="font-body text-[17px] leading-snug font-semibold text-on-surface">Bapak</span>
+              </div>
+
+              <!-- Ibu -->
+              <div class="h-[136px] rounded-md bg-surface border-2 border-primary p-3.5 flex flex-col items-center justify-center gap-2.5">
+                <img src="images/image_1.png" alt="Ibu" class="w-14 h-14 rounded-full object-cover border border-outline">
+                <span class="font-body text-[17px] leading-snug font-semibold text-on-surface">Ibu</span>
+              </div>
+
+              <!-- Dika -->
+              <div class="h-[136px] rounded-md bg-surface border border-outline p-3.5 flex flex-col items-center justify-center gap-2.5">
+                <span class="w-14 h-14 rounded-full bg-live-cyan text-on-live-cyan inline-flex items-center justify-center font-headline text-headline-md" data-design-text-token="headline-md">D</span>
+                <span class="font-body text-[17px] leading-snug font-semibold text-on-surface">Dika</span>
+              </div>
+
+              <!-- Kids -->
+              <div class="h-[136px] rounded-md bg-surface border border-outline p-3.5 flex flex-col items-center justify-center gap-2.5">
+                <span class="w-14 h-14 rounded-full bg-success text-on-success inline-flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[28px]" aria-hidden="true">shield</span>
+                </span>
+                <span class="font-body text-[17px] leading-snug font-semibold text-on-surface">Kids</span>
+              </div>
+            </div>
+
+            <!-- Dashed + Add profile tile -->
+            <button type="button" class="min-h-[56px] w-full px-5 rounded-md border-2 border-dashed border-outline bg-surface text-on-surface inline-flex items-center justify-center gap-3 font-body text-[17px] leading-snug font-semibold">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">add</span>
+              <span>Add profile</span>
+            </button>
+
+            <!-- Text size + High contrast mode -->
+            <div class="p-4 rounded-md bg-surface border border-outline flex flex-col gap-4">
+              <div class="flex flex-col gap-2.5">
+                <span class="font-body text-[17px] leading-snug font-semibold text-on-surface">Text size</span>
+                <div class="flex flex-wrap items-center gap-3">
+                  <button type="button" class="min-h-[56px] px-4 rounded-md bg-background border border-outline text-on-surface-secondary font-body text-body-md">
+                    <span>Normal</span>
+                  </button>
+                  <button type="button" aria-pressed="true" class="min-h-[56px] px-4 rounded-md bg-primary text-on-primary font-body text-[17px] leading-snug font-semibold">
+                    <span>Large</span>
+                  </button>
+                  <button type="button" class="min-h-[56px] px-4 rounded-md bg-background border border-outline text-on-surface-secondary font-body text-body-md">
+                    <span>Extra large</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="min-h-[56px] flex items-center justify-between gap-4">
+                <span class="font-body text-[17px] leading-snug font-semibold text-on-surface">High contrast mode</span>
+                <div class="w-14 h-8 p-1 rounded-full bg-primary flex items-center justify-end shrink-0">
+                  <span class="w-6 h-6 rounded-full bg-on-primary"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="w-full h-6 bg-background flex items-center justify-center shrink-0" aria-hidden="true">
+            <span class="w-28 h-1 rounded-full bg-on-surface-secondary/60"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- FRAME 4: Buffering and weak signal -->
+      <section class="flex flex-col gap-4 w-[412px]">
+        <h2 class="font-body text-[17px] leading-snug font-semibold text-on-background">4. Buffering and weak signal</h2>
+        <div class="w-[412px] h-[915px] bg-background border border-outline rounded-lg overflow-hidden flex flex-col">
+          <!-- Status bar -->
+          <div class="w-full px-5 pt-2.5 pb-1.5 bg-background flex items-center justify-between shrink-0">
+            <span class="font-label text-label-lg text-on-background tabular-nums" data-design-text-token="label-lg">20:48</span>
+            <div class="flex items-center gap-2 text-on-background">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">signal_cellular_alt</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">wifi</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">battery_full</span>
+            </div>
+          </div>
+
+          <!-- Inline 16:9 Player with 64% Progress Ring -->
+          <div class="relative w-full h-[232px] bg-scrim overflow-hidden shrink-0">
+            <img src="images/image_2.png" alt="Buffering stream" class="w-full h-full object-cover opacity-35">
+            <div class="absolute inset-0 flex flex-col items-center justify-center gap-3">
+              <div class="relative w-20 h-20 flex items-center justify-center">
+                <svg class="w-20 h-20 -rotate-90" viewBox="0 0 64 64" aria-hidden="true">
+                  <circle cx="32" cy="32" r="26" fill="none" stroke="#303036" stroke-width="5"></circle>
+                  <circle cx="32" cy="32" r="26" fill="none" stroke="#E50914" stroke-width="5" stroke-dasharray="163.36" stroke-dashoffset="58.8" stroke-linecap="round"></circle>
+                </svg>
+                <span class="absolute font-label text-label-lg text-on-background tabular-nums" data-design-text-token="label-lg">64%</span>
+              </div>
+              <span class="font-body text-[17px] leading-snug font-semibold text-on-background tabular-nums">Buffering 64%</span>
+            </div>
+          </div>
+
+          <div class="flex-1 px-5 py-6 flex flex-col gap-7">
+            <div class="p-5 rounded-md bg-surface border border-outline flex flex-col gap-4">
+              <p class="font-body text-body-md text-on-surface-secondary tabular-nums" data-design-text-token="body-md">Mobile data 2.1 Mbps, lowering to 720p</p>
+              <button type="button" class="min-h-[56px] w-full px-5 rounded-md bg-surface-elevated border border-outline text-on-surface font-body text-[17px] leading-snug font-semibold">
+                <span>Watch in lower quality</span>
+              </button>
+            </div>
+
+            <!-- Amber Banner -->
+            <div class="p-5 rounded-md bg-surface border border-warning flex flex-col gap-4">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="material-symbols-outlined text-[24px] text-warning shrink-0" aria-hidden="true">warning</span>
+                <span class="font-body text-[17px] leading-snug font-semibold text-on-surface">Your internet is slow</span>
+              </div>
+              <button type="button" class="min-h-[56px] w-full px-5 rounded-md bg-surface-elevated border border-warning text-warning font-body text-[17px] leading-snug font-semibold">
+                <span>Run speed test</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="w-full h-6 bg-background flex items-center justify-center shrink-0" aria-hidden="true">
+            <span class="w-28 h-1 rounded-full bg-on-surface-secondary/60"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- FRAME 5: Scrambled and geo blocked -->
+      <section class="flex flex-col gap-4 w-[412px]">
+        <h2 class="font-body text-[17px] leading-snug font-semibold text-on-background">5. Scrambled and geo blocked</h2>
+        <div class="w-[412px] h-[915px] bg-background border border-outline rounded-lg overflow-hidden flex flex-col">
+          <!-- Status bar -->
+          <div class="w-full px-5 pt-2.5 pb-1.5 bg-background flex items-center justify-between shrink-0">
+            <span class="font-label text-label-lg text-on-background tabular-nums" data-design-text-token="label-lg">20:48</span>
+            <div class="flex items-center gap-2 text-on-background">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">signal_cellular_alt</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">wifi</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">battery_full</span>
+            </div>
+          </div>
+
+          <!-- Inline 16:9 Player: Scrambled -->
+          <div class="w-full h-[232px] bg-surface border-b border-outline px-5 flex flex-col items-center justify-center text-center gap-2.5 shrink-0">
+            <span class="w-12 h-12 rounded-full bg-surface-elevated border border-outline text-on-surface inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[26px]" aria-hidden="true">lock</span>
+            </span>
+            <h3 class="font-body text-[17px] leading-snug font-semibold text-on-surface">This channel is scrambled</h3>
+            <p class="font-body text-body-md text-on-surface-secondary" data-design-text-token="body-md">The broadcaster encrypts this stream</p>
+          </div>
+
+          <div class="flex-1 px-5 py-6 flex flex-col gap-7">
+            <div class="flex flex-col gap-4">
+              <button type="button" class="min-h-[56px] w-full px-5 rounded-md bg-primary text-on-primary font-body text-[17px] leading-snug font-semibold">
+                <span>Try another source</span>
+              </button>
+              <button type="button" class="min-h-[56px] w-full px-5 rounded-md bg-surface border border-outline text-on-surface-secondary font-body text-[17px] leading-snug font-medium">
+                <span>Report channel</span>
+              </button>
+            </div>
+
+            <!-- Second Card: Geo blocked -->
+            <div class="p-5 rounded-md bg-surface border border-outline flex flex-col items-center text-center gap-4">
+              <div class="relative w-14 h-14 rounded-full bg-surface-elevated border border-outline inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[28px] text-on-surface" aria-hidden="true">public</span>
+                <span class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-primary text-on-primary inline-flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+                </span>
+              </div>
+
+              <div class="flex flex-col gap-2.5">
+                <h3 class="font-body text-[17px] leading-snug font-semibold text-on-surface">Not available in your region</h3>
+                <p class="font-body text-body-md text-on-surface-secondary" data-design-text-token="body-md">Limited to United Kingdom</p>
+              </div>
+
+              <button type="button" class="min-h-[56px] w-full px-5 rounded-md bg-surface-elevated border border-outline text-on-surface font-body text-[17px] leading-snug font-semibold">
+                <span>Find a similar channel</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="w-full h-6 bg-background flex items-center justify-center shrink-0" aria-hidden="true">
+            <span class="w-28 h-1 rounded-full bg-on-surface-secondary/60"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- FRAME 6: Source failover and expired playlist -->
+      <section class="flex flex-col gap-4 w-[412px]">
+        <h2 class="font-body text-[17px] leading-snug font-semibold text-on-background">6. Source failover and expired playlist</h2>
+        <div class="w-[412px] h-[915px] bg-background border border-outline rounded-lg overflow-hidden flex flex-col">
+          <!-- Status bar -->
+          <div class="w-full px-5 pt-2.5 pb-1.5 bg-background flex items-center justify-between shrink-0">
+            <span class="font-label text-label-lg text-on-background tabular-nums" data-design-text-token="label-lg">20:48</span>
+            <div class="flex items-center gap-2 text-on-background">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">signal_cellular_alt</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">wifi</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">battery_full</span>
+            </div>
+          </div>
+
+          <div class="flex-1 px-5 py-6 flex flex-col gap-7 justify-center">
+            <!-- Card 1: Source Failover -->
+            <div class="p-5 rounded-md bg-surface border border-outline flex flex-col gap-4">
+              <h3 class="font-body text-[17px] leading-snug font-semibold text-on-surface">Switching to Source 2</h3>
+
+              <div class="flex flex-col divide-y divide-outline border border-outline rounded-md overflow-hidden">
+                <div class="min-h-[80px] px-4 py-3 bg-background flex items-center justify-between gap-3">
+                  <div class="flex flex-col gap-2.5">
+                    <span class="font-body text-[17px] leading-snug font-semibold text-on-surface">Source 1 (Main)</span>
+                    <span class="font-body text-body-md text-on-surface-secondary" data-design-text-token="body-md">Offline</span>
+                  </div>
+                  <span class="material-symbols-outlined text-[24px] text-primary shrink-0" aria-hidden="true">error</span>
+                </div>
+
+                <div class="min-h-[80px] px-4 py-3 bg-surface-elevated flex items-center justify-between gap-3">
+                  <div class="flex flex-col gap-2.5">
+                    <span class="font-body text-[17px] leading-snug font-semibold text-on-surface">Source 2 (Backup)</span>
+                    <span class="font-body text-body-md text-warning" data-design-text-token="body-md">Connecting...</span>
+                  </div>
+                  <svg class="w-6 h-6 text-warning animate-spin shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="3" stroke-opacity="0.3"></circle>
+                    <path d="M12 3a9 9 0 0 1 9 9" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
+                  </svg>
+                </div>
+              </div>
+
+              <span class="font-body text-body-md text-on-surface-secondary tabular-nums" data-design-text-token="body-md">Retrying in 3 seconds</span>
+
+              <button type="button" class="min-h-[56px] w-full px-5 rounded-md bg-surface-elevated border border-outline text-on-surface font-body text-[17px] leading-snug font-semibold">
+                <span>Switch manually</span>
+              </button>
+            </div>
+
+            <!-- Card 2: Expired Playlist -->
+            <div class="p-5 rounded-md bg-surface border border-outline flex flex-col gap-4">
+              <div class="flex flex-col gap-2.5">
+                <div class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-[26px] text-primary" aria-hidden="true">error</span>
+                  <h3 class="font-body text-[17px] leading-snug font-semibold text-on-surface">Your playlist has expired</h3>
+                </div>
+                <p class="font-body text-body-md text-on-surface-secondary" data-design-text-token="body-md">Renew it or add a new playlist</p>
+              </div>
+
+              <div class="flex flex-col gap-4">
+                <button type="button" class="min-h-[56px] w-full px-5 rounded-md bg-primary text-on-primary font-body text-[17px] leading-snug font-semibold">
+                  <span>Open playlist settings</span>
+                </button>
+                <button type="button" class="min-h-[56px] w-full px-5 rounded-md text-on-surface-secondary font-body text-[17px] leading-snug font-medium hover:text-on-surface">
+                  <span>Remind me later</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="w-full h-6 bg-background flex items-center justify-center shrink-0" aria-hidden="true">
+            <span class="w-28 h-1 rounded-full bg-on-surface-secondary/60"></span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+
+</body></html>

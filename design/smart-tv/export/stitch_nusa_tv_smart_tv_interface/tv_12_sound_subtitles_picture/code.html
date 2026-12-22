@@ -1,0 +1,276 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1920, initial-scale=1.0">
+  <title>NUSA TV — TV-12 Sound, Subtitles &amp; Picture</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0B0B0F',
+        'surface': '#16161C',
+        'surface-elevated': '#1F1F28',
+        'primary': '#E50914',
+        'on-primary': '#FFFFFF',
+        'secondary': '#22D3EE',
+        'on-secondary': '#0B0B0F',
+        'on-surface': '#FFFFFF',
+        'on-surface-secondary': '#A1A1AA',
+        'success': '#22C55E',
+        'on-success': '#0B0B0F',
+        'warning': '#F59E0B',
+        'on-warning': '#0B0B0F',
+        'outline': '#303036',
+        'focus-ring': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '8px',
+        'sm': '16px',
+        'md': '24px',
+        'lg': '32px',
+        'xl': '48px',
+        '2xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '72px', letterSpacing: '-1.0px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['22px', { lineHeight: '28px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-md': ['20px', { lineHeight: '26px', letterSpacing: '0.25px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'focus-scale': '150ms',
+        'sidebar-expand': '200ms',
+      },
+      transitionDelay: {
+        'focus-scale': '0ms',
+        'sidebar-expand': '0ms',
+      },
+      transitionTimingFunction: {
+        'focus-scale': 'ease-out',
+        'sidebar-expand': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .tv-focus-ring {
+      transform: scale(1.08);
+      border-color: #FFFFFF !important;
+      box-shadow: 0 12px 36px rgba(229, 9, 20, 0.45), 0 8px 24px rgba(0, 0, 0, 0.85);
+      z-index: 20;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary w-[1920px] h-[1080px] overflow-hidden">
+  <div class="relative w-[1920px] h-[1080px] bg-background overflow-hidden">
+
+    <!-- Full-Screen Live Match Background (dimmed) -->
+    <img src="images/image_1.png" alt="Live UEFA Champions League match on beIN Sports 1" class="absolute inset-0 w-full h-full object-cover opacity-45">
+    <div class="absolute inset-0 bg-gradient-to-r from-background/50 via-background/80 to-background/95" aria-hidden="true"></div>
+
+    <!-- Safe-Area Stage (96px L/R, 72px T/B) -->
+    <div class="relative z-10 w-[1920px] h-[1080px] px-[96px] py-[72px] flex items-stretch justify-end overflow-hidden">
+
+      <!-- Right Two-Thirds Settings Panel (1360px wide x 936px tall) -->
+      <section aria-label="Sound, Subtitles and Picture Settings" class="w-[1360px] h-full bg-surface border border-outline rounded-3xl p-[36px] flex flex-col justify-between">
+
+        <!-- Three Columns -->
+        <div class="grid grid-cols-3 gap-[32px] flex-1 min-h-0">
+
+          <!-- COLUMN 1: Sound -->
+          <div class="flex flex-col gap-[20px] min-w-0">
+            <h1 class="font-headline text-[40px] leading-tight font-bold text-on-surface">
+              Sound
+            </h1>
+
+            <!-- 4 Radio Rows (each 88px tall) -->
+            <div class="flex flex-col gap-[12px]" role="radiogroup" aria-label="Audio Track">
+              <button type="button" role="radio" aria-checked="false" class="h-[88px] w-full rounded-2xl bg-surface-elevated border-2 border-outline px-[20px] flex items-center justify-between gap-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+                <span class="font-body text-[26px] leading-snug font-medium text-on-surface truncate">English - original</span>
+                <span class="w-[28px] h-[28px] rounded-full border-2 border-on-surface-secondary shrink-0" aria-hidden="true"></span>
+              </button>
+
+              <button type="button" role="radio" aria-checked="true" class="h-[88px] w-full rounded-2xl bg-surface-elevated border-2 border-primary px-[20px] flex items-center justify-between gap-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+                <span class="font-body text-[26px] leading-snug font-bold text-on-surface truncate">Indonesian</span>
+                <span class="w-[28px] h-[28px] rounded-full border-2 border-primary flex items-center justify-center shrink-0" aria-hidden="true">
+                  <span class="w-[16px] h-[16px] rounded-full bg-primary"></span>
+                </span>
+              </button>
+
+              <button type="button" role="radio" aria-checked="false" class="h-[88px] w-full rounded-2xl bg-surface-elevated border-2 border-outline px-[20px] flex items-center justify-between gap-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+                <span class="font-body text-[26px] leading-snug font-medium text-on-surface truncate">French</span>
+                <span class="w-[28px] h-[28px] rounded-full border-2 border-on-surface-secondary shrink-0" aria-hidden="true"></span>
+              </button>
+
+              <button type="button" role="radio" aria-checked="false" class="h-[88px] w-full rounded-2xl bg-surface-elevated border-2 border-outline px-[20px] flex items-center justify-between gap-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+                <span class="font-body text-[26px] leading-snug font-medium text-on-surface truncate">Audio description</span>
+                <span class="w-[28px] h-[28px] rounded-full border-2 border-on-surface-secondary shrink-0" aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <!-- Volume Row with Thick Slider -->
+            <div class="h-[104px] w-full rounded-2xl bg-surface-elevated border-2 border-outline px-[20px] py-4 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-[28px] text-on-surface" aria-hidden="true">volume_up</span>
+                  <span class="font-body text-[26px] leading-snug font-semibold text-on-surface">Volume</span>
+                </div>
+                <span class="font-display text-[26px] leading-none font-bold text-on-surface tabular-nums">75%</span>
+              </div>
+              <div class="relative w-full h-[16px] rounded-full bg-background flex items-center">
+                <div class="h-full w-[75%] rounded-full bg-primary"></div>
+                <div class="w-[28px] h-[28px] rounded-full bg-on-surface border-4 border-primary -ml-3 shrink-0" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- COLUMN 2: Subtitles -->
+          <div class="flex flex-col gap-[20px] min-w-0">
+            <h2 class="font-headline text-[40px] leading-tight font-bold text-on-surface">
+              Subtitles
+            </h2>
+
+            <!-- 3 Radio Rows (each 88px tall) -->
+            <div class="flex flex-col gap-[12px]" role="radiogroup" aria-label="Subtitle Language">
+              <button type="button" role="radio" aria-checked="false" class="h-[88px] w-full rounded-2xl bg-surface-elevated border-2 border-outline px-[20px] flex items-center justify-between gap-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+                <span class="font-body text-[26px] leading-snug font-medium text-on-surface truncate">Off</span>
+                <span class="w-[28px] h-[28px] rounded-full border-2 border-on-surface-secondary shrink-0" aria-hidden="true"></span>
+              </button>
+
+              <button type="button" role="radio" aria-checked="false" class="h-[88px] w-full rounded-2xl bg-surface-elevated border-2 border-outline px-[20px] flex items-center justify-between gap-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+                <span class="font-body text-[26px] leading-snug font-medium text-on-surface truncate">Indonesian</span>
+                <span class="w-[28px] h-[28px] rounded-full border-2 border-on-surface-secondary shrink-0" aria-hidden="true"></span>
+              </button>
+
+              <button type="button" role="radio" aria-checked="true" class="h-[88px] w-full rounded-2xl bg-surface-elevated border-2 border-primary px-[20px] flex items-center justify-between gap-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+                <span class="font-body text-[26px] leading-snug font-bold text-on-surface truncate">English</span>
+                <span class="w-[28px] h-[28px] rounded-full border-2 border-primary flex items-center justify-center shrink-0" aria-hidden="true">
+                  <span class="w-[16px] h-[16px] rounded-full bg-primary"></span>
+                </span>
+              </button>
+            </div>
+
+            <!-- Subtitle Size Group -->
+            <div class="flex flex-col gap-[12px]">
+              <p class="font-label text-[26px] leading-snug font-bold text-on-surface">
+                Subtitle size
+              </p>
+              <div class="flex flex-wrap items-center gap-[24px]">
+                <button type="button" class="h-[72px] px-[36px] rounded-full bg-surface-elevated text-on-surface border-2 border-outline font-label text-[26px] leading-snug font-bold whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+                  Normal
+                </button>
+                <button type="button" aria-pressed="true" class="h-[72px] px-[36px] rounded-full bg-primary text-on-primary border-2 border-primary font-label text-[26px] leading-snug font-bold whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+                  Large
+                </button>
+                <button type="button" class="h-[72px] px-[36px] rounded-full bg-surface-elevated text-on-surface border-2 border-outline font-label text-[26px] leading-snug font-bold whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+                  Extra large
+                </button>
+              </div>
+            </div>
+
+            <!-- Sample Subtitle Box -->
+            <div class="rounded-2xl bg-background border border-outline px-[20px] py-4 flex items-center justify-center text-center">
+              <p class="font-body text-[28px] leading-snug font-bold text-on-surface">
+                The second half has just started.
+              </p>
+            </div>
+          </div>
+
+          <!-- COLUMN 3: Picture -->
+          <div class="flex flex-col gap-[20px] min-w-0">
+            <h2 class="font-headline text-[40px] leading-tight font-bold text-on-surface">
+              Picture
+            </h2>
+
+            <!-- 4 Radio Rows (each 88px tall) -->
+            <div class="flex flex-col gap-[12px]" role="radiogroup" aria-label="Picture Quality">
+              <button type="button" role="radio" aria-checked="true" class="h-[88px] w-full rounded-2xl bg-surface-elevated border-2 border-primary px-[20px] flex items-center justify-between gap-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+                <span class="font-body text-[26px] leading-snug font-bold text-on-surface truncate">Automatic - up to 4K</span>
+                <span class="w-[28px] h-[28px] rounded-full border-2 border-primary flex items-center justify-center shrink-0" aria-hidden="true">
+                  <span class="w-[16px] h-[16px] rounded-full bg-primary"></span>
+                </span>
+              </button>
+
+              <button type="button" role="radio" aria-checked="false" class="h-[88px] w-full rounded-2xl bg-surface-elevated border-2 border-outline px-[20px] flex items-center justify-between gap-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+                <span class="font-body text-[26px] leading-snug font-medium text-on-surface truncate">1080p</span>
+                <span class="w-[28px] h-[28px] rounded-full border-2 border-on-surface-secondary shrink-0" aria-hidden="true"></span>
+              </button>
+
+              <button type="button" role="radio" aria-checked="false" class="h-[88px] w-full rounded-2xl bg-surface-elevated border-2 border-outline px-[20px] flex items-center justify-between gap-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+                <span class="font-body text-[26px] leading-snug font-medium text-on-surface truncate">720p</span>
+                <span class="w-[28px] h-[28px] rounded-full border-2 border-on-surface-secondary shrink-0" aria-hidden="true"></span>
+              </button>
+
+              <button type="button" role="radio" aria-checked="false" class="h-[88px] w-full rounded-2xl bg-surface-elevated border-2 border-outline px-[20px] flex items-center justify-between gap-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+                <span class="font-body text-[26px] leading-snug font-medium text-on-surface truncate">Data saver 480p</span>
+                <span class="w-[28px] h-[28px] rounded-full border-2 border-on-surface-secondary shrink-0" aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <!-- Status Block -->
+            <div class="rounded-2xl bg-surface-elevated border border-outline px-[20px] py-4 flex items-start gap-3">
+              <span class="w-[16px] h-[16px] rounded-full bg-success mt-2 shrink-0" aria-hidden="true"></span>
+              <p class="font-body text-[24px] leading-snug text-on-surface-secondary tabular-nums">
+                Now playing 4K HDR, 12.4 Mbps, stable
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Bottom Action Buttons (Save in red + Close) -->
+        <footer class="pt-[24px] border-t border-outline flex items-center justify-end gap-[24px] shrink-0">
+          <button type="button" class="h-[72px] px-[36px] rounded-full bg-surface-elevated text-on-surface border-2 border-outline font-label text-[26px] leading-snug font-bold whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+            Close
+          </button>
+          <button type="button" class="tv-focus-ring h-[72px] px-[36px] rounded-full bg-primary text-on-primary border-4 border-focus-ring font-label text-[26px] leading-snug font-bold whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+            Save
+          </button>
+        </footer>
+
+      </section>
+
+    </div>
+  </div>
+
+
+</body></html>

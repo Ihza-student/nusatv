@@ -1,0 +1,489 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AND-04 Settings, Playlist &amp; Parental Control — NUSA TV</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#E50914',
+        'on-primary': '#FFFFFF',
+        'live-cyan': '#22D3EE',
+        'on-live-cyan': '#0B0B0F',
+        'background': '#0B0B0F',
+        'on-background': '#FFFFFF',
+        'surface': '#16161C',
+        'on-surface': '#FFFFFF',
+        'surface-elevated': '#1F1F28',
+        'on-surface-elevated': '#FFFFFF',
+        'on-surface-secondary': '#A1A1AA',
+        'success': '#22C55E',
+        'on-success': '#0B0B0F',
+        'warning': '#F59E0B',
+        'on-warning': '#0B0B0F',
+        'outline': '#303036',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Roboto"', 'sans-serif'],
+        'label': ['"Roboto"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-sm': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background antialiased">
+  <div class="w-full max-w-[412px] mx-auto min-h-[884px] bg-background text-on-background flex flex-col relative border-x border-outline" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Android Status Bar -->
+    <div class="w-full px-5 pt-2.5 pb-1.5 bg-background flex items-center justify-between" aria-label="Android status bar">
+      <span class="font-label text-label-lg text-on-background tabular-nums" data-design-text-token="label-lg">20:48</span>
+      <div class="flex items-center gap-2 text-on-background">
+        <span class="material-symbols-outlined text-[18px]" aria-label="Mobile signal">signal_cellular_alt</span>
+        <span class="material-symbols-outlined text-[18px]" aria-label="Wi-Fi connected">wifi</span>
+        <span class="material-symbols-outlined text-[18px]" aria-label="Battery full">battery_full</span>
+      </div>
+    </div>
+
+    <!-- Top App Bar (72dp) -->
+    <header class="w-full min-h-[72px] px-5 bg-background flex items-center gap-3 sticky top-0 z-30 border-b border-outline">
+      <button type="button" aria-label="Back" class="-ml-2 w-[56px] h-[56px] rounded-full text-on-background inline-flex items-center justify-center shrink-0 hover:bg-surface-elevated">
+        <span class="material-symbols-outlined text-[26px]" aria-hidden="true">arrow_back</span>
+      </button>
+      <h1 class="font-headline text-headline-lg text-on-background" data-design-text-token="headline-lg">Settings</h1>
+    </header>
+
+    <!-- Main Scrollable Content (28dp vertical gap between sections) -->
+    <main class="flex-1 flex flex-col gap-7 py-6 pb-10">
+
+      <!-- SECTION: Account -->
+      <section aria-label="Account" class="flex flex-col gap-4">
+        <div class="px-5">
+          <h2 class="font-headline text-headline-lg text-on-background" data-design-text-token="headline-lg">Account</h2>
+        </div>
+
+        <div class="bg-surface border-y border-outline divide-y divide-outline flex flex-col">
+          <!-- Row 1: Ibu -->
+          <button type="button" class="min-h-[88px] w-full px-5 py-4 flex items-center gap-4 text-left hover:bg-surface-elevated">
+            <img src="images/image_1.png" alt="Ibu profile avatar" class="w-12 h-12 rounded-full object-cover border border-outline shrink-0">
+            <div class="flex-1 min-w-0 flex flex-col gap-2.5">
+              <span class="font-body text-[17px] leading-snug font-semibold text-on-surface">Ibu</span>
+              <span class="font-body text-body-md text-on-surface-secondary" data-design-text-token="body-md">Signed in as the family account</span>
+            </div>
+            <span class="material-symbols-outlined text-[26px] text-on-surface-secondary shrink-0" aria-hidden="true">chevron_right</span>
+          </button>
+
+          <!-- Row 2: Switch profile -->
+          <button type="button" class="min-h-[88px] w-full px-5 py-4 flex items-center gap-4 text-left hover:bg-surface-elevated">
+            <span class="w-12 h-12 rounded-full bg-surface-elevated border border-outline text-on-surface inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">group</span>
+            </span>
+            <div class="flex-1 min-w-0 flex flex-col gap-2.5">
+              <span class="font-body text-[17px] leading-snug font-semibold text-on-surface">Switch profile</span>
+              <span class="font-body text-body-md text-on-surface-secondary" data-design-text-token="body-md">4 family profiles</span>
+            </div>
+            <div class="flex items-center -space-x-2 shrink-0" aria-label="4 family profiles">
+              <img src="images/image_1.png" alt="Ibu" class="w-9 h-9 rounded-full object-cover border-2 border-surface">
+              <span class="w-9 h-9 rounded-full bg-primary text-on-primary border-2 border-surface inline-flex items-center justify-center font-label text-label-lg" data-design-text-token="label-lg">A</span>
+              <span class="w-9 h-9 rounded-full bg-live-cyan text-on-live-cyan border-2 border-surface inline-flex items-center justify-center font-label text-label-lg" data-design-text-token="label-lg">S</span>
+              <span class="w-9 h-9 rounded-full bg-success text-on-success border-2 border-surface inline-flex items-center justify-center font-label text-label-lg" data-design-text-token="label-lg">B</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- SECTION: Playlist & sources -->
+      <section aria-label="Playlist and sources" class="flex flex-col gap-4">
+        <div class="px-5">
+          <h2 class="font-headline text-headline-lg text-on-background" data-design-text-token="headline-lg">Playlist &amp; sources</h2>
+        </div>
+
+        <div class="bg-surface border-y border-outline divide-y divide-outline flex flex-col">
+          <!-- Main Server (Xtream) -->
+          <button type="button" class="min-h-[88px] w-full px-5 py-4 flex items-center gap-4 text-left hover:bg-surface-elevated">
+            <span class="w-12 h-12 rounded-full bg-surface-elevated border border-outline text-on-surface inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">dns</span>
+            </span>
+            <div class="flex-1 min-w-0 flex flex-col gap-2.5">
+              <div class="flex items-center gap-2.5">
+                <span class="w-3 h-3 rounded-full bg-success shrink-0" aria-label="Online"></span>
+                <span class="font-body text-[17px] leading-snug font-semibold text-on-surface truncate">Main Server (Xtream)</span>
+              </div>
+              <span class="font-body text-body-md text-on-surface-secondary tabular-nums" data-design-text-token="body-md">1,284 channels - synced 4m ago</span>
+            </div>
+            <span class="material-symbols-outlined text-[26px] text-on-surface-secondary shrink-0" aria-hidden="true">chevron_right</span>
+          </button>
+
+          <!-- Sport Pack -->
+          <div class="min-h-[88px] w-full px-5 py-4 flex items-center gap-4">
+            <span class="w-12 h-12 rounded-full bg-surface-elevated border border-outline text-on-surface inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">sports_soccer</span>
+            </span>
+            <div class="flex-1 min-w-0 flex flex-col gap-2.5">
+              <div class="flex items-center gap-2.5">
+                <span class="w-3 h-3 rounded-full bg-primary shrink-0" aria-label="Expired"></span>
+                <span class="font-body text-[17px] leading-snug font-semibold text-on-surface truncate">Sport Pack</span>
+              </div>
+              <span class="font-body text-body-md text-on-surface-secondary" data-design-text-token="body-md">Expired, renew to watch</span>
+            </div>
+            <button type="button" class="min-h-[56px] px-5 rounded-md bg-primary text-on-primary font-body text-[17px] leading-snug font-semibold shrink-0 hover:opacity-90">
+              <span>Renew</span>
+            </button>
+          </div>
+
+          <!-- Auto-switch source toggle -->
+          <div class="min-h-[88px] w-full px-5 py-4 flex items-center gap-4">
+            <span class="w-12 h-12 rounded-full bg-surface-elevated border border-outline text-on-surface inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">autorenew</span>
+            </span>
+            <div class="flex-1 min-w-0 flex flex-col gap-2.5">
+              <span class="font-body text-[17px] leading-snug font-semibold text-on-surface">Auto-switch source on fail</span>
+              <span class="font-body text-body-md text-on-surface-secondary" data-design-text-token="body-md">Tries the next source for you</span>
+            </div>
+            <button type="button" role="switch" aria-checked="true" aria-label="Auto-switch source on fail" class="settings-switch w-14 h-8 p-1 rounded-full bg-primary flex items-center justify-end shrink-0 transition-colors duration-state-change">
+              <span class="w-6 h-6 rounded-full bg-on-primary"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Add playlist button (56dp tall, 20dp horizontal padding) -->
+        <div class="px-5">
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="min-h-[56px] w-full px-5 rounded-md bg-surface border border-outline text-on-surface inline-flex items-center justify-center gap-3 hover:bg-surface-elevated">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">add</span>
+            <span class="font-body text-[17px] leading-snug font-semibold">Add playlist</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- SECTION: Playback -->
+      <section aria-label="Playback" class="flex flex-col gap-4">
+        <div class="px-5">
+          <h2 class="font-headline text-headline-lg text-on-background" data-design-text-token="headline-lg">Playback</h2>
+        </div>
+
+        <div class="bg-surface border-y border-outline divide-y divide-outline flex flex-col">
+          <!-- Video quality -->
+          <button type="button" class="min-h-[88px] w-full px-5 py-4 flex items-center gap-4 text-left hover:bg-surface-elevated">
+            <span class="w-12 h-12 rounded-full bg-surface-elevated border border-outline text-on-surface inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">hd</span>
+            </span>
+            <div class="flex-1 min-w-0 flex flex-col gap-2.5">
+              <span class="font-body text-[17px] leading-snug font-semibold text-on-surface">Video quality</span>
+              <span class="font-body text-body-md text-on-surface-secondary" data-design-text-token="body-md">Auto (up to 1080p)</span>
+            </div>
+            <span class="material-symbols-outlined text-[26px] text-on-surface-secondary shrink-0" aria-hidden="true">chevron_right</span>
+          </button>
+
+          <!-- Use mobile data -->
+          <div class="min-h-[88px] w-full px-5 py-4 flex items-center gap-4">
+            <span class="w-12 h-12 rounded-full bg-surface-elevated border border-outline text-on-surface inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">cell_tower</span>
+            </span>
+            <div class="flex-1 min-w-0 flex flex-col gap-2.5">
+              <span class="font-body text-[17px] leading-snug font-semibold text-on-surface">Use mobile data</span>
+              <span class="font-body text-body-md text-on-surface-secondary" data-design-text-token="body-md">Off, Wi-Fi only</span>
+            </div>
+            <button type="button" role="switch" aria-checked="false" aria-label="Use mobile data" class="settings-switch w-14 h-8 p-1 rounded-full bg-surface-elevated border border-outline flex items-center justify-start shrink-0 transition-colors duration-state-change">
+              <span class="w-6 h-6 rounded-full bg-on-surface-secondary"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: Parental control -->
+      <section aria-label="Parental control" class="flex flex-col gap-4">
+        <div class="px-5">
+          <h2 class="font-headline text-headline-lg text-on-background" data-design-text-token="headline-lg">Parental control</h2>
+        </div>
+
+        <div class="bg-surface border-y border-outline divide-y divide-outline flex flex-col">
+          <!-- Parental lock -->
+          <div class="min-h-[88px] w-full px-5 py-4 flex items-center gap-4">
+            <span class="w-12 h-12 rounded-full bg-surface-elevated border border-outline text-on-surface inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">lock</span>
+            </span>
+            <div class="flex-1 min-w-0 flex flex-col gap-2.5">
+              <span class="font-body text-[17px] leading-snug font-semibold text-on-surface">Parental lock</span>
+              <span class="font-body text-body-md text-on-surface-secondary" data-design-text-token="body-md">Require PIN for restricted channels</span>
+            </div>
+            <button type="button" role="switch" aria-checked="true" aria-label="Parental lock" class="settings-switch w-14 h-8 p-1 rounded-full bg-primary flex items-center justify-end shrink-0 transition-colors duration-state-change">
+              <span class="w-6 h-6 rounded-full bg-on-primary"></span>
+            </button>
+          </div>
+
+          <!-- Change PIN -->
+          <button type="button" class="min-h-[88px] w-full px-5 py-4 flex items-center gap-4 text-left hover:bg-surface-elevated">
+            <span class="w-12 h-12 rounded-full bg-surface-elevated border border-outline text-on-surface inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">pin</span>
+            </span>
+            <div class="flex-1 min-w-0 flex flex-col gap-2.5">
+              <span class="font-body text-[17px] leading-snug font-semibold text-on-surface">Change PIN</span>
+              <span class="font-body text-body-md text-on-surface-secondary" data-design-text-token="body-md">4-digit safety code</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0" aria-label="PIN set">
+              <span class="w-2.5 h-2.5 rounded-full bg-on-surface"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-on-surface"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-on-surface"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-on-surface"></span>
+            </div>
+          </button>
+
+          <!-- Age rating -->
+          <button type="button" class="min-h-[88px] w-full px-5 py-4 flex items-center gap-4 text-left hover:bg-surface-elevated">
+            <span class="w-12 h-12 rounded-full bg-surface-elevated border border-outline text-on-surface inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">verified_user</span>
+            </span>
+            <div class="flex-1 min-w-0 flex flex-col gap-2.5">
+              <span class="font-body text-[17px] leading-snug font-semibold text-on-surface">Age rating</span>
+              <span class="font-body text-body-md text-on-surface-secondary" data-design-text-token="body-md">Maximum allowed rating</span>
+            </div>
+            <span class="font-body text-[17px] leading-snug font-semibold text-on-surface shrink-0 tabular-nums">13+</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- SECTION: Accessibility -->
+      <section aria-label="Accessibility" class="flex flex-col gap-4">
+        <div class="px-5">
+          <h2 class="font-headline text-headline-lg text-on-background" data-design-text-token="headline-lg">Accessibility</h2>
+        </div>
+
+        <div class="bg-surface border-y border-outline divide-y divide-outline flex flex-col">
+          <!-- Text size segmented control -->
+          <div class="min-h-[88px] w-full px-5 py-4 flex flex-col gap-4">
+            <div class="flex items-center gap-4">
+              <span class="w-12 h-12 rounded-full bg-surface-elevated border border-outline text-on-surface inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">text_fields</span>
+              </span>
+              <div class="flex-1 min-w-0 flex flex-col gap-2.5">
+                <span class="font-body text-[17px] leading-snug font-semibold text-on-surface">Text size</span>
+                <span class="font-body text-body-md text-on-surface-secondary" data-design-text-token="body-md">Easy reading on phone screens</span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-4" role="group" aria-label="Text size">
+              <button type="button" class="size-option-btn min-h-[56px] px-5 rounded-md bg-background border border-outline text-on-surface-secondary font-body text-body-md hover:text-on-surface">
+                <span>Normal</span>
+              </button>
+              <button type="button" aria-pressed="true" class="size-option-btn min-h-[56px] px-5 rounded-md bg-primary text-on-primary font-body text-[17px] leading-snug font-semibold">
+                <span>Large</span>
+              </button>
+              <button type="button" class="size-option-btn min-h-[56px] px-5 rounded-md bg-background border border-outline text-on-surface-secondary font-body text-body-md hover:text-on-surface">
+                <span>Extra large</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- High contrast mode -->
+          <div class="min-h-[88px] w-full px-5 py-4 flex items-center gap-4">
+            <span class="w-12 h-12 rounded-full bg-surface-elevated border border-outline text-on-surface inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">contrast</span>
+            </span>
+            <div class="flex-1 min-w-0 flex flex-col gap-2.5">
+              <span class="font-body text-[17px] leading-snug font-semibold text-on-surface">High contrast mode</span>
+              <span class="font-body text-body-md text-on-surface-secondary" data-design-text-token="body-md">Clear borders and bright text</span>
+            </div>
+            <button type="button" role="switch" aria-checked="true" aria-label="High contrast mode" class="settings-switch w-14 h-8 p-1 rounded-full bg-primary flex items-center justify-end shrink-0 transition-colors duration-state-change">
+              <span class="w-6 h-6 rounded-full bg-on-primary"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quiet Footer Row -->
+      <div class="px-5 flex flex-wrap items-center justify-between gap-4">
+        <span class="font-body text-body-md text-on-surface-secondary" data-design-text-token="body-md">NUSA TV v4.2 - Up to date</span>
+        <button type="button" class="min-h-[56px] px-5 rounded-md text-on-surface font-body text-[17px] leading-snug font-semibold underline hover:bg-surface">
+          <span>Help and contact</span>
+        </button>
+      </div>
+
+      <!-- PIN Entry Bottom Sheet Inset -->
+      <section aria-label="PIN entry bottom sheet preview" class="px-5">
+        <div class="rounded-lg bg-surface border border-outline p-5 flex flex-col gap-5">
+          <div class="flex flex-col items-center gap-2.5">
+            <span class="w-12 h-1 rounded-full bg-outline" aria-hidden="true"></span>
+            <h3 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Enter your PIN</h3>
+          </div>
+
+          <!-- Four Large Digit Boxes (2 filled, 2 empty) -->
+          <div class="flex items-center justify-center gap-4" aria-label="4-digit PIN">
+            <div class="w-14 h-14 rounded-md bg-surface-elevated border border-outline flex items-center justify-center">
+              <span class="w-3.5 h-3.5 rounded-full bg-on-surface" aria-label="Filled"></span>
+            </div>
+            <div class="w-14 h-14 rounded-md bg-surface-elevated border border-outline flex items-center justify-center">
+              <span class="w-3.5 h-3.5 rounded-full bg-on-surface" aria-label="Filled"></span>
+            </div>
+            <div class="w-14 h-14 rounded-md bg-background border-2 border-primary flex items-center justify-center" aria-label="Current digit"></div>
+            <div class="w-14 h-14 rounded-md bg-background border border-outline flex items-center justify-center" aria-label="Empty"></div>
+          </div>
+
+          <!-- 3x4 Numeric Keypad with 72dp Keys -->
+          <div class="grid grid-cols-3 gap-4">
+            <button type="button" class="min-h-[72px] rounded-md bg-surface-elevated border border-outline text-on-surface font-headline text-headline-lg hover:bg-background">1</button>
+            <button type="button" class="min-h-[72px] rounded-md bg-surface-elevated border border-outline text-on-surface font-headline text-headline-lg hover:bg-background">2</button>
+            <button type="button" class="min-h-[72px] rounded-md bg-surface-elevated border border-outline text-on-surface font-headline text-headline-lg hover:bg-background">3</button>
+            <button type="button" class="min-h-[72px] rounded-md bg-surface-elevated border border-outline text-on-surface font-headline text-headline-lg hover:bg-background">4</button>
+            <button type="button" class="min-h-[72px] rounded-md bg-surface-elevated border border-outline text-on-surface font-headline text-headline-lg hover:bg-background">5</button>
+            <button type="button" class="min-h-[72px] rounded-md bg-surface-elevated border border-outline text-on-surface font-headline text-headline-lg hover:bg-background">6</button>
+            <button type="button" class="min-h-[72px] rounded-md bg-surface-elevated border border-outline text-on-surface font-headline text-headline-lg hover:bg-background">7</button>
+            <button type="button" class="min-h-[72px] rounded-md bg-surface-elevated border border-outline text-on-surface font-headline text-headline-lg hover:bg-background">8</button>
+            <button type="button" class="min-h-[72px] rounded-md bg-surface-elevated border border-outline text-on-surface font-headline text-headline-lg hover:bg-background">9</button>
+            <div class="min-h-[72px]" aria-hidden="true"></div>
+            <button type="button" class="min-h-[72px] rounded-md bg-surface-elevated border border-outline text-on-surface font-headline text-headline-lg hover:bg-background">0</button>
+            <button type="button" aria-label="Backspace" class="min-h-[72px] rounded-md bg-surface-elevated border border-outline text-on-surface inline-flex items-center justify-center hover:bg-background">
+              <span class="material-symbols-outlined text-[26px]" aria-hidden="true">backspace</span>
+            </button>
+          </div>
+
+          <div class="flex flex-col gap-4 pt-1">
+            <button type="button" class="min-h-[56px] w-full px-5 rounded-md bg-primary text-on-primary font-body text-[17px] leading-snug font-semibold hover:opacity-90">
+              <span>Confirm</span>
+            </button>
+            <button type="button" class="min-h-[56px] w-full px-5 rounded-md text-on-surface-secondary font-body text-[17px] leading-snug font-medium hover:text-on-surface">
+              <span>Forgot PIN</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Sticky Bottom Navigation Bar (88dp) + Android Gesture Bar -->
+    <div class="sticky bottom-0 z-40 w-full flex flex-col bg-surface">
+      <nav aria-label="Primary navigation" class="w-full min-h-[88px] bg-surface border-t border-outline grid grid-cols-5 items-center px-1">
+        <a href="#home" class="min-h-[72px] flex flex-col items-center justify-center gap-1.5 text-on-surface-secondary hover:text-on-surface">
+          <span class="px-4 py-1 rounded-full inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">home</span>
+          </span>
+          <span class="font-label text-[13px] leading-tight">Home</span>
+        </a>
+
+        <a href="#live-tv" class="min-h-[72px] flex flex-col items-center justify-center gap-1.5 text-on-surface-secondary hover:text-on-surface">
+          <span class="px-4 py-1 rounded-full inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">live_tv</span>
+          </span>
+          <span class="font-label text-[13px] leading-tight">Live TV</span>
+        </a>
+
+        <a href="#channels" class="min-h-[72px] flex flex-col items-center justify-center gap-1.5 text-on-surface-secondary hover:text-on-surface">
+          <span class="px-4 py-1 rounded-full inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">grid_view</span>
+          </span>
+          <span class="font-label text-[13px] leading-tight">Channels</span>
+        </a>
+
+        <a href="#favorites" class="min-h-[72px] flex flex-col items-center justify-center gap-1.5 text-on-surface-secondary hover:text-on-surface">
+          <span class="px-4 py-1 rounded-full inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">favorite</span>
+          </span>
+          <span class="font-label text-[13px] leading-tight">Favorites</span>
+        </a>
+
+        <a href="#settings" aria-current="page" class="min-h-[72px] flex flex-col items-center justify-center gap-1.5 text-on-surface">
+          <span class="px-4 py-1 rounded-full bg-primary/20 text-primary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[28px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">settings</span>
+          </span>
+          <span class="font-label text-[13px] leading-tight text-on-surface">Settings</span>
+        </a>
+      </nav>
+
+      <!-- Android Gesture Bar Area -->
+      <div class="w-full h-6 bg-surface flex items-center justify-center" aria-hidden="true">
+        <span class="w-28 h-1 rounded-full bg-on-surface-secondary/60"></span>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var switches = document.querySelectorAll('.settings-switch');
+      switches.forEach(function (sw) {
+        sw.addEventListener('click', function () {
+          var checked = sw.getAttribute('aria-checked') === 'true';
+          var next = !checked;
+          sw.setAttribute('aria-checked', next ? 'true' : 'false');
+          var knob = sw.querySelector('span');
+          if (next) {
+            sw.classList.remove('bg-surface-elevated', 'border', 'border-outline', 'justify-start');
+            sw.classList.add('bg-primary', 'justify-end');
+            knob.classList.remove('bg-on-surface-secondary');
+            knob.classList.add('bg-on-primary');
+          } else {
+            sw.classList.remove('bg-primary', 'justify-end');
+            sw.classList.add('bg-surface-elevated', 'border', 'border-outline', 'justify-start');
+            knob.classList.remove('bg-on-primary');
+            knob.classList.add('bg-on-surface-secondary');
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

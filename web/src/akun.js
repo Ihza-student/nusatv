@@ -100,7 +100,7 @@ function gambarAkun() {
   const akun = simpan.ambil("akun", null);
   const wadah = $("#isiAkun");
   if (akun) {
-    const nama = akun.nama || akun.namaPengguna || akun.user || "Pengguna NUSA TV";
+    const nama = akun.nama || akun.namaPengguna || akun.user || "Pengguna Devizcomp";
     const surel = akun.email || akun.surel || "";
     wadah.innerHTML = `
       <div class="baris-akun">
@@ -117,11 +117,11 @@ function gambarAkun() {
       <div class="baris-akun">
         <span class="wajah-akun" aria-hidden="true">${ikon("person")}</span>
         <div class="tumpuk" style="gap:6px">
-          <span class="judul-kotak">Belum masuk</span>
-          <span class="ringkas">Masuk supaya nama Anda tampil di aplikasi. Tanpa masuk pun semua fitur tetap bisa dipakai.</span>
+          <span class="judul-kotak">Tanpa akun</span>
+          <span class="ringkas">Devizcomp dipakai bebas tanpa login. Semua fitur langsung bisa dipakai.</span>
         </div>
       </div>
-      <div class="baris-aksi"><a class="tombol tombol-utama" href="masuk.html">Masuk</a></div>`;
+      `;
   }
 }
 
@@ -254,7 +254,7 @@ let kontrol = null;         // formulir playlist
 const sedangSinkron = new Map(); // id -> persen
 
 function namaSumber(id) {
-  if (id === "db") return "Database NUSA TV";
+  if (id === "db") return "Database Devizcomp";
   return playlistSaya().find((p) => p.id === id)?.nama || "Playlist";
 }
 
@@ -281,7 +281,7 @@ function barisDb() {
   return `
     <div class="baris-sumber" data-id="db" role="listitem">
       <div class="info">
-        <div class="kol nama"><span class="potong">Database NUSA TV</span>
+        <div class="kol nama"><span class="potong">Database Devizcomp</span>
           <span class="ket">Bawaan · siaran publik${negara ? ` dari ${angka(negara)} negara` : ""}</span></div>
         ${htmlStatus(statusSumber("db"))}
         <div class="kol"><span class="angka">${total == null ? (indeksGagal ? "Tidak tersedia" : "Memuat…") : `${angka(total)} channel`}</span>
@@ -697,7 +697,7 @@ function pasangOrangTua() {
       if (!(await alurPin())) return;
     }
     await ubahOrangTua((o) => { o.pinSaatMulai = !o.pinSaatMulai; },
-      (o) => (o.pinSaatMulai ? "PIN akan diminta setiap kali NUSA TV dibuka" : "PIN tidak diminta lagi saat NUSA TV dibuka"));
+      (o) => (o.pinSaatMulai ? "PIN akan diminta setiap kali Devizcomp dibuka" : "PIN tidak diminta lagi saat Devizcomp dibuka"));
     try { sessionStorage.setItem("nusatv.pinOk", "1"); } catch { /* abaikan */ }
   });
 
@@ -804,7 +804,7 @@ function gambarPerangkat() {
     </div>
     <div class="baris-sumber">
       <div class="info">
-        <div class="kol nama"><span class="potong">Situs NUSA TV</span><span class="ket">Halaman statis (GitHub Pages)</span></div>
+        <div class="kol nama"><span class="potong">Situs Devizcomp</span><span class="ket">Halaman statis (GitHub Pages)</span></div>
         ${htmlStatus({ kls: "st-online", teks: "Tanpa server akun" })}
         <div class="kol"><span>Pengaturan di perangkat</span><span class="ket">Tidak disinkronkan antar perangkat</span></div>
       </div>
@@ -818,7 +818,7 @@ function pasangPerangkat() {
   $("#daftarPerangkat").addEventListener("click", async (e) => {
     if (!e.target.closest("#hapusData")) return;
     if (!(await izin("Masukkan PIN untuk menghapus data"))) return;
-    const ya = await konfirmasi("Hapus semua data NUSA TV di browser ini?",
+    const ya = await konfirmasi("Hapus semua data Devizcomp di browser ini?",
       "Playlist, profil, PIN, Daftar Saya, riwayat tontonan, dan pengaturan tampilan akan dihapus dari browser ini. Tindakan ini tidak bisa dibatalkan.",
       "Hapus semua data");
     if (!ya) return;

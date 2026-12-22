@@ -1,0 +1,274 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1920, initial-scale=1.0">
+  <title>NUSA TV — TV-08 Channel Detail + Favorites</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0B0B0F',
+        'surface': '#16161C',
+        'surface-elevated': '#1F1F28',
+        'primary': '#E50914',
+        'on-primary': '#FFFFFF',
+        'secondary': '#22D3EE',
+        'on-secondary': '#0B0B0F',
+        'on-surface': '#FFFFFF',
+        'on-surface-secondary': '#A1A1AA',
+        'success': '#22C55E',
+        'on-success': '#0B0B0F',
+        'warning': '#F59E0B',
+        'on-warning': '#0B0B0F',
+        'outline': '#303036',
+        'focus-ring': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '8px',
+        'sm': '16px',
+        'md': '24px',
+        'lg': '32px',
+        'xl': '48px',
+        '2xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '72px', letterSpacing: '-1.0px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['22px', { lineHeight: '28px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-md': ['20px', { lineHeight: '26px', letterSpacing: '0.25px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'focus-scale': '150ms',
+        'sidebar-expand': '200ms',
+      },
+      transitionDelay: {
+        'focus-scale': '0ms',
+        'sidebar-expand': '0ms',
+      },
+      transitionTimingFunction: {
+        'focus-scale': 'ease-out',
+        'sidebar-expand': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .tv-focus-ring {
+      transform: scale(1.05);
+      border-color: #FFFFFF !important;
+      box-shadow: 0 12px 36px rgba(229, 9, 20, 0.45), 0 8px 24px rgba(0, 0, 0, 0.85);
+      z-index: 20;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary w-[1920px] h-[1080px] overflow-hidden">
+  <div class="w-[1920px] h-[1080px] bg-background px-[96px] py-[72px] flex flex-col gap-[64px] overflow-hidden">
+
+    <!-- SECTION 1: Channel Detail Header (270px tall) -->
+    <header class="h-[270px] shrink-0 flex items-center justify-between gap-[40px]">
+      <!-- Left: Logo + Metadata + 3 Large Action Buttons -->
+      <div class="flex-1 min-w-0 h-full flex flex-col justify-between">
+        <div class="flex items-center gap-7">
+          <!-- 144x144 Channel Logo Tile -->
+          <div class="w-[144px] h-[144px] rounded-lg bg-surface-elevated border-2 border-outline flex flex-col items-center justify-center shrink-0">
+            <span class="font-display text-[40px] leading-none font-extrabold tracking-tight text-on-surface">BBC</span>
+            <span class="font-label text-[24px] leading-none font-bold text-primary mt-2">ONE</span>
+          </div>
+
+          <!-- Channel Info (16px between lines, >= 24px text) -->
+          <div class="flex flex-col gap-[16px] min-w-0">
+            <h1 class="font-display text-[48px] leading-tight font-extrabold text-on-surface truncate">
+              BBC One UK
+            </h1>
+            <p class="font-body text-[24px] leading-snug text-on-surface-secondary truncate">
+              Channel 101 · United Kingdom · HD · 482K watching
+            </p>
+          </div>
+        </div>
+
+        <!-- Action Buttons (72px tall, 36px px, 24px gap) -->
+        <div class="flex items-center gap-[24px]">
+          <button type="button" class="tv-focus-ring h-[72px] px-[36px] rounded-full bg-primary text-on-primary border-4 border-focus-ring font-label text-[26px] leading-snug font-bold inline-flex items-center gap-3 whitespace-nowrap">
+            <span class="material-symbols-outlined text-[30px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+            Watch now
+          </button>
+          <button type="button" class="h-[72px] px-[36px] rounded-full bg-surface-elevated text-on-surface border-2 border-outline font-label text-[26px] leading-snug font-semibold inline-flex items-center gap-3 whitespace-nowrap">
+            <span class="material-symbols-outlined text-[28px] text-warning" aria-hidden="true">star</span>
+            Favorite
+          </button>
+          <button type="button" class="h-[72px] px-[36px] rounded-full bg-surface-elevated text-on-surface border-2 border-outline font-label text-[26px] leading-snug font-semibold inline-flex items-center gap-3 whitespace-nowrap">
+            <span class="material-symbols-outlined text-[28px] text-primary" aria-hidden="true">radio_button_checked</span>
+            Record
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: Live Program Preview Thumbnail (480x270, 16:9) -->
+      <div class="relative w-[480px] h-[270px] rounded-lg border-2 border-outline overflow-hidden bg-surface shrink-0">
+        <img src="images/image_1.png" alt="Planet Earth III Highlands live preview" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-background via-background/45 to-transparent" aria-hidden="true"></div>
+
+        <!-- Bottom Overlay Info -->
+        <div class="absolute bottom-0 left-0 right-0 p-5 flex flex-col gap-[16px]">
+          <p class="font-title text-[26px] leading-tight font-bold text-on-surface truncate">
+            Planet Earth III: Highlands
+          </p>
+          <div class="flex items-center justify-between font-body text-[24px] leading-snug text-on-surface-secondary tabular-nums">
+            <span>20:00 - 21:00</span>
+            <span class="text-on-surface font-bold">12 min left</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-surface-elevated overflow-hidden">
+            <div class="w-[80%] h-full bg-primary rounded-full"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 2: Coming up next (3 cards with 40px gap) -->
+    <section aria-label="Coming up on this channel" class="shrink-0 flex flex-col gap-6">
+      <h2 class="font-display text-[40px] leading-tight font-bold text-on-surface">
+        Coming up next
+      </h2>
+
+      <div class="grid grid-cols-3 gap-[40px]">
+        <!-- Card 1 -->
+        <article class="h-[152px] rounded-lg bg-surface-elevated border-2 border-outline p-6 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-[24px] leading-snug font-bold text-primary tabular-nums">21:00 · Next</span>
+            <span class="font-body text-[24px] leading-snug text-on-surface-secondary">News</span>
+          </div>
+          <h3 class="font-title text-[28px] leading-tight font-bold text-on-surface truncate">
+            BBC News at Nine
+          </h3>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="h-[152px] rounded-lg bg-surface border-2 border-outline p-6 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-[24px] leading-snug font-bold text-on-surface-secondary tabular-nums">21:30</span>
+            <span class="font-body text-[24px] leading-snug text-on-surface-secondary">Talk</span>
+          </div>
+          <h3 class="font-title text-[28px] leading-tight font-bold text-on-surface truncate">
+            The Graham Norton Show
+          </h3>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="h-[152px] rounded-lg bg-surface border-2 border-outline p-6 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-[24px] leading-snug font-bold text-on-surface-secondary tabular-nums">22:15</span>
+            <span class="font-body text-[24px] leading-snug text-on-surface-secondary">Sports</span>
+          </div>
+          <h3 class="font-title text-[28px] leading-tight font-bold text-on-surface truncate">
+            Match of the Day
+          </h3>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Favorites & Recordings (2 Columns, 40px gap) -->
+    <div class="flex-1 min-h-0 grid grid-cols-2 gap-[40px]">
+
+      <!-- LEFT COLUMN: Your favorites (3 spacious cards) -->
+      <section aria-label="Your favorites" class="flex flex-col justify-between">
+        <h2 class="font-display text-[40px] leading-tight font-bold text-on-surface">
+          Your favorites
+        </h2>
+
+        <div class="grid grid-cols-3 gap-[24px]">
+          <button type="button" class="h-[176px] rounded-lg bg-surface-elevated border-2 border-outline p-5 flex flex-col justify-between text-left">
+            <span class="font-label text-[24px] leading-snug font-bold text-primary">LIVE</span>
+            <div class="flex flex-col gap-[16px]">
+              <span class="font-title text-[28px] leading-tight font-bold text-on-surface truncate">BBC One</span>
+              <span class="font-body text-[24px] leading-snug text-on-surface-secondary truncate">UK</span>
+            </div>
+          </button>
+
+          <button type="button" class="h-[176px] rounded-lg bg-surface border-2 border-outline p-5 flex flex-col justify-between text-left">
+            <span class="font-label text-[24px] leading-snug font-bold text-primary">LIVE</span>
+            <div class="flex flex-col gap-[16px]">
+              <span class="font-title text-[28px] leading-tight font-bold text-on-surface truncate">CNN USA</span>
+              <span class="font-body text-[24px] leading-snug text-on-surface-secondary truncate">USA</span>
+            </div>
+          </button>
+
+          <button type="button" class="h-[176px] rounded-lg bg-surface border-2 border-outline p-5 flex flex-col justify-between text-left">
+            <span class="font-label text-[24px] leading-snug font-bold text-primary">LIVE</span>
+            <div class="flex flex-col gap-[16px]">
+              <span class="font-title text-[28px] leading-tight font-bold text-on-surface truncate">NHK Japan</span>
+              <span class="font-body text-[24px] leading-snug text-on-surface-secondary truncate">Japan</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: Your recordings (2 spacious rows >= 88px tall) -->
+      <section aria-label="Your recordings" class="flex flex-col justify-between">
+        <h2 class="font-display text-[40px] leading-tight font-bold text-on-surface">
+          Your recordings
+        </h2>
+
+        <div class="flex flex-col gap-4">
+          <article class="h-[96px] rounded-lg bg-surface border-2 border-outline px-6 flex items-center justify-between gap-6">
+            <div class="min-w-0 flex flex-col gap-[16px]">
+              <p class="font-title text-[28px] leading-tight font-bold text-on-surface truncate">Planet Earth III: Oceans</p>
+              <p class="font-body text-[24px] leading-snug text-on-surface-secondary tabular-nums truncate">BBC One · 58 min · Ready</p>
+            </div>
+            <button type="button" class="h-[72px] px-[36px] rounded-full bg-surface-elevated border-2 border-outline font-label text-[26px] leading-snug font-bold text-on-surface shrink-0">Play</button>
+          </article>
+
+          <article class="h-[96px] rounded-lg bg-surface border-2 border-outline px-6 flex items-center justify-between gap-6">
+            <div class="min-w-0 flex flex-col gap-[16px]">
+              <p class="font-title text-[28px] leading-tight font-bold text-on-surface truncate">PSG vs Real Madrid</p>
+              <p class="font-body text-[24px] leading-snug text-on-surface-secondary tabular-nums truncate">beIN Sports · Recording</p>
+            </div>
+            <button type="button" class="h-[72px] px-[36px] rounded-full bg-surface-elevated border-2 border-outline font-label text-[26px] leading-snug font-bold text-on-surface shrink-0">Play</button>
+          </article>
+        </div>
+      </section>
+
+    </div>
+
+  </div>
+
+
+</body></html>

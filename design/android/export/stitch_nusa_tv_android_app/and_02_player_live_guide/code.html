@@ -1,0 +1,426 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AND-02 Player + Live Guide — NUSA TV</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#E50914',
+        'on-primary': '#FFFFFF',
+        'live-cyan': '#22D3EE',
+        'on-live-cyan': '#0B0B0F',
+        'background': '#0B0B0F',
+        'on-background': '#FFFFFF',
+        'surface': '#16161C',
+        'on-surface': '#FFFFFF',
+        'surface-elevated': '#1F1F28',
+        'on-surface-elevated': '#FFFFFF',
+        'on-surface-secondary': '#A1A1AA',
+        'success': '#22C55E',
+        'on-success': '#0B0B0F',
+        'warning': '#F59E0B',
+        'on-warning': '#0B0B0F',
+        'outline': '#303036',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Roboto"', 'sans-serif'],
+        'label': ['"Roboto"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-sm': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-background text-on-background antialiased">
+  <div class="w-full max-w-[412px] mx-auto min-h-[884px] bg-background text-on-background flex flex-col relative border-x border-outline" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Android Status Bar -->
+    <div class="w-full px-5 pt-2.5 pb-1.5 bg-background flex items-center justify-between" aria-label="Android status bar">
+      <span class="font-label text-label-lg text-on-background tabular-nums" data-design-text-token="label-lg">20:48</span>
+      <div class="flex items-center gap-2 text-on-background">
+        <span class="material-symbols-outlined text-[18px]" aria-label="Mobile signal">signal_cellular_alt</span>
+        <span class="material-symbols-outlined text-[18px]" aria-label="Wi-Fi connected">wifi</span>
+        <span class="material-symbols-outlined text-[18px]" aria-label="Battery full">battery_full</span>
+      </div>
+    </div>
+
+    <!-- TOP: 16:9 Inline Video Player (412x232) -->
+    <section aria-label="Live video player" class="relative w-full h-[232px] bg-scrim overflow-hidden shrink-0">
+      <img src="images/image_1.png" alt="beIN Sports 1 France live broadcast of PSG vs Real Madrid" class="w-full h-full object-cover">
+      <!-- Dark Scrim (no blur) -->
+      <div class="absolute inset-0 bg-gradient-to-b from-scrim/80 via-scrim/30 to-scrim/90 flex flex-col justify-between p-3">
+
+        <!-- Top Controls: Back Chevron + Cast (52dp targets) -->
+        <div class="flex items-center justify-between">
+          <button type="button" aria-label="Back to Home" class="w-[52px] h-[52px] rounded-full bg-background/80 text-on-background inline-flex items-center justify-center hover:bg-background">
+            <span class="material-symbols-outlined text-[26px]" aria-hidden="true">arrow_back</span>
+          </button>
+
+          <button type="button" aria-label="Cast to TV" class="w-[52px] h-[52px] rounded-full bg-background/80 text-on-background inline-flex items-center justify-center hover:bg-background">
+            <span class="material-symbols-outlined text-[26px]" aria-hidden="true">cast</span>
+          </button>
+        </div>
+
+        <!-- Centered 64dp Play/Pause Circle -->
+        <div class="flex items-center justify-center">
+          <button id="player-play-btn" type="button" aria-label="Pause live stream" class="w-16 h-16 rounded-full bg-background/85 border border-outline text-on-background inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-surface-elevated">
+            <span id="player-play-icon" class="material-symbols-outlined text-[32px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">pause</span>
+          </button>
+        </div>
+
+        <!-- Bottom Scrubber + Time + LIVE + Fullscreen -->
+        <div class="flex flex-col gap-1.5 px-2">
+          <!-- Live Scrubber -->
+          <div class="relative w-full h-4 flex items-center" role="slider" aria-label="Live stream position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="82">
+            <div class="w-full h-1.5 rounded-full bg-on-surface-secondary/40 relative overflow-hidden">
+              <div class="absolute inset-y-0 left-0 w-[92%] bg-on-surface-secondary/75 rounded-full"></div>
+              <div class="absolute inset-y-0 left-0 w-[82%] bg-primary rounded-full"></div>
+            </div>
+            <span class="absolute left-[82%] -translate-x-1/2 w-4 h-4 rounded-full bg-on-background border border-outline" aria-hidden="true"></span>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <span class="font-label text-label-lg text-on-background tabular-nums" data-design-text-token="label-lg">-1:07:12</span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-primary text-on-primary font-label text-label-lg" data-design-text-token="label-lg">
+                <span class="w-2 h-2 rounded-full bg-on-primary" aria-hidden="true"></span>
+                LIVE
+              </span>
+            </div>
+
+            <button type="button" aria-label="Enter fullscreen" class="w-[52px] h-[52px] rounded-full text-on-background inline-flex items-center justify-center hover:bg-background/70">
+              <span class="material-symbols-outlined text-[26px]" aria-hidden="true">fullscreen</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Channel Info Block + 4 Calm Action Buttons (56dp tall, 20dp horizontal padding) -->
+    <section aria-label="Channel information" class="w-full bg-surface border-b border-outline px-5 py-5 flex flex-col gap-4">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <!-- France Flag SVG (No Emoji) -->
+          <svg class="w-7 h-5 rounded-sm border border-outline shrink-0" viewBox="0 0 24 16" aria-label="France">
+            <rect width="8" height="16" x="0" fill="#002395"></rect>
+            <rect width="8" height="16" x="8" fill="#FFFFFF"></rect>
+            <rect width="8" height="16" x="16" fill="#ED2939"></rect>
+          </svg>
+          <h1 class="font-headline text-headline-lg text-on-surface truncate" data-design-text-token="headline-lg">beIN Sports 1</h1>
+        </div>
+
+        <!-- Red LIVE Pill -->
+        <span class="px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-lg shrink-0" data-design-text-token="label-lg">LIVE</span>
+      </div>
+
+      <p class="font-body text-body-md text-on-surface-secondary tabular-nums">1.2M watching · 1080p HD</p>
+
+      <!-- 4 Action Buttons in calm 2x2 grid (56dp tall, 20dp horizontal padding) -->
+      <div class="grid grid-cols-2 gap-3 pt-1">
+        <button id="action-fav-btn" type="button" aria-pressed="false" class="min-h-[56px] px-5 rounded-md bg-surface-elevated border border-outline text-on-surface inline-flex items-center justify-center gap-2.5 transition-colors duration-state-change ease-state-change hover:bg-background">
+          <span id="action-fav-icon" class="material-symbols-outlined text-[24px]" aria-hidden="true">favorite</span>
+          <span class="font-label text-body-md font-semibold">Favorite</span>
+        </button>
+
+        <button type="button" class="min-h-[56px] px-5 rounded-md bg-surface-elevated border border-outline text-on-surface inline-flex items-center justify-center gap-2.5 transition-colors duration-state-change ease-state-change hover:bg-background">
+          <span class="material-symbols-outlined text-[24px] text-primary" aria-hidden="true">radio_button_checked</span>
+          <span class="font-label text-body-md font-semibold">Record</span>
+        </button>
+
+        <button type="button" class="min-h-[56px] px-5 rounded-md bg-surface-elevated border border-outline text-on-surface inline-flex items-center justify-center gap-2.5 transition-colors duration-state-change ease-state-change hover:bg-background">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">share</span>
+          <span class="font-label text-body-md font-semibold">Share</span>
+        </button>
+
+        <button type="button" class="min-h-[56px] px-5 rounded-md bg-surface-elevated border border-outline text-on-surface inline-flex items-center justify-center gap-2.5 transition-colors duration-state-change ease-state-change hover:bg-background">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">subtitles</span>
+          <span class="font-label text-body-md font-semibold">Audio &amp; CC</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- MIDDLE: Sticky Tab Row (52dp+ tall, 20dp horizontal padding) -->
+    <div class="sticky top-0 z-30 w-full bg-surface border-b border-outline grid grid-cols-3" role="tablist" aria-label="Player sections">
+      <button type="button" role="tab" aria-selected="true" class="player-tab min-h-[52px] px-5 relative flex items-center justify-center text-on-surface font-body text-[17px] leading-snug font-semibold whitespace-nowrap">
+        <span>Guide</span>
+        <span class="tab-indicator absolute bottom-0 inset-x-4 h-1 rounded-t-sm bg-primary"></span>
+      </button>
+
+      <button type="button" role="tab" aria-selected="false" class="player-tab min-h-[52px] px-5 relative flex items-center justify-center text-on-surface-secondary font-body text-[17px] leading-snug font-medium whitespace-nowrap hover:text-on-surface">
+        <span>Channels</span>
+        <span class="tab-indicator absolute bottom-0 inset-x-4 h-1 rounded-t-sm bg-primary hidden"></span>
+      </button>
+
+      <button type="button" role="tab" aria-selected="false" class="player-tab min-h-[52px] px-5 relative flex items-center justify-center text-on-surface-secondary font-body text-[17px] leading-snug font-medium whitespace-nowrap hover:text-on-surface">
+        <span>Up next</span>
+        <span class="tab-indicator absolute bottom-0 inset-x-4 h-1 rounded-t-sm bg-primary hidden"></span>
+      </button>
+    </div>
+
+    <!-- BOTTOM: Guide Tab Content -->
+    <main class="flex-1 flex flex-col gap-7 pt-5 pb-7">
+
+      <!-- Horizontal Day Chip Row (52dp tall, 20dp horizontal padding) -->
+      <div class="px-5 flex items-center gap-3 overflow-x-auto no-scrollbar" role="group" aria-label="Select broadcast day">
+        <button type="button" aria-pressed="true" class="day-chip shrink-0 min-h-[52px] px-5 rounded-full bg-primary text-on-primary inline-flex items-center justify-center font-label text-body-md font-semibold">
+          <span>Today</span>
+        </button>
+
+        <button type="button" aria-pressed="false" class="day-chip shrink-0 min-h-[52px] px-5 rounded-full bg-surface border border-outline text-on-surface inline-flex items-center justify-center font-label text-body-md font-semibold hover:bg-surface-elevated">
+          <span>Tomorrow</span>
+        </button>
+
+        <button type="button" aria-pressed="false" class="day-chip shrink-0 min-h-[52px] px-5 rounded-full bg-surface border border-outline text-on-surface inline-flex items-center justify-center font-label text-body-md font-semibold hover:bg-surface-elevated">
+          <span>Thu 20</span>
+        </button>
+      </div>
+
+      <!-- Vertical Program Schedule List (88dp+ tall rows, 10dp between lines) -->
+      <div class="flex flex-col divide-y divide-outline border-y border-outline" role="list" aria-label="beIN Sports 1 program guide">
+
+        <!-- Row 1: Earlier -->
+        <div class="min-h-[88px] px-5 py-4 bg-background flex items-center gap-4" role="listitem">
+          <div class="w-16 shrink-0 flex flex-col">
+            <span class="font-label text-body-md font-semibold text-on-surface-secondary tabular-nums">19:00</span>
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col gap-2.5">
+            <h2 class="font-body text-[17px] leading-snug font-semibold text-on-surface-secondary truncate">Champions League Pre-Match</h2>
+            <p class="font-body text-body-md text-on-surface-secondary">Studio Analysis · 60 min</p>
+          </div>
+          <button type="button" aria-label="Replay Champions League Pre-Match" class="w-[52px] h-[52px] rounded-full text-on-surface-secondary inline-flex items-center justify-center shrink-0 hover:bg-surface-elevated">
+            <span class="material-symbols-outlined text-[26px]" aria-hidden="true">replay</span>
+          </button>
+        </div>
+
+        <!-- Row 2: NOW Airing (Red left bar, elevated background, NOW chip, thin red progress bar) -->
+        <div class="relative min-h-[96px] pl-4 pr-5 py-4 bg-surface-elevated border-l-4 border-primary flex items-center gap-4" role="listitem">
+          <div class="w-16 shrink-0 flex flex-col items-start gap-2.5">
+            <span class="font-label text-body-md font-semibold text-on-surface tabular-nums">20:00</span>
+            <span class="px-2.5 py-0.5 rounded-sm bg-primary text-on-primary font-label text-label-lg" data-design-text-token="label-lg">NOW</span>
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col gap-2.5">
+            <h2 class="font-body text-[17px] leading-snug font-semibold text-on-surface">PSG vs Real Madrid</h2>
+            <p class="font-body text-body-md text-on-surface-secondary">Champions League · 120 min</p>
+          </div>
+          <button type="button" aria-label="Set reminder for PSG vs Real Madrid" class="remind-btn w-[52px] h-[52px] rounded-full text-on-surface inline-flex items-center justify-center shrink-0 hover:bg-background">
+            <span class="material-symbols-outlined text-[26px]" aria-hidden="true">notifications</span>
+          </button>
+          <!-- Thin red progress bar at bottom -->
+          <div class="absolute bottom-0 inset-x-0 h-1.5 bg-background">
+            <div class="h-full w-2/5 bg-primary"></div>
+          </div>
+        </div>
+
+        <!-- Row 3 -->
+        <div class="min-h-[88px] px-5 py-4 bg-background flex items-center gap-4" role="listitem">
+          <div class="w-16 shrink-0 flex flex-col">
+            <span class="font-label text-body-md font-semibold text-on-surface tabular-nums">22:00</span>
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col gap-2.5">
+            <h2 class="font-body text-[17px] leading-snug font-semibold text-on-surface">Champions League Post-Match</h2>
+            <p class="font-body text-body-md text-on-surface-secondary">Highlights &amp; Interviews · 45 min</p>
+          </div>
+          <button type="button" aria-label="Remind me for Champions League Post-Match" class="remind-btn w-[52px] h-[52px] rounded-full text-on-surface-secondary inline-flex items-center justify-center shrink-0 hover:bg-surface-elevated hover:text-on-surface">
+            <span class="material-symbols-outlined text-[26px]" aria-hidden="true">notifications_none</span>
+          </button>
+        </div>
+
+        <!-- Row 4 -->
+        <div class="min-h-[88px] px-5 py-4 bg-background flex items-center gap-4" role="listitem">
+          <div class="w-16 shrink-0 flex flex-col">
+            <span class="font-label text-body-md font-semibold text-on-surface tabular-nums">22:45</span>
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col gap-2.5">
+            <h2 class="font-body text-[17px] leading-snug font-semibold text-on-surface">LaLiga Weekly Review</h2>
+            <p class="font-body text-body-md text-on-surface-secondary">Football Magazine · 45 min</p>
+          </div>
+          <button type="button" aria-label="Remind me for LaLiga Weekly Review" class="remind-btn w-[52px] h-[52px] rounded-full text-on-surface-secondary inline-flex items-center justify-center shrink-0 hover:bg-surface-elevated hover:text-on-surface">
+            <span class="material-symbols-outlined text-[26px]" aria-hidden="true">notifications_none</span>
+          </button>
+        </div>
+
+        <!-- Row 5 -->
+        <div class="min-h-[88px] px-5 py-4 bg-background flex items-center gap-4" role="listitem">
+          <div class="w-16 shrink-0 flex flex-col">
+            <span class="font-label text-body-md font-semibold text-on-surface tabular-nums">23:30</span>
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col gap-2.5">
+            <h2 class="font-body text-[17px] leading-snug font-semibold text-on-surface">NBA: Lakers at Celtics</h2>
+            <p class="font-body text-body-md text-on-surface-secondary">Live Basketball · 150 min</p>
+          </div>
+          <button type="button" aria-label="Remind me for NBA: Lakers at Celtics" class="remind-btn w-[52px] h-[52px] rounded-full text-on-surface-secondary inline-flex items-center justify-center shrink-0 hover:bg-surface-elevated hover:text-on-surface">
+            <span class="material-symbols-outlined text-[26px]" aria-hidden="true">notifications_none</span>
+          </button>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Sticky Bottom Navigation Bar (88dp, 28dp icons, 13sp labels always visible) + Android Gesture Bar -->
+    <div class="sticky bottom-0 z-40 w-full flex flex-col bg-surface">
+      <nav aria-label="Primary navigation" class="w-full min-h-[88px] bg-surface border-t border-outline grid grid-cols-5 items-center px-2">
+        <a href="#home" class="min-h-[72px] flex flex-col items-center justify-center gap-1.5 text-on-surface-secondary hover:text-on-surface">
+          <span class="px-4 py-1 rounded-full inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">home</span>
+          </span>
+          <span class="font-label text-[13px] leading-tight font-medium">Home</span>
+        </a>
+
+        <a href="#live-tv" aria-current="page" class="min-h-[72px] flex flex-col items-center justify-center gap-1.5 text-on-surface">
+          <span class="px-4 py-1 rounded-full bg-primary/20 text-primary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[28px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">live_tv</span>
+          </span>
+          <span class="font-label text-[13px] leading-tight font-semibold text-on-surface">Live TV</span>
+        </a>
+
+        <a href="#channels" class="min-h-[72px] flex flex-col items-center justify-center gap-1.5 text-on-surface-secondary hover:text-on-surface">
+          <span class="px-4 py-1 rounded-full inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">grid_view</span>
+          </span>
+          <span class="font-label text-[13px] leading-tight font-medium">Channels</span>
+        </a>
+
+        <a href="#favorites" class="min-h-[72px] flex flex-col items-center justify-center gap-1.5 text-on-surface-secondary hover:text-on-surface">
+          <span class="px-4 py-1 rounded-full inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">favorite</span>
+          </span>
+          <span class="font-label text-[13px] leading-tight font-medium">Favorites</span>
+        </a>
+
+        <a href="#settings" class="min-h-[72px] flex flex-col items-center justify-center gap-1.5 text-on-surface-secondary hover:text-on-surface">
+          <span class="px-4 py-1 rounded-full inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">settings</span>
+          </span>
+          <span class="font-label text-[13px] leading-tight font-medium">Settings</span>
+        </a>
+      </nav>
+
+      <!-- Android Gesture Bar Area -->
+      <div class="w-full h-6 bg-surface flex items-center justify-center" aria-hidden="true">
+        <span class="w-28 h-1 rounded-full bg-on-surface-secondary/60"></span>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var playBtn = document.getElementById('player-play-btn');
+      var playIcon = document.getElementById('player-play-icon');
+      if (playBtn) {
+        var playing = true;
+        playBtn.addEventListener('click', function () {
+          playing = !playing;
+          playIcon.textContent = playing ? 'pause' : 'play_arrow';
+        });
+      }
+
+      var favBtn = document.getElementById('action-fav-btn');
+      var favIcon = document.getElementById('action-fav-icon');
+      if (favBtn) {
+        favBtn.addEventListener('click', function () {
+          var isFav = favBtn.getAttribute('aria-pressed') === 'true';
+          favBtn.setAttribute('aria-pressed', isFav ? 'false' : 'true');
+          favIcon.style.fontVariationSettings = isFav ? "'FILL' 0" : "'FILL' 1";
+          favIcon.classList.toggle('text-primary', !isFav);
+        });
+      }
+
+      var dayChips = document.querySelectorAll('.day-chip');
+      dayChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          dayChips.forEach(function (c) {
+            c.setAttribute('aria-pressed', 'false');
+            c.classList.remove('bg-primary', 'text-on-primary');
+            c.classList.add('bg-surface', 'border', 'border-outline', 'text-on-surface');
+          });
+          chip.setAttribute('aria-pressed', 'true');
+          chip.classList.remove('bg-surface', 'border', 'border-outline', 'text-on-surface');
+          chip.classList.add('bg-primary', 'text-on-primary');
+        });
+      });
+
+      var remindBtns = document.querySelectorAll('.remind-btn');
+      remindBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var icon = btn.querySelector('.material-symbols-outlined');
+          var active = btn.getAttribute('data-reminded') === 'true';
+          btn.setAttribute('data-reminded', active ? 'false' : 'true');
+          icon.textContent = active ? 'notifications_none' : 'notifications_active';
+          btn.classList.toggle('text-primary', !active);
+          btn.classList.toggle('text-on-surface-secondary', active);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

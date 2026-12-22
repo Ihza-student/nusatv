@@ -1,0 +1,440 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NUSA TV — PC-02 Live Player + Channel Zap</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0B0B0F',
+        'on-background': '#FFFFFF',
+        'surface': '#16161C',
+        'on-surface': '#FFFFFF',
+        'elevated': '#1F1F28',
+        'on-elevated': '#FFFFFF',
+        'primary': '#E50914',
+        'on-primary': '#FFFFFF',
+        'live': '#22D3EE',
+        'on-live': '#0B0B0F',
+        'secondary': '#A1A1AA',
+        'on-secondary': '#0B0B0F',
+        'success': '#22C55E',
+        'on-success': '#0B0B0F',
+        'warning': '#F59E0B',
+        'on-warning': '#0B0B0F',
+        'outline': '#303036',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #16161C; }
+    ::-webkit-scrollbar-thumb { background: #303036; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #A1A1AA; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[1024px] h-[1024px] overflow-hidden flex flex-col selection:bg-primary selection:text-on-primary" data-stitch-vh="min-h-[1024px]===min-h-screen|||h-[1024px]===h-screen">
+
+  <!-- MAIN WORKSPACE: FULL-BLEED VIDEO PLAYER + 420px RIGHT CHANNEL ZAP PANEL -->
+  <div class="flex-1 flex min-h-0">
+
+    <!-- VIDEO PLAYER STAGE -->
+    <main class="flex-1 min-w-0 relative bg-background overflow-hidden flex flex-col justify-between">
+      <!-- Full-bleed live football match frame -->
+      <img src="images/image_1.png" alt="Live broadcast of UEFA Champions League: PSG vs Real Madrid at Parc des Princes" class="absolute inset-0 w-full h-full object-cover">
+
+      <!-- Top 140px dark gradient scrim -->
+      <div class="absolute top-0 left-0 right-0 h-[140px] bg-gradient-to-b from-background via-background/85 to-transparent pointer-events-none" aria-hidden="true"></div>
+
+      <!-- Bottom dark gradient scrim -->
+      <div class="absolute bottom-0 left-0 right-0 h-[520px] bg-gradient-to-t from-background from-50% via-background/90 via-75% to-transparent pointer-events-none" aria-hidden="true"></div>
+
+      <!-- TOP OVERLAY BAR (40px horizontal/top margin, >=44px controls, 16px gaps) -->
+      <header class="relative z-10 px-10 pt-10 pb-4 flex items-center justify-between gap-4">
+        <!-- Left: Back, 44x44 logo, 106, beIN Sports 1, France flag, LIVE pill -->
+        <div class="flex items-center gap-4 min-w-0">
+          <button type="button" aria-label="Back to Home" class="min-w-[44px] min-h-[44px] rounded bg-surface border border-outline flex items-center justify-center text-on-surface hover:bg-elevated active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-live transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+          </button>
+
+          <div class="w-11 h-11 rounded bg-elevated border border-outline flex items-center justify-center shrink-0">
+            <span class="text-[15px] leading-snug font-semibold text-on-elevated tracking-tight">beIN</span>
+          </div>
+
+          <span class="text-[17px] leading-snug font-semibold text-secondary tabular-nums shrink-0">106</span>
+
+          <h1 class="text-[26px] leading-snug font-bold text-on-background truncate">beIN Sports 1</h1>
+
+          <!-- Crisp SVG France Flag (no emoji) -->
+          <svg class="w-6 h-4 rounded-sm border border-outline shrink-0" viewBox="0 0 18 12" aria-label="France">
+            <rect width="6" height="12" fill="#002395"></rect>
+            <rect x="6" width="6" height="12" fill="#FFFFFF"></rect>
+            <rect x="12" width="6" height="12" fill="#ED2939"></rect>
+          </svg>
+
+          <div class="min-h-[36px] flex items-center gap-2.5 px-4 py-1.5 rounded bg-primary text-on-primary shrink-0">
+            <span class="w-2.5 h-2.5 rounded-full bg-on-primary animate-pulse" aria-hidden="true"></span>
+            <span class="text-[15px] leading-snug font-bold uppercase tracking-wider">LIVE</span>
+          </div>
+        </div>
+
+        <!-- Right: Stream health, Pop out, Cast, Window controls -->
+        <div class="flex items-center gap-4 shrink-0">
+          <div class="min-h-[44px] flex items-center gap-2.5 px-4 rounded bg-surface border border-outline">
+            <span class="w-2.5 h-2.5 rounded-full bg-success shrink-0" aria-hidden="true"></span>
+            <span class="text-[16px] leading-snug font-medium text-success tabular-nums">4K HDR - 12.4 Mbps</span>
+          </div>
+
+          <button type="button" aria-label="Pop out player" title="Pop out player" class="min-w-[44px] min-h-[44px] rounded bg-surface border border-outline flex items-center justify-center text-on-surface hover:bg-elevated focus-visible:outline focus-visible:outline-2 focus-visible:outline-live transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">open_in_new</span>
+          </button>
+
+          <button type="button" aria-label="Cast to device" class="min-w-[44px] min-h-[44px] rounded bg-surface border border-outline flex items-center justify-center text-on-surface hover:bg-elevated focus-visible:outline focus-visible:outline-2 focus-visible:outline-live transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">cast</span>
+          </button>
+
+          <div class="h-6 w-px bg-outline" aria-hidden="true"></div>
+
+          <div class="flex items-center gap-4" role="group" aria-label="Window controls">
+            <button type="button" aria-label="Minimize window" class="min-w-[44px] min-h-[44px] rounded bg-surface border border-outline flex items-center justify-center text-secondary hover:bg-elevated hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">remove</span>
+            </button>
+            <button type="button" aria-label="Maximize window" class="min-w-[44px] min-h-[44px] rounded bg-surface border border-outline flex items-center justify-center text-secondary hover:bg-elevated hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">crop_square</span>
+            </button>
+            <button type="button" aria-label="Close window" class="min-w-[44px] min-h-[44px] rounded bg-surface border border-outline flex items-center justify-center text-secondary hover:bg-primary hover:text-on-primary hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- BOTTOM CONTROL BAR (40px margins, 48px section gaps) -->
+      <section aria-label="Playback controls" class="relative z-10 px-10 pb-10 pt-6 flex flex-col gap-12">
+        <!-- Program Title & Live Match Metadata (12px gap between lines) -->
+        <div class="flex flex-col gap-3">
+          <h2 class="text-[26px] leading-snug font-bold text-on-background">UEFA Champions League - PSG vs Real Madrid</h2>
+          <p class="text-[16px] leading-snug text-secondary">Live - 2nd half 67 minute - Parc des Princes</p>
+        </div>
+
+        <!-- Live Timeline with Buffered Region, Hovered Knob + Thumbnail Tooltip -->
+        <div class="relative pt-16">
+          <!-- Track -->
+          <div class="relative w-full h-2.5 rounded-full bg-surface border border-outline flex items-center cursor-pointer" role="slider" aria-label="Live broadcast timeline" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64">
+            <!-- Buffered lighter grey region -->
+            <div class="absolute left-0 top-0 bottom-0 w-[82%] rounded-full bg-secondary/40"></div>
+            <!-- Red filled portion -->
+            <div class="absolute left-0 top-0 bottom-0 w-[64%] rounded-full bg-primary"></div>
+
+            <!-- Subtle match event tick dots on track -->
+            <span class="absolute left-[22%] -translate-x-1/2 w-2 h-2 rounded-full bg-on-background" aria-hidden="true"></span>
+            <span class="absolute left-[45%] -translate-x-1/2 w-2 h-2 rounded-full bg-on-background" aria-hidden="true"></span>
+            <span class="absolute left-[56%] -translate-x-1/2 w-2 h-2 rounded-full bg-warning" aria-hidden="true"></span>
+
+            <!-- Hovered White Circular Knob + Thumbnail Preview Tooltip -->
+            <div class="absolute left-[64%] -translate-x-1/2 flex flex-col items-center">
+              <!-- Tooltip Thumbnail Preview ('66:12') -->
+              <div class="absolute bottom-8 w-48 rounded-md bg-elevated border border-outline p-1.5 shadow-2xl pointer-events-none">
+                <div class="relative aspect-video rounded-sm overflow-hidden bg-background">
+                  <img src="images/image_2.png" alt="Preview at 66:12" class="w-full h-full object-cover">
+                  <span class="absolute bottom-1.5 right-1.5 px-2 py-0.5 rounded-sm bg-background/95 text-[15px] leading-snug font-semibold text-on-background tabular-nums">66:12</span>
+                </div>
+              </div>
+              <span class="w-5 h-5 rounded-full bg-on-background border-2 border-primary shadow-md" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <!-- Left & Right Timeline Labels -->
+          <div class="flex items-center justify-between mt-3">
+            <span class="text-[16px] leading-snug text-secondary tabular-nums">-1:07:12 behind live</span>
+            <span class="px-3 py-1 rounded-sm bg-primary/20 border border-primary text-on-surface text-[15px] leading-snug font-bold uppercase tracking-wider">LIVE</span>
+          </div>
+        </div>
+
+        <!-- Transport & Utility Controls Row (>=44px buttons, 20px horizontal padding, 16px gaps) -->
+        <div class="flex items-center justify-between gap-4">
+          <!-- Left Group -->
+          <div class="flex items-center gap-4">
+            <!-- Play/Pause (Currently hovered showing 'Pause (Space)' tooltip) -->
+            <div class="relative flex flex-col items-center">
+              <div role="tooltip" class="absolute -top-11 left-0 px-3 py-1.5 rounded bg-elevated border border-outline text-on-elevated text-[15px] leading-snug font-medium whitespace-nowrap shadow-lg">
+                Pause (Space)
+              </div>
+              <button type="button" aria-label="Pause (Space)" class="w-12 h-12 rounded-full bg-primary text-on-primary ring-2 ring-on-background/40 hover:bg-primary/90 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-live flex items-center justify-center shadow-lg transition-transform duration-state-change">
+                <span class="material-symbols-outlined text-[28px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">pause</span>
+              </button>
+            </div>
+
+            <button type="button" aria-label="Rewind 30 seconds" class="min-w-[44px] min-h-[44px] rounded bg-surface border border-outline flex items-center justify-center text-on-surface hover:bg-elevated active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-live transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">replay_30</span>
+            </button>
+
+            <button type="button" aria-label="Forward 30 seconds" class="min-w-[44px] min-h-[44px] rounded bg-surface border border-outline flex items-center justify-center text-on-surface hover:bg-elevated active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-live transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">forward_30</span>
+            </button>
+
+            <button type="button" class="min-h-[44px] px-5 rounded bg-elevated border border-outline inline-flex items-center gap-2.5 text-on-elevated hover:border-secondary active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-live transition-colors duration-state-change">
+              <span class="w-2.5 h-2.5 rounded-full bg-primary" aria-hidden="true"></span>
+              <span class="text-[17px] leading-snug font-medium">Go live</span>
+            </button>
+
+            <!-- Volume Icon + 70% Horizontal Slider -->
+            <div class="flex items-center gap-3 pl-2">
+              <button type="button" aria-label="Mute volume" class="min-w-[44px] min-h-[44px] rounded flex items-center justify-center text-on-surface hover:bg-elevated focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">volume_up</span>
+              </button>
+              <div class="w-28 h-2 rounded-full bg-surface border border-outline relative flex items-center" role="slider" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70">
+                <div class="h-full w-[70%] rounded-full bg-on-background"></div>
+                <span class="absolute left-[70%] -translate-x-1/2 w-4 h-4 rounded-full bg-on-background shadow" aria-hidden="true"></span>
+              </div>
+            </div>
+
+            <span class="text-[17px] leading-snug font-medium text-on-surface tabular-nums pl-2">01:07:12 / LIVE</span>
+          </div>
+
+          <!-- Right Group -->
+          <div class="flex items-center gap-4">
+            <button type="button" aria-label="Subtitles CC" class="min-w-[44px] min-h-[44px] px-3 rounded bg-surface border border-outline flex items-center justify-center text-on-surface hover:bg-elevated focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">closed_caption</span>
+            </button>
+
+            <button type="button" aria-label="Audio track" class="min-w-[44px] min-h-[44px] rounded bg-surface border border-outline flex items-center justify-center text-on-surface hover:bg-elevated focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">audiotrack</span>
+            </button>
+
+            <button type="button" aria-label="Video quality Auto 1080p" class="min-h-[44px] px-5 rounded bg-surface border border-outline inline-flex items-center gap-2 text-on-surface hover:bg-elevated focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">hd</span>
+              <span class="text-[17px] leading-snug font-medium tabular-nums">Auto 1080p</span>
+            </button>
+
+            <button type="button" aria-label="Picture in picture" class="min-w-[44px] min-h-[44px] rounded bg-surface border border-outline flex items-center justify-center text-on-surface hover:bg-elevated focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">picture_in_picture_alt</span>
+            </button>
+
+            <!-- Channel list (toggled on, cyan underline) -->
+            <button id="channel-list-toggle" type="button" aria-pressed="true" class="min-h-[44px] px-5 rounded-t bg-elevated border-x border-t border-outline border-b-2 border-b-live inline-flex items-center gap-2 text-on-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+              <span class="material-symbols-outlined text-[20px] text-live" aria-hidden="true">list</span>
+              <span class="text-[17px] leading-snug font-medium">Channel list</span>
+            </button>
+
+            <button type="button" aria-label="Fullscreen" class="min-w-[44px] min-h-[44px] rounded bg-surface border border-outline flex items-center justify-center text-on-surface hover:bg-elevated focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">fullscreen</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- RIGHT DOCKED PANEL (420px, solid #16161C, 1px outline) -->
+    <aside id="channel-zap-panel" aria-label="Channel zap list" class="w-[420px] shrink-0 bg-surface border-l border-outline flex flex-col relative">
+      <!-- Panel Header -->
+      <div class="px-4 py-4 border-b border-outline flex items-center justify-between">
+        <h2 class="text-[26px] leading-snug font-bold text-on-surface">Channels</h2>
+        <button type="button" aria-label="Close channels panel" class="min-w-[44px] min-h-[44px] rounded flex items-center justify-center text-secondary hover:bg-elevated hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Search + Filter Tabs (16px padding) -->
+      <div class="p-4 border-b border-outline flex flex-col gap-4">
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined text-[20px] text-secondary absolute left-4 pointer-events-none" aria-hidden="true">search</span>
+          <label for="channel-search" class="sr-only">Search channels</label>
+          <input id="channel-search" type="search" placeholder="Search channels" class="w-full min-h-[44px] bg-background border border-outline rounded pl-11 pr-4 text-[17px] leading-snug text-on-background placeholder:text-secondary focus:outline-none focus:border-live focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+        </div>
+
+        <div role="tablist" aria-label="Channel filters" class="grid grid-cols-3 gap-2 bg-background p-1.5 rounded border border-outline">
+          <button role="tab" aria-selected="true" class="min-h-[44px] px-5 rounded-sm bg-elevated text-on-surface text-[17px] leading-snug font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">All</button>
+          <button role="tab" aria-selected="false" class="min-h-[44px] px-5 rounded-sm text-secondary hover:text-on-surface text-[17px] leading-snug font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">Favorites</button>
+          <button role="tab" aria-selected="false" class="min-h-[44px] px-5 rounded-sm text-secondary hover:text-on-surface text-[17px] leading-snug font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">Country</button>
+        </div>
+      </div>
+
+      <!-- Channel Rows (>=64px tall each, 17px labels, 16px secondary, 12px between lines, 16px padding) -->
+      <div class="flex-1 overflow-y-auto divide-y divide-outline">
+        <!-- Row 101 -->
+        <button type="button" class="w-full min-h-[84px] px-4 py-3 flex items-center gap-4 hover:bg-elevated/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-live text-left relative">
+          <span class="w-9 text-[17px] leading-snug font-medium text-secondary tabular-nums shrink-0">101</span>
+          <div class="w-10 h-10 rounded bg-background border border-outline flex items-center justify-center shrink-0 text-[14px] leading-snug font-semibold text-on-surface">TF1</div>
+          <div class="flex-1 min-w-0 flex flex-col gap-3">
+            <span class="text-[17px] leading-snug font-medium text-on-surface truncate">TF1 France</span>
+            <span class="text-[16px] leading-snug text-secondary truncate">Le Journal de 20h</span>
+          </div>
+        </button>
+
+        <!-- Row 102 -->
+        <button type="button" class="w-full min-h-[84px] px-4 py-3 flex items-center gap-4 hover:bg-elevated/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-live text-left relative">
+          <span class="w-9 text-[17px] leading-snug font-medium text-secondary tabular-nums shrink-0">102</span>
+          <div class="w-10 h-10 rounded bg-background border border-outline flex items-center justify-center shrink-0 text-[14px] leading-snug font-semibold text-on-surface">BBC</div>
+          <div class="flex-1 min-w-0 flex flex-col gap-3">
+            <span class="text-[17px] leading-snug font-medium text-on-surface truncate">BBC One UK</span>
+            <span class="text-[16px] leading-snug text-secondary truncate">Planet Earth III: Highlands</span>
+          </div>
+        </button>
+
+        <!-- Row 106: CURRENTLY PLAYING (Red left bar + Elevated background) -->
+        <button type="button" aria-current="true" class="w-full min-h-[84px] px-4 py-3 flex items-center gap-4 bg-elevated border-l-4 border-l-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-live text-left relative">
+          <span class="w-9 text-[17px] leading-snug font-semibold text-on-elevated tabular-nums shrink-0">106</span>
+          <div class="w-10 h-10 rounded bg-surface border border-outline flex items-center justify-center shrink-0 text-[14px] leading-snug font-semibold text-on-surface">beIN</div>
+          <div class="flex-1 min-w-0 flex flex-col gap-3">
+            <span class="text-[17px] leading-snug font-semibold text-on-elevated truncate">beIN Sports 1</span>
+            <span class="text-[16px] leading-snug text-secondary truncate">PSG vs Real Madrid</span>
+          </div>
+        </button>
+
+        <!-- Row 107: VISIBLE HOVER STATE (44x44 play button + star button at right) -->
+        <div class="w-full min-h-[84px] px-4 py-3 flex items-center gap-4 bg-elevated/80 ring-1 ring-inset ring-outline relative">
+          <span class="w-9 text-[17px] leading-snug font-medium text-on-surface tabular-nums shrink-0">107</span>
+          <div class="w-10 h-10 rounded bg-background border border-outline flex items-center justify-center shrink-0 text-[14px] leading-snug font-semibold text-on-surface">C+F</div>
+          <div class="flex-1 min-w-0 flex flex-col gap-3">
+            <span class="text-[17px] leading-snug font-medium text-on-surface truncate">Canal+ Foot</span>
+            <span class="text-[16px] leading-snug text-secondary truncate">Ligue 1 Show</span>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <button type="button" aria-label="Play Canal+ Foot" class="min-w-[44px] min-h-[44px] rounded bg-primary text-on-primary flex items-center justify-center hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+              <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+            </button>
+            <button type="button" aria-label="Favorite Canal+ Foot" class="min-w-[44px] min-h-[44px] rounded bg-surface border border-outline text-on-surface flex items-center justify-center hover:border-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">star</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Row 108 (Context menu target) -->
+        <button type="button" class="w-full min-h-[84px] px-4 py-3 flex items-center gap-4 hover:bg-elevated/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-live text-left relative">
+          <span class="w-9 text-[17px] leading-snug font-medium text-secondary tabular-nums shrink-0">108</span>
+          <div class="w-10 h-10 rounded bg-background border border-outline flex items-center justify-center shrink-0 text-[14px] leading-snug font-semibold text-on-surface">EURO</div>
+          <div class="flex-1 min-w-0 flex flex-col gap-3">
+            <span class="text-[17px] leading-snug font-medium text-on-surface truncate">Eurosport 1</span>
+            <span class="text-[16px] leading-snug text-secondary truncate">Tour de France: Alpine Stage</span>
+          </div>
+        </button>
+
+        <!-- Row 109 -->
+        <button type="button" class="w-full min-h-[84px] px-4 py-3 flex items-center gap-4 hover:bg-elevated/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-live text-left relative">
+          <span class="w-9 text-[17px] leading-snug font-medium text-secondary tabular-nums shrink-0">109</span>
+          <div class="w-10 h-10 rounded bg-primary border border-primary flex items-center justify-center shrink-0 text-[14px] leading-snug font-semibold text-on-primary">ESPN</div>
+          <div class="flex-1 min-w-0 flex flex-col gap-3">
+            <span class="text-[17px] leading-snug font-medium text-on-surface truncate">ESPN US</span>
+            <span class="text-[16px] leading-snug text-secondary truncate">NBA: Celtics vs Lakers</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- OPEN RIGHT-CLICK CONTEXT MENU OVER CHANNEL ROW (elevated #1F1F28, 1px outline, >=44px rows) -->
+      <div role="menu" aria-label="Channel context menu" class="absolute right-4 bottom-4 z-30 w-[260px] bg-elevated border border-outline rounded-md shadow-2xl py-2">
+        <button type="button" role="menuitem" class="w-full min-h-[44px] px-5 text-left flex items-center gap-3 text-on-elevated bg-surface/60 hover:bg-primary hover:text-on-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+          <span class="text-[17px] leading-snug font-medium">Play</span>
+        </button>
+        <button type="button" role="menuitem" class="w-full min-h-[44px] px-5 text-left flex items-center gap-3 text-on-elevated hover:bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">open_in_new</span>
+          <span class="text-[17px] leading-snug font-medium">Play in new window</span>
+        </button>
+        <button type="button" role="menuitem" class="w-full min-h-[44px] px-5 text-left flex items-center gap-3 text-on-elevated hover:bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">star</span>
+          <span class="text-[17px] leading-snug font-medium">Add to favorites</span>
+        </button>
+        <button type="button" role="menuitem" class="w-full min-h-[44px] px-5 text-left flex items-center gap-3 text-on-elevated hover:bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">info</span>
+          <span class="text-[17px] leading-snug font-medium">Channel info</span>
+        </button>
+        <div class="my-1.5 border-t border-outline" aria-hidden="true"></div>
+        <button type="button" role="menuitem" class="w-full min-h-[44px] px-5 text-left flex items-center gap-3 text-warning hover:bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">flag</span>
+          <span class="text-[17px] leading-snug font-medium">Report a problem</span>
+        </button>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- BOTTOM STATUS BAR (44px, 40px horizontal padding, >=15px text) -->
+  <footer class="h-11 bg-surface border-t border-outline px-10 flex items-center justify-between gap-6 shrink-0 select-none">
+    <div class="flex items-center gap-6">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-success" aria-hidden="true"></span>
+        <span class="text-[15px] leading-snug font-medium text-on-surface tabular-nums">Connected - 12.4 Mbps</span>
+      </div>
+      <span class="h-4 w-px bg-outline" aria-hidden="true"></span>
+      <span class="text-[15px] leading-snug text-secondary">Source: <strong class="text-on-surface font-medium">Xtream Main Server</strong></span>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <span class="text-[15px] leading-snug text-secondary tabular-nums">Space play/pause, F fullscreen, Up/Down change channel</span>
+    </div>
+  </footer>
+
+
+
+</body></html>

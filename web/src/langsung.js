@@ -40,7 +40,7 @@ const GAGAL = {
   diacak: { ikon: "lock", warna: "var(--warning)", judul: "Siaran ini diacak / butuh izin",
     desk: "Penyiar membatasi siaran ini (diacak atau hanya untuk wilayah tertentu), jadi belum bisa diputar di sini." },
   format: { ikon: "info", warna: "var(--live)", judul: "Format siaran tidak didukung browser",
-    desk: "Channel ini memakai format yang tidak bisa dibuka browser. Coba sumber lain atau aplikasi NUSA TV di Windows/Android." },
+    desk: "Channel ini memakai format yang tidak bisa dibuka browser. Coba sumber lain atau aplikasi Devizcomp di Windows/Android." },
   offline: { ikon: "globe", warna: "var(--teks2)", judul: "Anda sedang offline",
     desk: "Periksa Wi-Fi atau data seluler. Siaran akan dicoba lagi otomatis saat koneksi kembali." },
   kosong: { ikon: "info", warna: "var(--teks2)", judul: "Channel ini belum punya sumber siaran",
@@ -204,9 +204,9 @@ async function putarKanal(ch, opsi = {}) {
       return;
     }
   }
-  document.title = `${ch.nama} — TV Langsung — NUSA TV`;
+  document.title = `${ch.nama} — TV Langsung — Devizcomp`;
   const u = new URL(location.href);
-  u.searchParams.set("negara", ch.negara); u.searchParams.set("ch", ch.id);
+  u.searchParams.set("negara", ch._olahraga ? "_OR" : ch.negara); u.searchParams.set("ch", ch.id);
   history.replaceState(null, "", u);
   pindahKarena = null;
   pemutar.putar(ch);
@@ -607,8 +607,6 @@ function htmlBaris(c, w) {
   const bhs = (c.bahasa || [])[0];
   const kodeBahasa = bhs ? String(bhs).slice(0, 3).toUpperCase() : String(c.negara || "").toUpperCase();
   const judulBahasa = bhs ? namaBahasa(bhs) : namaNegara(c.negara, c.negaraNama);
-  const rentangJam = `${jam(w.awal)} - ${jam(w.akhir)}`;
-  const judul = `Siaran langsung ${katUtama(c)}`;
   return `
     <div class="epg-baris ${diputar ? "diputar" : ""}" data-id="${esc(c.id)}">
       <div class="kolom-kanal" tabindex="0" role="button" data-putar aria-label="Putar ${esc(c.nama)}">
@@ -619,13 +617,8 @@ function htmlBaris(c, w) {
           <div class="bahasa-kanal">${bendera(c.negara)}<span title="${esc(judulBahasa)}">${esc(kodeBahasa)}</span><span class="ket-putar" ${diputar ? "" : "hidden"}>· Diputar</span>${pernahGagal(c.id) ? `<span title="Baru-baru ini gagal diputar" style="color:var(--warning)">· sempat gagal</span>` : ""}</div>
         </div>
       </div>
-      <div class="epg-acara">
-        <div class="blok" tabindex="0" role="button" data-putar aria-label="Tonton ${esc(c.nama)}: ${esc(judul)}, ${rentangJam}. Jadwal acara rinci belum tersedia.">
-          <span class="judul potong">${esc(judul)}</span>
-          <span class="jam angka potong">${rentangJam}${w.persen == null ? " · jadwal acara belum tersedia" : ` · ${esc(katSemua(c))}`}</span>
-          ${w.persen != null ? `<div class="bilah-blok" aria-hidden="true"><div style="width:${w.persen.toFixed(1)}%"></div></div>` : ""}
-        </div>
-      </div>
+      <span class="kat-kanal teks2 potong">${esc(katSemua(c))}</span>
+      <button type="button" class="tombol ${diputar ? "tombol-utama" : "tombol-kedua"} tonton-baris" data-putar aria-label="Tonton ${esc(c.nama)}">${ikon("play")}<span>${diputar ? "Diputar" : "Tonton"}</span></button>
     </div>`;
 }
 
@@ -641,22 +634,13 @@ function gambarPanduan() {
   saringPanduan();
   const epg = $("#epg");
   const w = waktuJendela();
-  mulaiJendela = jendelaWaktu().mulai.getTime();
-  const slot = Array.from({ length: 6 }, (_, i) => jam(new Date(w.awal.getTime() + i * 30 * 60000)));
-  const sekarang = new Date();
   const kosong = !hasilPanduan.length;
   const adaSaring = $("#cariPanduan").value.trim() || $("#pilihGenre").value;
   epg.innerHTML = `
     <div class="epg-kepala">
-      <div class="kolom-kanal"><span>Channel</span><span class="angka">${angka(hasilPanduan.length)} langsung</span></div>
-      <div class="penggaris">
-        ${slot.map((s) => `<div class="angka">${s}</div>`).join("")}
-        ${w.persen != null ? `<span class="lencana-sekarang angka" id="lencanaSekarang" style="left:${w.persen.toFixed(2)}%"><span class="titik" aria-hidden="true"></span><span>${jam(sekarang)}</span></span>` : ""}
-      </div>
+      <div class="kolom-kanal"><span>Channel</span><span class="angka">${angka(hasilPanduan.length)} siaran langsung</span></div>
     </div>
     <div class="epg-badan">
-      ${hariKe !== 0 ? `<p class="ringkas" style="padding:16px 20px;border-bottom:1px solid var(--outline);background:var(--surface)">Penyiar belum mengirim jadwal acara untuk ${esc(labelHari(hariKe).toLowerCase())}. Semua channel di bawah siaran langsung 24 jam — pilih satu untuk menonton sekarang.</p>` : ""}
-      ${w.persen != null && !kosong ? `<div class="garis-sekarang" aria-hidden="true"><div id="garisSekarang" style="left:${w.persen.toFixed(2)}%"></div></div>` : ""}
       ${kosong ? `<div style="padding:32px 20px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center">
           <h2 class="judul-sub">${adaSaring ? "Tidak ada channel yang cocok" : `Belum ada channel di ${esc(namaNegara(kodePanduan))}`}</h2>
           <p class="ringkas">${adaSaring ? "Coba kata lain, atau pilih Semua genre." : "Pilih negara lain, atau periksa pengaturan kontrol orang tua."}</p>
@@ -679,7 +663,7 @@ function tambahBaris() {
 
 /** Tiap 30 detik: geser garis "sekarang" tanpa menggambar ulang (kecuali jendela 3 jam berganti). */
 function perbaruiWaktu() {
-  if (hariKe !== 0) return;
+  return; // daftar sederhana: tidak ada garis waktu lagi
   if (jendelaWaktu().mulai.getTime() !== mulaiJendela) { if (!$(".pratinjau.tampil")) gambarPanduan(); return; }
   const { persen } = jendelaWaktu();
   const l = $("#lencanaSekarang");
@@ -762,7 +746,7 @@ function pasangPanduan() {
   });
   const bisaHover = window.matchMedia("(hover: hover) and (pointer: fine)");
   epg.addEventListener("mouseover", (e) => {
-    if (!bisaHover.matches) return;
+    if (!bisaHover.matches || !e.target.closest(".blok")) return;
     const blok = e.target.closest(".blok");
     if (!blok || blok.contains(e.relatedTarget)) return;
     const ch = cari(blok);
@@ -781,7 +765,7 @@ function pasangPanduan() {
 
   // tab hari (panah kiri/kanan berpindah tab)
   const tab = $("#tabHari");
-  tab.addEventListener("click", (e) => { const b = e.target.closest("[data-hari]"); if (b) pilihHari(Number(b.dataset.hari)); });
+  if (tab) tab.addEventListener("click", (e) => { const b = e.target.closest("[data-hari]"); if (b) pilihHari(Number(b.dataset.hari)); });
   tab.addEventListener("keydown", (e) => {
     const arah = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
     if (arah) { e.preventDefault(); pilihHari((hariKe + arah + 4) % 4, true); }
@@ -841,9 +825,11 @@ async function isiPilihNegara(kode) {
     const indeks = await ambilIndeks();
     const daftar = [
       ...(playlistSaya().length ? [{ negara: KODE_PLAYLIST, nama: "Playlist saya", jumlah: playlistSaya().reduce((a, p) => a + (p.jumlah || 0), 0) }] : []),
+      { negara: "_OR", nama: "Olahraga (semua negara)", jumlah: 0 },
       ...(indeks.negara || []),
-    ].map((n) => ({ ...n, label: namaNegara(n.negara, n.nama) }));
-    const [atas, sisa] = [daftar.filter((n) => n.negara === KODE_PLAYLIST || n.negara === "ID"), daftar.filter((n) => n.negara !== KODE_PLAYLIST && n.negara !== "ID")];
+    ].map((n) => ({ ...n, label: n.negara === "_OR" ? n.nama : namaNegara(n.negara, n.nama) }));
+    const diAtas = (n) => n.negara === KODE_PLAYLIST || n.negara === "_OR" || n.negara === "ID";
+    const [atas, sisa] = [daftar.filter(diAtas), daftar.filter((n) => !diAtas(n))];
     sisa.sort((a, b) => a.label.localeCompare(b.label, "id"));
     const semua = [...atas, ...sisa];
     if (!semua.some((n) => n.negara === kode)) semua.unshift({ negara: kode, label: namaNegara(kode), jumlah: 0 });
@@ -874,6 +860,8 @@ function galatPanduan(pesan) {
 /** Muat channel satu negara untuk panduan. Selesai dengan daftar channel atau null kalau gagal. */
 async function muatPanduan(kode) {
   kodePanduan = kode;
+  const labelNegara = $("#labelNegara");
+  if (labelNegara) labelNegara.textContent = namaNegara(kode);
   const pilih = $("#pilihNegara");
   if ([...pilih.options].some((o) => o.value === kode)) pilih.value = kode;
   kerangkaPanduan();
@@ -940,7 +928,15 @@ export async function mulai() {
   gambarHari();
   pasangPanduan();
 
-  document.addEventListener("nusatv:negara", (e) => muatPanduan(e.detail));
+  document.addEventListener("nusatv:negara", (e) => {
+    const k = String(e.detail || "");
+    if (!k) {
+      const label = $("#labelNegara");
+      if (label && kodePanduan) label.textContent = namaNegara(kodePanduan);
+      return;
+    }
+    muatPanduan(k);
+  });
   document.addEventListener("nusatv:saring", () => {
     if (!kodePanduan) return;
     ambilNegara(kodePanduan).then((d) => { semuaPanduan = (d.channel || []).filter(bolehTampil); isiGenre(); gambarPanduan(); }).catch(() => {});

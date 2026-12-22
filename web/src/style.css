@@ -1,4 +1,4 @@
-/* NUSA TV — tampilan web (tema gelap saja).
+/* Devizcomp — tampilan web (tema gelap saja).
    Nilai di bawah hanyalah cadangan; saat aplikasi jalan, src/inti.js membaca
    ../data/schema/tema.json lalu menimpa variabel warna, radius, huruf, dan ukuran tombol.
    Ukuran teks memakai rem: 1rem = huruf dasar (18px normal, 22px "Huruf lebih besar"). */
@@ -154,7 +154,11 @@ input[type="search"]::-webkit-search-cancel-button{ display:none; }
   padding:0 var(--tepi); display:flex; align-items:center; justify-content:space-between; gap:16px; }
 .kepala-kiri{ display:flex; align-items:center; gap:12px; min-width:0; }
 .logo{ display:flex; align-items:center; flex:0 0 auto; border-radius:var(--r); padding:4px 0; }
-.logo svg{ height:64px; width:64px; display:block; font-family:Inter, "Segoe UI", system-ui, sans-serif; }
+.logo .logo-lebar{ height:44px; width:auto; display:block; }
+.logo .logo-simbol{ display:none; height:40px; width:40px; }
+
+/* Di bawah 768 px lockup tidak muat bersama tombol kepala: pakai simbol resmi saja. */
+@media (max-width:767px){ .logo .logo-lebar{ display:none; } .logo .logo-simbol{ display:block; } }
 .navigasi{ display:none; align-items:center; gap:10px; }
 .navigasi a{ height:var(--kepala); display:inline-flex; align-items:center; padding:0 4px; border-bottom:2px solid transparent;
   color:var(--teks2); font-size:1rem; font-weight:500; white-space:nowrap; transition:color var(--cepat); }
@@ -203,6 +207,9 @@ input[type="search"]::-webkit-search-cancel-button{ display:none; }
 .kepala.padat-cari .kepala-kiri{ gap:8px; }
 .kepala.padat-cari #tombolNegara .ikon-kecil{ display:none; }
 .kepala.padat-cari #tombolNegara{ padding:0; width:var(--sentuh); justify-content:center; }
+/* Saat pencarian terbuka (halaman Channel) tombol huruf besar cukup ikon, supaya navigasi utama tetap terlihat. */
+.kepala.padat-cari [data-saklar-huruf] .label{ display:none; }
+.kepala.padat-cari [data-saklar-huruf]{ padding:0; width:var(--sentuh); justify-content:center; }
 .kepala.padat-cari{ gap:10px; }
 .kepala.padat-2 .navigasi{ display:none; }
 .kepala.padat-2 .tombol-menu{ display:block !important; }
@@ -481,6 +488,17 @@ main{ flex:1; display:flex; flex-direction:column; }
 .pratinjau p{ font-size:.944rem; color:var(--teks2); }
 .lebih-banyak{ display:flex; justify-content:center; padding:24px; border-top:1px solid var(--outline); }
 
+/* ---------- Jelajah kategori & negara ---------- */
+.jelajah-beranda{ display:flex; flex-direction:column; gap:20px; }
+.jelajah-alat,.tab-kategori-alat{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px 24px; }
+.pilihan-negara{ display:flex; align-items:center; gap:12px; font-weight:600; white-space:nowrap; }
+.pilihan-negara .pilihan{ min-width:220px; max-width:100%; }
+@media (max-width:639px){ .pilihan-negara{ width:100%; } .pilihan-negara .pilihan{ flex:1; min-width:0; } }
+.jelajah-beranda .baris-aksi{ gap:12px 14px; }
+#chipKategori .chip,.tab-kategori .chip{ min-height:var(--sentuh); padding:0 22px; gap:8px; }
+.tab-kategori-baris{ display:flex; flex-direction:column; gap:20px; }
+.tab-kategori{ display:flex; flex-wrap:wrap; gap:12px 14px; }
+
 /* ---------- Direktori channel ---------- */
 .dir-judul{ display:flex; flex-direction:column; gap:24px; padding-bottom:32px; border-bottom:1px solid var(--outline); }
 @media (min-width:1024px){ .dir-judul{ flex-direction:row; align-items:flex-end; justify-content:space-between; } }
@@ -597,7 +615,8 @@ main{ flex:1; display:flex; flex-direction:column; }
 .kartu-langkah > div:first-child,.kartu-langkah > form{ display:flex; flex-direction:column; gap:24px; }
 .langkah-label{ display:flex; align-items:center; justify-content:space-between; gap:16px; color:var(--live); font-weight:600; }
 .langkah-label .logo-kecil{ background:var(--bg); border-radius:var(--r-md); padding:0; }
-.langkah-label .logo-kecil svg{ height:64px; width:64px; display:block; font-family:Inter, "Segoe UI", system-ui, sans-serif; }
+.langkah-label .logo-kecil img{ height:44px; width:auto; display:block; }
+.langkah-label .logo-kecil .logo-simbol{ display:none; }
 .atau{ display:flex; align-items:center; gap:16px; color:var(--teks2); font-size:.944rem; }
 .atau::before,.atau::after{ content:""; flex:1; height:1px; background:var(--outline); }
 .baris-ingat{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; }
@@ -746,8 +765,6 @@ html[data-ukuran="normal"] .kartu-langkah .segmen[role="tablist"] button{ flex:1
 }
 @media (max-width:639px){
   .kepala{ gap:8px; }
-  .logo svg{ height:56px; width:56px; }
-  html[data-ukuran="besar"] .logo svg,html[data-ukuran="ekstra"] .logo svg{ height:52px; width:52px; }
   .kepala-kanan{ gap:4px; }
   .pil-profil .ikon-kecil{ display:none; }
   .kepala .pil-profil{ width:var(--sentuh); padding:0 !important; justify-content:center; }
@@ -769,3 +786,175 @@ html[data-ukuran="normal"] .kartu-langkah .segmen[role="tablist"] button{ flex:1
 @media (max-width:1023px){
   .pemutar:has(.status-pemutar .kartu-status) .info-kanal{ opacity:0; pointer-events:none; }
 }
+
+/* ---------- Halaman Olahraga & Aplikasi ---------- */
+.halaman-isi{ padding-top:48px; padding-bottom:64px; gap:40px; }
+.halaman-isi .dir-judul{ flex-direction:column; }
+@media (min-width:1024px){ .halaman-isi .dir-judul{ flex-direction:row; align-items:flex-end; justify-content:space-between; } }
+.halaman-isi .konten{ display:flex; flex-direction:column; gap:64px; }
+button.lihat-semua{ color:var(--teks2); }
+.catatan-sumber{ max-width:65ch; }
+.kisi-aplikasi{ display:grid; grid-template-columns:1fr; gap:24px; }
+@media (min-width:640px){ .kisi-aplikasi{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (min-width:1024px){ .kisi-aplikasi{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media (min-width:1280px){ .kisi-aplikasi{ grid-template-columns:repeat(4,minmax(0,1fr)); } }
+.kartu-aplikasi{ display:flex; align-items:center; gap:20px; min-height:calc(var(--sentuh) + 48px); padding:20px; border-radius:var(--r-md);
+  background:var(--surface); border:1px solid var(--outline); transition:transform var(--cepat), background var(--cepat), border-color var(--cepat); }
+.kartu-aplikasi:hover{ transform:scale(1.02); background:var(--elevated); border-color:var(--outline-kuat); }
+.kartu-aplikasi:focus-visible{ border-color:var(--live); }
+.ubin-aplikasi{ flex:0 0 auto; width:64px; height:64px; border-radius:var(--r-md); background:var(--warna); color:#fff;
+  display:flex; align-items:center; justify-content:center; font-size:1.667rem; font-weight:800; letter-spacing:-.02em; }
+.nama-aplikasi{ font-size:1rem; font-weight:600; }
+.buka-aplikasi{ margin-left:auto; color:var(--teks2); display:inline-flex; }
+
+/* =====================================================================
+   HP & APK (<= 767 px) — tata letak rapi dan mudah dipakai jempol
+   ===================================================================== */
+.nav-bawah{ display:none; }
+.tombol-saring-hp{ display:none; }
+.kartu-aplikasi:hover{ transform:none; }
+@media (max-width:767px){
+  /* Menu bawah: 5 tujuan utama, selalu terlihat */
+  .nav-bawah{ display:grid; grid-template-columns:repeat(5,1fr); position:fixed; left:0; right:0; bottom:0; z-index:60;
+    background:var(--surface); border-top:1px solid var(--outline); padding-bottom:env(safe-area-inset-bottom, 0px); }
+  .nav-bawah a{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; min-height:64px;
+    color:var(--teks2); font-size:.722rem; font-weight:600; line-height:1.1; }
+  .nav-bawah a .ikon{ width:24px; height:24px; }
+  .nav-bawah a[aria-current="page"]{ color:var(--teks); box-shadow:inset 0 3px 0 var(--primary); }
+  body.ada-nav-bawah{ padding-bottom:calc(64px + env(safe-area-inset-bottom, 0px)); }
+  body.ada-nav-bawah .toast-wadah{ bottom:88px; }
+  .tombol-menu{ display:none !important; } /* menu atas tidak perlu: sudah ada menu bawah */
+
+  /* Baris pilihan (kategori, jenis olahraga, hari): satu baris geser, bukan tumpukan */
+  #chipKategori,#chipOlahraga,.tab-kategori,.tab-hari{ flex-wrap:nowrap !important; overflow-x:auto; scrollbar-width:none;
+    margin:0 calc(var(--tepi) * -1); padding:2px var(--tepi); scroll-snap-type:x proximity; gap:10px !important; }
+  #chipKategori::-webkit-scrollbar,#chipOlahraga::-webkit-scrollbar,.tab-kategori::-webkit-scrollbar,.tab-hari::-webkit-scrollbar{ display:none; }
+  #chipKategori .chip,#chipOlahraga .chip,.tab-kategori > *,.tab-hari button{ flex:0 0 auto; scroll-snap-align:start; padding:0 20px; white-space:nowrap; }
+
+  /* Kartu channel: 2 kolom ringkas */
+  .kisi.empat,.kisi.tiga{ grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:12px; }
+  .rel{ grid-auto-columns:46% !important; gap:12px; }
+  .kartu:hover,.kartu:focus-within{ transform:none; }
+  .kartu-isi{ padding:12px; gap:6px; }
+  .kartu-isi h3{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .kartu-isi .meta,.kartu-isi .negara{ font-size:.833rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
+  .kartu-isi .baris-meta{ min-height:0; }
+  .kartu-isi .baris-meta > :last-child:not(:first-child){ display:none; }
+  .baris-kepala h2{ font-size:1.222rem; }
+  .baris-kepala h2 .teks2{ display:block; font-size:.833rem !important; }
+  .konten,.halaman-isi .konten{ gap:40px !important; }
+  .halaman-isi{ padding-top:24px; gap:24px; }
+
+  /* Hero ringkas */
+  .hero-isi{ padding:28px var(--tepi) 32px; gap:14px; }
+  .hero .baris-aksi{ display:grid; grid-template-columns:1fr 1fr; gap:10px; width:100%; }
+  .hero .baris-aksi > :first-child{ grid-column:1 / -1; }
+  .hero .baris-aksi .tombol{ width:100%; padding:0 12px; }
+  .hero-desk{ display:none; }
+
+  /* Halaman Channel: saringan dilipat */
+  .tombol-saring-hp{ display:inline-flex; width:100%; }
+  .rel-saring:not(.terbuka){ display:none; }
+  #utama[style*="padding:64px"]{ padding-top:24px !important; gap:24px !important; }
+  .dir-judul{ gap:16px; padding-bottom:20px; }
+  .dir-judul .kanan{ gap:12px; }
+  .tab-kategori-alat .ringkas{ display:none; }
+
+  /* Pemutar di HP: video 16:9 di atas, info & tombol di bawahnya (tidak saling menimpa) */
+  .pemutar:not(:fullscreen){ height:auto !important; padding-top:56.25%; overflow:visible; border-bottom:0; }
+  .pemutar:not(:fullscreen) video,.pemutar:not(:fullscreen) .pemutar-latar{ inset:auto; top:0; left:0; right:0; height:auto; aspect-ratio:16/9; }
+  .pemutar:not(:fullscreen) .pemutar-tirai{ display:none; }
+  .pemutar:not(:fullscreen) .status-pemutar{ inset:auto; top:0; left:0; right:0; aspect-ratio:16/9; padding:12px; }
+  .pemutar:not(:fullscreen) .status-pemutar:has(.kartu-status){ position:static; aspect-ratio:auto; padding:16px var(--tepi) 0; }
+  .pemutar:not(:fullscreen) .kartu-status{ width:100%; padding:20px; }
+  .pemutar:not(:fullscreen) .kartu-status .baris-aksi{ display:grid; grid-template-columns:1fr; gap:10px; }
+  .pemutar:not(:fullscreen) .info-kanal{ position:static; margin:16px var(--tepi) 0; max-width:none; padding:14px; gap:14px; opacity:1 !important; pointer-events:auto !important; }
+  .pemutar:not(:fullscreen) .kendali{ position:static; padding:16px var(--tepi) 8px; gap:16px; opacity:1 !important; }
+  .pemutar:not(:fullscreen):has(.status-pemutar .kartu-status) .kendali{ display:none; }
+  .pemutar.diam .kendali,.pemutar.diam .info-kanal{ opacity:1; }
+  .pemutar.diam{ cursor:auto; }
+  .kendali .baris-kendali{ flex-wrap:nowrap; gap:8px; }
+  .kendali .kelompok{ flex-wrap:nowrap; gap:8px !important; }
+  #tMundur,#tMaju,#tTeks,#tAudio,#tTeater,.kendali .ber-tooltip{ display:none !important; }
+  #tLangsung span:last-child{ display:none; }
+  #tLangsung{ padding:0 16px; }
+  .kendali .tombol-pil{ padding:0 14px; }
+  .waktu-siaran .lencana{ display:none; }
+
+  /* Panduan di HP */
+  .panduan{ gap:20px; }
+  .alat-panduan{ padding:16px; gap:16px; }
+  .saring-panduan{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .saring-panduan .pilihan,.saring-panduan .isian,.saring-panduan .tombol{ width:100%; min-width:0; }
+  .saring-panduan #pilihNegara,.saring-panduan .isian{ grid-column:1 / -1; }
+  .kolom-kanal{ width:56% !important; flex-basis:56% !important; }
+  .epg-baris .kolom-kanal{ padding:12px; gap:10px; }
+  .epg-baris .nomor{ display:none; }
+  .penggaris > div:nth-child(n+3){ display:none; }
+  .epg-acara{ grid-template-columns:1fr 1fr; }
+
+  /* Aplikasi */
+  .kisi-aplikasi{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  .kartu-aplikasi{ flex-direction:column; align-items:flex-start; gap:12px; padding:16px; }
+  .kartu-aplikasi .buka-aplikasi{ display:none; }
+  .ubin-aplikasi{ width:56px; height:56px; font-size:1.444rem; }
+
+  /* Kaki halaman tidak perlu sepanjang di desktop */
+  .kaki-kolom{ display:none; }
+}
+
+/* YouTube di dalam aplikasi */
+dialog:has(.dialog-yt){ width:min(1000px, calc(100vw - 32px)); }
+.dialog-yt{ display:flex; flex-direction:column; gap:16px; }
+.bingkai-yt{ position:relative; width:100%; aspect-ratio:16/9; background:#000; border-radius:var(--r); overflow:hidden; }
+.bingkai-yt iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+.pilih-yt{ display:flex; gap:10px; overflow-x:auto; scrollbar-width:none; padding:2px; }
+.pilih-yt .chip{ flex:0 0 auto; white-space:nowrap; padding:0 20px; }
+button.kartu-aplikasi{ width:100%; text-align:left; color:inherit; font:inherit; cursor:pointer; }
+@media (max-width:767px){ dialog:has(.dialog-yt){ width:100vw; max-width:100vw; margin:0; height:100%; max-height:100%; border-radius:0; } }
+@media (max-width:767px){
+  #chipKategori,#chipOlahraga,.tab-kategori{ padding-left:var(--tepi) !important; padding-right:var(--tepi) !important; }
+  .kendali .baris-kendali{ flex-wrap:wrap !important; row-gap:10px; }
+  .kendali .kelompok.kanan{ flex-wrap:wrap !important; }
+  .saring-panduan{ display:grid !important; grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important; }
+  .saring-panduan > *{ width:100% !important; min-width:0 !important; }
+  .saring-panduan #pilihNegara,.saring-panduan .isian{ grid-column:1 / -1; }
+}
+
+.kartu-aplikasi > .tumpuk{ flex:1 1 auto; width:100%; overflow:hidden; }
+.kartu-aplikasi .ringkas.potong{ display:block; }
+@media (max-width:767px){
+  .saring-panduan #pilihNegara{ order:0; } .saring-panduan .isian{ order:1; } .saring-panduan #pilihGenre{ order:2; } .saring-panduan #tSekarang{ order:3; }
+  .hero-isi{ max-width:100% !important; width:100%; box-sizing:border-box; }
+  .hero .baris-aksi{ grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important; }
+  .hero .baris-aksi .tombol{ min-width:0; overflow:hidden; }
+  .hero .baris-aksi .tombol span{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+}
+
+/* Kartu kanal YouTube resmi (Olahraga) */
+.yt-resmi{ margin-bottom:24px; }
+.kartu-yt{ text-align:left; color:inherit; font:inherit; cursor:pointer; padding:0; overflow:hidden; border-radius:var(--r-md); }
+.yt-gambar{ display:flex; align-items:center; justify-content:center; background:radial-gradient(ellipse at 50% 40%, #3a0d10, var(--surface) 75%); }
+.yt-ikon{ width:64px; height:44px; border-radius:12px; background:#FF0000; color:#fff; display:flex; align-items:center; justify-content:center; }
+.yt-ikon .ikon{ width:24px; height:24px; }
+/* ===== Daftar channel sederhana (pengganti panduan per jam) ===== */
+.epg.sederhana .epg-kepala .kolom-kanal{ width:auto; flex:1; border-right:0; }
+.epg.sederhana .epg-baris{ align-items:center; gap:20px; padding-right:20px; min-height:88px; background:var(--surface); }
+.epg.sederhana .epg-baris .kolom-kanal{ width:auto; flex:1 1 auto; min-width:0; border-right:0; background:transparent; }
+.epg.sederhana .epg-baris.diputar{ background:var(--elevated); }
+.epg.sederhana .kat-kanal{ flex:0 1 240px; font-size:.944rem; }
+.epg.sederhana .tonton-baris{ flex:0 0 auto; min-width:140px; }
+@media (max-width:768px){
+  .epg.sederhana .kat-kanal{ display:none; }
+  .epg.sederhana .epg-baris .kolom-kanal{ width:auto !important; flex:1 1 auto !important; }
+  .epg.sederhana .tonton-baris{ min-width:0; padding:0 16px; }
+}
+.epg.sederhana .nomor{ display:none; }
+
+/* ===== Logo channel di atas latar putih supaya logo gelap tetap terlihat ===== */
+img.logo-kanal,.ubin-logo img,.hero-logo img,.pratinjau .gambar img,.pop-saran .ubin-logo img{
+  background:#fff; box-sizing:border-box; object-fit:contain; border-radius:var(--r,8px); }
+.ubin-logo img{ width:100%; height:100%; padding:4px; border-radius:inherit; }
+.kartu-gambar .logo-kanal{ padding:10px 14px; border-radius:12px; box-shadow:0 4px 16px rgba(0,0,0,.35); }
+.hero-logo img{ padding:28px 36px; border-radius:20px; opacity:1; max-height:60%; box-shadow:0 8px 40px rgba(0,0,0,.45); }
+.hero-logo{ z-index:1; } .hero-isi{ z-index:2; }

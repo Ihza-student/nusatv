@@ -1,0 +1,497 @@
+﻿<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NUSA TV â€” WEB-05 Sign in, Onboarding &amp; States</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0B0B0F',
+        'on-background': '#FFFFFF',
+        'surface': '#16161C',
+        'on-surface': '#FFFFFF',
+        'surface-elevated': '#1F1F28',
+        'on-surface-elevated': '#FFFFFF',
+        'surface-hover': '#272733',
+        'on-surface-hover': '#FFFFFF',
+        'primary': '#E50914',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#F40612',
+        'on-primary-hover': '#0D0D0D',
+        'live': '#22D3EE',
+        'on-live': '#0B0B0F',
+        'text-primary': '#FFFFFF',
+        'text-secondary': '#A1A1AA',
+        'success': '#22C55E',
+        'on-success': '#0B0B0F',
+        'warning': '#F59E0B',
+        'on-warning': '#0B0B0F',
+        'outline': '#303036',
+        'outline-strong': '#52525B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes skeletonPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+    .skeleton-shimmer {
+      animation: skeletonPulse 1.8s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col bg-background px-6 lg:px-[80px] py-[64px] gap-[64px] max-w-[1440px] mx-auto w-full" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- UPPER BAND: Sign in and onboarding -->
+    <section aria-labelledby="upper-band-caption" class="flex flex-col gap-[32px]">
+      <div class="flex items-center justify-between gap-[24px] border-b border-outline pb-[20px]">
+        <h1 id="upper-band-caption" class="font-headline text-[30px] leading-[38px] font-bold text-text-primary">
+          Sign in and onboarding
+        </h1>
+      </div>
+
+      <!-- Three Onboarding Cards Side by Side -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-[32px] items-stretch">
+
+        <!-- CARD 1: 1 Sign in -->
+        <article aria-labelledby="card-1-title" class="w-full bg-surface border border-outline rounded-md p-[28px] flex flex-col justify-between gap-[32px]">
+          <div class="flex flex-col gap-[24px]">
+            <div class="flex items-center justify-between gap-[16px]">
+              <span class="font-label text-[18px] leading-[24px] font-semibold text-live">1 Sign in</span>
+              <div class="flex items-center shrink-0 rounded bg-background px-2.5 py-1">
+                <svg width="192" height="44" viewBox="0 0 192 44" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DEVIZCOMP TV CHANNEL" class="h-[44px] w-auto block">
+<path d="M 31.8 11.9 A 14 14 0 1 0 31.8 32.1" stroke="#FF5B36" stroke-width="8" stroke-linecap="butt"></path>
+<circle cx="28.5" cy="22" r="4.6" fill="#FFFFFF"></circle>
+<g transform="translate(50, 21) skewX(-9)"><text x="0" y="0" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="19.5" font-weight="800" letter-spacing="0.9">DEVIZCOMP</text></g>
+<g transform="translate(50, 33) skewX(-9)"><text x="0" y="0" fill="#A1A1AA" font-family="Inter, sans-serif" font-size="7.2" font-weight="600" letter-spacing="3.2">TV CHANNEL</text></g>
+<line x1="50" y1="39" x2="170" y2="39" stroke="#FFFFFF" stroke-width="1.5"></line>
+<line x1="170" y1="39" x2="184" y2="39" stroke="#FF5B36" stroke-width="1.5"></line>
+</svg>
+              </div>
+            </div>
+
+            <h2 id="card-1-title" class="font-display text-[30px] leading-[38px] font-bold text-text-primary">Welcome back</h2>
+
+            <!-- Email Field (56px tall) -->
+            <div class="flex flex-col gap-[14px]">
+              <label for="signin-email" class="text-[18px] font-medium text-text-primary">
+                <span>Email</span>
+              </label>
+              <input id="signin-email" type="email" value="bapak@nusafamily.id" class="w-full min-h-[56px] h-[56px] rounded bg-surface-elevated border border-outline px-[20px] text-[18px] text-text-primary focus:border-live focus:ring-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+            </div>
+
+            <!-- Password Field (56px tall, dots only, eye icon) -->
+            <div class="flex flex-col gap-[14px]">
+              <label for="signin-password" class="text-[18px] font-medium text-text-primary">
+                <span>Password</span>
+              </label>
+              <div class="relative flex items-center">
+                <input id="signin-password" type="password" value="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" class="w-full min-h-[56px] h-[56px] rounded bg-surface-elevated border border-outline pl-[20px] pr-14 text-[18px] text-text-primary focus:border-live focus:ring-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+                <button type="button" aria-label="Show password" class="absolute right-2 w-11 h-11 rounded text-text-secondary hover:text-text-primary inline-flex items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Remember me + Forgot password -->
+            <div class="flex flex-wrap items-center justify-between gap-[16px]">
+              <label class="inline-flex items-center gap-[12px] cursor-pointer py-1">
+                <input type="checkbox" checked class="w-5 h-5 rounded-sm bg-surface-elevated border-outline-strong text-primary focus:ring-live">
+                <span class="font-label text-[17px] text-text-primary">Remember me</span>
+              </label>
+              <a href="#forgot-password" class="text-[17px] text-live hover:underline rounded py-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+                <span>Forgot password</span>
+              </a>
+            </div>
+
+            <!-- Sign in Button (56px tall) -->
+            <button type="button" class="w-full min-h-[56px] h-[56px] px-[28px] rounded bg-primary text-on-primary hover:bg-primary/90 inline-flex items-center justify-center text-[18px] font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-live focus-visible:outline-offset-2">
+              <span>Sign in</span>
+            </button>
+
+            <!-- Divider 'or' -->
+            <div class="flex items-center gap-[16px]">
+              <div class="flex-1 h-px bg-outline"></div>
+              <span class="font-label text-[17px] text-text-secondary">or</span>
+              <div class="flex-1 h-px bg-outline"></div>
+            </div>
+
+            <!-- Outlined Alternative Buttons (56px tall, 20px gap) -->
+            <div class="flex flex-col gap-[20px]">
+              <button type="button" class="w-full min-h-[56px] h-[56px] px-[28px] rounded bg-surface-elevated border border-outline text-text-primary hover:bg-surface-hover hover:border-outline-strong inline-flex items-center justify-center gap-3 text-[18px] font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-live focus-visible:outline-offset-2">
+                <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" class="shrink-0">
+                  <path fill="#FFFFFF" d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z"></path>
+                </svg>
+                <span class="whitespace-nowrap">Continue with Google</span>
+              </button>
+
+              <button type="button" class="w-full min-h-[56px] h-[56px] px-[28px] rounded bg-surface-elevated border border-outline text-text-primary hover:bg-surface-hover hover:border-outline-strong inline-flex items-center justify-center gap-3 text-[18px] font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-live focus-visible:outline-offset-2">
+                <span class="material-symbols-outlined text-[22px] text-text-secondary shrink-0" aria-hidden="true">tv</span>
+                <span class="whitespace-nowrap">Sign in with a TV code</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Quiet Footer Line -->
+          <p class="font-label text-[17px] leading-[25px] text-text-secondary text-center pt-2">
+            New here? <a href="#create-account" class="text-text-primary font-medium hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">Create an account</a>
+          </p>
+        </article>
+
+        <!-- CARD 2: 2 Add your playlist -->
+        <article aria-labelledby="card-2-title" class="w-full bg-surface border border-outline rounded-md p-[28px] flex flex-col justify-between gap-[32px]">
+          <div class="flex flex-col gap-[24px]">
+            <div class="flex items-center justify-between gap-[16px]">
+              <span class="font-label text-[18px] leading-[24px] font-semibold text-live">2 Add your playlist</span>
+            </div>
+
+            <h2 id="card-2-title" class="font-headline text-[30px] leading-[38px] font-bold text-text-primary">Connect your TV source</h2>
+
+            <!-- Segmented Control (56px tall buttons) -->
+            <div role="tablist" aria-label="Source type" class="grid grid-cols-[1fr_1.35fr_1fr] p-1.5 rounded bg-surface-elevated border border-outline gap-1.5">
+              <button type="button" role="tab" aria-selected="false" class="min-h-[56px] h-[56px] px-2 whitespace-nowrap rounded-sm text-[16px] text-text-secondary hover:text-text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+                <span>M3U URL</span>
+              </button>
+              <button type="button" role="tab" aria-selected="true" class="min-h-[56px] h-[56px] px-2 whitespace-nowrap rounded-sm bg-primary text-[16px] font-semibold text-on-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+                <span>Xtream Codes</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" class="min-h-[56px] h-[56px] px-2 whitespace-nowrap rounded-sm text-[16px] text-text-secondary hover:text-text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+                <span>Upload file</span>
+              </button>
+            </div>
+
+            <!-- Server URL Field (56px tall, showing 2px cyan keyboard focus ring) -->
+            <div class="flex flex-col gap-[14px]">
+              <label for="onboard-server-url" class="text-[18px] font-medium text-text-primary">
+                <span>Server URL</span>
+              </label>
+              <input id="onboard-server-url" type="url" value="https://stream.nusa-iptv.net:8443" class="w-full min-h-[56px] h-[56px] rounded bg-surface-elevated border border-live px-[20px] text-[18px] text-text-primary outline outline-2 outline-live outline-offset-2 focus:ring-0">
+            </div>
+
+            <!-- Username Field (56px tall) -->
+            <div class="flex flex-col gap-[14px]">
+              <label for="onboard-username" class="text-[18px] font-medium text-text-primary">
+                <span>Username</span>
+              </label>
+              <input id="onboard-username" type="text" value="bapak_family" class="w-full min-h-[56px] h-[56px] rounded bg-surface-elevated border border-outline px-[20px] text-[18px] text-text-primary focus:border-live focus:ring-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+            </div>
+
+            <!-- Password Field (56px tall, dots) -->
+            <div class="flex flex-col gap-[14px]">
+              <label for="onboard-password" class="text-[18px] font-medium text-text-primary">
+                <span>Password</span>
+              </label>
+              <div class="relative flex items-center">
+                <input id="onboard-password" type="password" value="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" class="w-full min-h-[56px] h-[56px] rounded bg-surface-elevated border border-outline pl-[20px] pr-14 text-[18px] text-text-primary focus:border-live focus:ring-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+                <button type="button" aria-label="Show password" class="absolute right-2 w-11 h-11 rounded text-text-secondary hover:text-text-primary inline-flex items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Remember Checkbox -->
+            <label class="inline-flex items-center gap-[12px] cursor-pointer py-1">
+              <input type="checkbox" checked class="w-5 h-5 rounded-sm bg-surface-elevated border-outline-strong text-primary focus:ring-live">
+              <span class="font-label text-[17px] text-text-primary">Remember this playlist</span>
+            </label>
+
+            <!-- Progress Block -->
+            <div class="p-[20px] rounded bg-surface-elevated border border-outline flex flex-col gap-[14px]">
+              <span class="font-label text-[18px] font-medium text-text-primary tabular-nums">Checking 1,284 channels... 62%</span>
+              <div class="w-full h-2.5 rounded-full bg-outline overflow-hidden">
+                <div class="h-full w-[62%] bg-live rounded-full"></div>
+              </div>
+              <span class="font-label text-[17px] leading-[25px] text-text-secondary tabular-nums">
+                1,251 working - 21 scrambled - 12 blocked
+              </span>
+            </div>
+          </div>
+
+          <!-- Continue Button (56px tall) -->
+          <button type="button" class="w-full min-h-[56px] h-[56px] px-[28px] rounded bg-primary text-on-primary hover:bg-primary/90 inline-flex items-center justify-center text-[18px] font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-live focus-visible:outline-offset-2">
+            <span>Continue</span>
+          </button>
+        </article>
+
+        <!-- CARD 3: 3 Who is watching -->
+        <article aria-labelledby="card-3-title" class="w-full bg-surface border border-outline rounded-md p-[28px] flex flex-col justify-between gap-[32px]">
+          <div class="flex flex-col gap-[24px]">
+            <div class="flex items-center justify-between gap-[16px]">
+              <span class="font-label text-[18px] leading-[24px] font-semibold text-live">3 Who is watching</span>
+            </div>
+
+            <h2 id="card-3-title" class="font-headline text-[30px] leading-[38px] font-bold text-text-primary">Choose your profile</h2>
+
+            <!-- Profile Tiles (2x2 + Add profile, calm airy spacing) -->
+            <div class="grid grid-cols-2 gap-[20px]">
+              <!-- Bapak -->
+              <button type="button" class="min-h-[140px] rounded bg-surface-elevated border border-outline hover:border-outline-strong p-[20px] flex flex-col items-center justify-center gap-[14px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+                <img src="images/image_1.png" alt="Bapak profile" class="w-16 h-16 rounded-md object-cover border border-outline">
+                <span class="font-body text-[18px] text-text-primary">Bapak</span>
+              </button>
+
+              <!-- Ibu (Hovered & highlighted with 1px cyan outline) -->
+              <button type="button" class="min-h-[140px] rounded bg-surface-hover border border-live p-[20px] flex flex-col items-center justify-center gap-[14px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+                <div class="w-16 h-16 rounded-md bg-surface border border-live flex items-center justify-center">
+                  <span class="font-headline text-[22px] font-bold text-text-primary">IB</span>
+                </div>
+                <span class="font-body text-[18px] text-text-primary">Ibu</span>
+              </button>
+
+              <!-- Dika -->
+              <button type="button" class="min-h-[140px] rounded bg-surface-elevated border border-outline hover:border-outline-strong p-[20px] flex flex-col items-center justify-center gap-[14px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+                <div class="w-16 h-16 rounded-md bg-surface border border-outline flex items-center justify-center">
+                  <span class="font-headline text-[22px] font-bold text-text-primary">DK</span>
+                </div>
+                <span class="font-body text-[18px] text-text-primary">Dika</span>
+              </button>
+
+              <!-- Kids (Shield icon + Kid safe label) -->
+              <button type="button" class="relative min-h-[140px] rounded bg-surface-elevated border border-outline hover:border-outline-strong p-[20px] flex flex-col items-center justify-center gap-[14px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+                <span class="absolute top-2.5 right-2.5 inline-flex items-center justify-center w-7 h-7 rounded-full bg-surface border border-live text-live" title="Kid safe">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified_user</span>
+                </span>
+                <div class="w-16 h-16 rounded-md bg-surface border border-live flex items-center justify-center">
+                  <span class="font-title text-[22px] font-bold text-live">KD</span>
+                </div>
+                <span class="font-body text-[18px] text-text-primary">Kids</span>
+              </button>
+
+              <!-- + Add profile (Dashed tile, spans 2 cols cleanly) -->
+              <button type="button" class="col-span-2 min-h-[72px] rounded bg-background border border-dashed border-outline-strong hover:border-live hover:bg-surface-elevated px-[28px] py-[16px] flex items-center justify-center gap-3 text-text-secondary hover:text-text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">add</span>
+                <span class="font-label text-[18px] font-medium">Add profile</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Accessibility Controls below tiles -->
+          <div class="flex flex-col gap-[24px] pt-[24px] border-t border-outline">
+            <!-- Text size preview buttons -->
+            <div class="flex flex-col gap-[14px]">
+              <span class="font-label text-[18px] font-medium text-text-primary">Text size</span>
+              <div role="radiogroup" aria-label="Text size" class="grid grid-cols-3 p-1.5 rounded bg-surface-elevated border border-outline gap-1.5">
+                <button type="button" role="radio" aria-checked="false" class="min-h-[56px] h-[56px] px-2 whitespace-nowrap rounded-sm text-[17px] text-text-secondary hover:text-text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+                  <span>Normal</span>
+                </button>
+                <button type="button" role="radio" aria-checked="true" class="min-h-[56px] h-[56px] px-2 whitespace-nowrap rounded-sm bg-primary text-[17px] font-semibold text-on-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+                  <span>Large</span>
+                </button>
+                <button type="button" role="radio" aria-checked="false" class="min-h-[56px] h-[56px] px-2 whitespace-nowrap rounded-sm text-[17px] text-text-secondary hover:text-text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+                  <span>Extra large</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- High contrast mode toggle -->
+            <div class="min-h-[56px] flex items-center justify-between gap-[20px]">
+              <span class="font-body text-[18px] text-text-primary">High contrast mode</span>
+              <button type="button" role="switch" aria-checked="false" aria-label="High contrast mode" class="w-12 h-7 rounded-full bg-outline relative inline-flex items-center px-1 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-live focus-visible:outline-offset-2">
+                <span class="w-5 h-5 rounded-full bg-text-primary"></span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- LOWER BAND: Page and player states -->
+    <section aria-labelledby="lower-band-caption" class="flex flex-col gap-[32px]">
+      <div class="flex items-center justify-between gap-[24px] border-b border-outline pb-[20px]">
+        <h2 id="lower-band-caption" class="font-headline text-[30px] leading-[38px] font-bold text-text-primary">
+          Page and player states
+        </h2>
+      </div>
+
+      <!-- Row of Four Equal Panels (32px gap, 20px internal padding) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-[32px] items-stretch">
+
+        <!-- PANEL 1: Loading -->
+        <article aria-labelledby="state-loading-title" class="bg-surface border border-outline rounded-md p-[20px] flex flex-col justify-between gap-[24px] h-full">
+          <div class="flex flex-col gap-[20px]">
+            <h3 id="state-loading-title" class="font-title text-[20px] leading-[28px] font-semibold text-text-primary">Loading</h3>
+
+            <!-- Hero Skeleton -->
+            <div class="aspect-video w-full rounded bg-surface-elevated border border-outline p-[20px] flex flex-col justify-end gap-[14px] skeleton-shimmer">
+              <div class="w-20 h-4 rounded-sm bg-outline"></div>
+              <div class="w-3/4 h-5 rounded-sm bg-outline"></div>
+              <div class="w-1/2 h-4 rounded-sm bg-outline"></div>
+            </div>
+
+            <!-- Card Row Skeleton (2 airy cards) -->
+            <div class="grid grid-cols-2 gap-[16px] skeleton-shimmer">
+              <div class="flex flex-col gap-[14px]">
+                <div class="aspect-video rounded-sm bg-surface-elevated border border-outline"></div>
+                <div class="w-4/5 h-4 rounded-sm bg-surface-elevated"></div>
+              </div>
+              <div class="flex flex-col gap-[14px]">
+                <div class="aspect-video rounded-sm bg-surface-elevated border border-outline"></div>
+                <div class="w-3/4 h-4 rounded-sm bg-surface-elevated"></div>
+              </div>
+            </div>
+          </div>
+
+          <p class="font-label text-[17px] leading-[25px] text-text-secondary text-center">Loading your channels</p>
+        </article>
+
+        <!-- PANEL 2: Stream scrambled -->
+        <article aria-labelledby="state-scrambled-title" class="bg-surface border border-outline rounded-md p-[20px] flex flex-col justify-between gap-[24px] h-full">
+          <div class="flex flex-col gap-[20px]">
+            <h3 id="state-scrambled-title" class="font-title text-[20px] leading-[28px] font-semibold text-text-primary">Stream scrambled</h3>
+
+            <!-- 16:9 Player Mock -->
+            <div class="aspect-video w-full rounded bg-background border border-outline p-[20px] flex flex-col items-center justify-center text-center gap-[14px]">
+              <div class="w-11 h-11 rounded-full bg-surface-elevated border border-outline flex items-center justify-center text-warning">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">lock</span>
+              </div>
+              <p class="font-body text-[18px] leading-[26px] text-text-primary">This channel is scrambled</p>
+            </div>
+
+            <p class="font-body text-[17px] leading-[26px] text-text-secondary text-pretty">
+              The broadcaster encrypts this stream, so it cannot play in a browser.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-[20px]">
+            <button type="button" class="w-full min-h-[56px] h-[56px] px-[28px] rounded bg-primary text-on-primary hover:bg-primary/90 inline-flex items-center justify-center text-[18px] font-semibold whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+              <span>Try another source</span>
+            </button>
+            <button type="button" class="w-full min-h-[56px] h-[56px] px-[28px] rounded bg-surface-elevated border border-outline text-text-primary hover:bg-surface-hover inline-flex items-center justify-center text-[18px] font-medium whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+              <span>Report channel</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- PANEL 3: Browser cannot play this format -->
+        <article aria-labelledby="state-format-title" class="bg-surface border border-outline rounded-md p-[20px] flex flex-col justify-between gap-[24px] h-full">
+          <div class="flex flex-col gap-[20px]">
+            <h3 id="state-format-title" class="font-title text-[20px] leading-[28px] font-semibold text-text-primary">Unsupported format</h3>
+
+            <!-- 16:9 Player Mock -->
+            <div class="aspect-video w-full rounded bg-background border border-outline p-[20px] flex flex-col items-center justify-center text-center gap-[14px]">
+              <div class="w-11 h-11 rounded-full bg-surface-elevated border border-outline flex items-center justify-center text-live">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">info</span>
+              </div>
+              <p class="font-body text-[18px] leading-[26px] text-text-primary">Needs the desktop app</p>
+            </div>
+
+            <p class="font-body text-[17px] leading-[26px] text-text-secondary text-pretty">
+              Some channels use a format browsers cannot open. The Windows app plays them.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-[20px]">
+            <button type="button" class="w-full min-h-[56px] h-[56px] px-[28px] rounded bg-primary text-on-primary hover:bg-primary/90 inline-flex items-center justify-center text-[18px] font-semibold whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+              <span>Get Windows app</span>
+            </button>
+            <button type="button" class="w-full min-h-[56px] h-[56px] px-[28px] rounded bg-surface-elevated border border-outline text-text-primary hover:bg-surface-hover inline-flex items-center justify-center text-[18px] font-medium whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+              <span>Try another source</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- PANEL 4: Offline or 404 -->
+        <article aria-labelledby="state-offline-title" class="bg-surface border border-outline rounded-md p-[20px] flex flex-col justify-between gap-[24px] h-full">
+          <div class="flex flex-col gap-[20px]">
+            <h3 id="state-offline-title" class="font-title text-[20px] leading-[28px] font-semibold text-text-primary">Offline or 404</h3>
+
+            <!-- Simple Line Illustration + Offline Message -->
+            <div class="rounded bg-background border border-outline p-[20px] flex flex-col items-center text-center gap-[14px]">
+              <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <rect x="8" y="12" width="32" height="22" rx="3" stroke="#A1A1AA" stroke-width="2"></rect>
+                <path d="M18 40H30M24 34V40" stroke="#A1A1AA" stroke-width="2" stroke-linecap="round"></path>
+                <path d="M16 20L32 28M32 20L16 28" stroke="#E50914" stroke-width="2" stroke-linecap="round"></path>
+              </svg>
+              <p class="font-body text-[18px] leading-[26px] font-medium text-text-primary">You are offline</p>
+              <p class="font-body text-[17px] leading-[25px] text-text-secondary">Check your connection and try again</p>
+              <button type="button" class="w-full min-h-[56px] h-[56px] px-[28px] rounded bg-surface-elevated border border-outline text-[18px] font-medium text-text-primary hover:bg-surface-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+                <span>Retry</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Smaller 404 Variant -->
+          <div class="pt-[20px] border-t border-outline flex items-center justify-between gap-[16px]">
+            <span class="font-label text-[17px] text-text-secondary">Page not found</span>
+            <a href="../web-01-home/WEB-01-Home.html" class="text-[17px] font-medium text-live hover:underline rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+              <span>Go to home</span>
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </div>
+
+
+</body></html>

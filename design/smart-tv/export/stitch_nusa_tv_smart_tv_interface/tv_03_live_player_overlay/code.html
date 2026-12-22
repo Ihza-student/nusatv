@@ -1,0 +1,436 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1920, initial-scale=1.0">
+  <title>NUSA TV — TV-03 Live Player + Overlay</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0B0B0F',
+        'surface': '#16161C',
+        'surface-elevated': '#1F1F28',
+        'primary': '#E50914',
+        'on-primary': '#FFFFFF',
+        'secondary': '#22D3EE',
+        'on-secondary': '#0B0B0F',
+        'on-surface': '#FFFFFF',
+        'on-surface-secondary': '#A1A1AA',
+        'success': '#22C55E',
+        'on-success': '#0B0B0F',
+        'warning': '#F59E0B',
+        'on-warning': '#0B0B0F',
+        'outline': '#303036',
+        'focus-ring': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '8px',
+        'sm': '16px',
+        'md': '24px',
+        'lg': '32px',
+        'xl': '48px',
+        '2xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '72px', letterSpacing: '-1.0px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['22px', { lineHeight: '28px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-md': ['20px', { lineHeight: '26px', letterSpacing: '0.25px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'focus-scale': '150ms',
+        'sidebar-expand': '200ms',
+      },
+      transitionDelay: {
+        'focus-scale': '0ms',
+        'sidebar-expand': '0ms',
+      },
+      transitionTimingFunction: {
+        'focus-scale': 'ease-out',
+        'sidebar-expand': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .tv-focus-ring {
+      transform: scale(1.08);
+      border-color: #FFFFFF !important;
+      box-shadow: 0 12px 36px rgba(229, 9, 20, 0.45), 0 8px 24px rgba(0, 0, 0, 0.85);
+      z-index: 30;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased overflow-hidden m-0 p-0">
+  <div class="relative w-[1920px] h-[1080px] bg-background overflow-hidden">
+
+    <!-- FULL BLEED 1920x1080 LIVE FOOTBALL BROADCAST STILL -->
+    <img src="images/image_1.png" alt="Live UEFA Champions League football match PSG vs Real Madrid on beIN Sports 1" class="absolute inset-0 w-[1920px] h-[1080px] object-cover">
+
+    <!-- TOP 240px & BOTTOM 420px DARK DIRECTIONAL SCRIMS (Center stays completely clear) -->
+    <div class="absolute top-0 left-0 right-[520px] h-[240px] bg-gradient-to-b from-background via-background/85 to-transparent pointer-events-none"></div>
+    <div class="absolute bottom-0 left-0 right-[520px] h-[520px] bg-gradient-to-t from-background via-background/95 to-transparent pointer-events-none"></div>
+
+    <!-- MAIN STAGE OVERLAYS (1400px wide, leaving 520px on right for Channel Zap Panel) -->
+    <div class="absolute inset-y-0 left-0 right-[520px] flex flex-col justify-between p-xl pointer-events-auto">
+
+      <!-- TOP OVERLAY -->
+      <header class="flex items-start justify-between gap-md">
+        <!-- Top-Left: Channel Logo, Number, Name, Country/Audio, LIVE Pill, Viewers -->
+        <div class="flex items-center gap-md">
+          <div class="w-16 h-16 rounded-md bg-surface-elevated border-2 border-outline flex items-center justify-center shrink-0">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">beIN 1</span>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center gap-sm flex-wrap">
+              <span class="font-title text-title-lg text-on-surface-secondary tabular-nums" data-design-text-token="title-lg">106</span>
+              <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">beIN Sports 1</h1>
+              <span class="inline-flex items-center gap-xs bg-primary text-on-primary px-sm py-1 rounded-full font-label text-label-md uppercase tracking-wider">
+                <span class="w-2.5 h-2.5 rounded-full bg-on-primary animate-pulse" aria-hidden="true"></span>
+                <span data-design-text-token="label-md">LIVE</span>
+              </span>
+            </div>
+
+            <div class="flex items-center gap-md">
+              <div class="inline-flex items-center gap-xs">
+                <span class="px-2 py-0.5 rounded-sm bg-surface-elevated border border-outline font-label text-label-md text-on-surface" data-design-text-token="label-md">FR</span>
+                <span class="font-label text-label-md text-on-surface-secondary" data-design-text-token="label-md">FR - EN audio</span>
+              </div>
+              <span class="font-label text-label-md text-secondary tabular-nums" data-design-text-token="label-md">1.2M watching</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Top-Right: 4 Signal Bars, Stream Health Chip, Clock, Wifi -->
+        <div class="flex items-center gap-md shrink-0">
+          <!-- Signal Quality: 4 bars -->
+          <div class="flex items-end gap-1 h-7 px-sm py-1 bg-surface rounded-md border border-outline" aria-label="Signal strength 4 of 4 bars">
+            <span class="w-1.5 h-2 bg-success rounded-sm"></span>
+            <span class="w-1.5 h-3 bg-success rounded-sm"></span>
+            <span class="w-1.5 h-4 bg-success rounded-sm"></span>
+            <span class="w-1.5 h-5 bg-success rounded-sm"></span>
+          </div>
+
+          <!-- Stream Health Chip in Green -->
+          <div class="inline-flex items-center gap-xs bg-surface border border-success px-sm py-1 rounded-full">
+            <span class="w-2.5 h-2.5 rounded-full bg-success" aria-hidden="true"></span>
+            <span class="font-label text-label-md text-success tabular-nums whitespace-nowrap" data-design-text-token="label-md">4K HDR - 12.4 Mbps - Stable</span>
+          </div>
+
+          <!-- Clock & Wi-Fi -->
+          <div class="flex items-center gap-sm bg-surface border border-outline px-sm py-1 rounded-md tabular-nums">
+            <span class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">20:48</span>
+            <span class="material-symbols-outlined text-[26px] text-success" aria-label="Wi-Fi connected">wifi</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- CENTER: Intentionally empty to keep the live match action unobstructed -->
+      <div class="flex-1" aria-hidden="true"></div>
+
+      <!-- BOTTOM OVERLAY -->
+      <section aria-label="Playback Controls" class="flex flex-col gap-md">
+        <!-- Program Title & Match Context -->
+        <div class="bg-background/90 px-md py-sm rounded-md w-fit">
+          <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">UEFA Champions League - PSG vs Real Madrid</h2>
+          <p class="font-body text-body-lg text-on-surface-secondary mt-1" data-design-text-token="body-lg">Live - 2nd half 67 minute - Parc des Princes</p>
+        </div>
+
+        <!-- Live Timeline Bar with Key Moment Tooltips -->
+        <div class="flex flex-col gap-xs pt-lg">
+          <!-- Key Moment Tooltips Row -->
+          <div class="relative w-full h-10">
+            <div class="absolute left-[26%] -translate-x-1/2 bottom-0 bg-surface-elevated border border-outline px-sm py-0.5 rounded-sm">
+              <span class="font-label text-label-md text-on-surface whitespace-nowrap" data-design-text-token="label-md">Goal 23&#39;</span>
+            </div>
+            <div class="absolute left-[58%] -translate-x-1/2 bottom-0 bg-surface-elevated border border-outline px-sm py-0.5 rounded-sm">
+              <span class="font-label text-label-md text-on-surface whitespace-nowrap" data-design-text-token="label-md">Goal 54&#39;</span>
+            </div>
+            <div class="absolute left-[67%] -translate-x-1/2 bottom-0 bg-surface-elevated border border-primary px-sm py-0.5 rounded-sm">
+              <span class="font-label text-label-md text-on-surface whitespace-nowrap" data-design-text-token="label-md">Red card 61&#39;</span>
+            </div>
+          </div>
+
+          <!-- Track: Dark background, lighter grey buffer ahead, red fill, white scrubber knob -->
+          <div class="relative w-full h-3 bg-surface-elevated rounded-full flex items-center">
+            <!-- Buffered ahead -->
+            <div class="absolute left-0 top-0 bottom-0 w-[90%] bg-outline rounded-full"></div>
+            <!-- Red played fill -->
+            <div class="relative h-full w-[74%] bg-primary rounded-full"></div>
+            <!-- Key Moment Tick Marks -->
+            <span class="absolute left-[26%] w-1 h-4 bg-focus-ring rounded-full -translate-x-1/2" aria-hidden="true"></span>
+            <span class="absolute left-[58%] w-1 h-4 bg-focus-ring rounded-full -translate-x-1/2" aria-hidden="true"></span>
+            <span class="absolute left-[67%] w-1 h-4 bg-warning rounded-full -translate-x-1/2" aria-hidden="true"></span>
+            <!-- White Circular Scrubber Knob -->
+            <div class="absolute left-[74%] -translate-x-1/2 w-6 h-6 rounded-full bg-focus-ring border-4 border-primary shadow-[0_4px_12px_rgba(0,0,0,0.8)]"></div>
+          </div>
+
+          <!-- Left & Right Timeline Labels -->
+          <div class="flex items-center justify-between">
+            <span class="px-sm py-0.5 rounded-sm bg-background/90 font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">-1:07:12 behind live</span>
+            <span class="px-sm py-0.5 rounded-full bg-primary font-label text-label-md text-on-primary uppercase tracking-wider" data-design-text-token="label-md">LIVE</span>
+          </div>
+        </div>
+
+        <!-- Circular Control Buttons Row (72x72 + 96x96 focused Play/Pause) -->
+        <div class="flex items-start justify-between gap-xs pt-xs">
+          <!-- 1. Rewind 30s -->
+          <button type="button" class="tv-focusable flex flex-col items-center gap-xs w-[132px] shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring group">
+            <span class="w-[72px] h-[72px] rounded-full bg-surface-elevated border-2 border-outline flex items-center justify-center group-focus:border-focus-ring">
+              <span class="material-symbols-outlined text-[34px] text-on-surface" aria-hidden="true">replay_30</span>
+            </span>
+            <span class="font-label text-label-md text-on-surface text-center leading-tight" data-design-text-token="label-md">Rewind 30s</span>
+          </button>
+
+          <!-- 2. Play/Pause (96px, Red Filled, FOCUSED with 4px white ring & red glow) -->
+          <button type="button" class="tv-focusable flex flex-col items-center gap-xs w-[136px] shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+            <span class="w-24 h-24 rounded-full bg-primary border-4 border-focus-ring tv-focus-ring flex items-center justify-center">
+              <span class="material-symbols-outlined text-[46px] text-on-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">pause</span>
+            </span>
+            <span class="font-label text-label-md text-on-surface text-center leading-tight" data-design-text-token="label-md">Play/Pause</span>
+          </button>
+
+          <!-- 3. Forward 30s -->
+          <button type="button" class="tv-focusable flex flex-col items-center gap-xs w-[132px] shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+            <span class="w-[72px] h-[72px] rounded-full bg-surface-elevated border-2 border-outline flex items-center justify-center">
+              <span class="material-symbols-outlined text-[34px] text-on-surface" aria-hidden="true">forward_30</span>
+            </span>
+            <span class="font-label text-label-md text-on-surface text-center leading-tight" data-design-text-token="label-md">Forward 30s</span>
+          </button>
+
+          <!-- 4. Go Live -->
+          <button type="button" class="tv-focusable flex flex-col items-center gap-xs w-[124px] shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+            <span class="w-[72px] h-[72px] rounded-full bg-surface-elevated border-2 border-outline flex items-center justify-center">
+              <span class="material-symbols-outlined text-[34px] text-secondary" aria-hidden="true">sensors</span>
+            </span>
+            <span class="font-label text-label-md text-on-surface text-center leading-tight" data-design-text-token="label-md">Go Live</span>
+          </button>
+
+          <!-- 5. Audio & Subtitles -->
+          <button type="button" class="tv-focusable flex flex-col items-center gap-xs w-[136px] shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+            <span class="w-[72px] h-[72px] rounded-full bg-surface-elevated border-2 border-outline flex items-center justify-center">
+              <span class="material-symbols-outlined text-[34px] text-on-surface" aria-hidden="true">subtitles</span>
+            </span>
+            <span class="font-label text-label-md text-on-surface text-center leading-tight" data-design-text-token="label-md">Audio &amp; Subtitles</span>
+          </button>
+
+          <!-- 6. Video Quality -->
+          <button type="button" class="tv-focusable flex flex-col items-center gap-xs w-[132px] shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+            <span class="w-[72px] h-[72px] rounded-full bg-surface-elevated border-2 border-outline flex items-center justify-center">
+              <span class="material-symbols-outlined text-[34px] text-on-surface" aria-hidden="true">hd</span>
+            </span>
+            <span class="font-label text-label-md text-on-surface text-center leading-tight" data-design-text-token="label-md">Video Quality</span>
+          </button>
+
+          <!-- 7. Channel List -->
+          <button type="button" class="tv-focusable flex flex-col items-center gap-xs w-[132px] shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+            <span class="w-[72px] h-[72px] rounded-full bg-surface-elevated border-2 border-outline flex items-center justify-center">
+              <span class="material-symbols-outlined text-[34px] text-on-surface" aria-hidden="true">list</span>
+            </span>
+            <span class="font-label text-label-md text-on-surface text-center leading-tight" data-design-text-token="label-md">Channel List</span>
+          </button>
+
+          <!-- 8. Aspect Ratio -->
+          <button type="button" class="tv-focusable flex flex-col items-center gap-xs w-[132px] shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+            <span class="w-[72px] h-[72px] rounded-full bg-surface-elevated border-2 border-outline flex items-center justify-center">
+              <span class="material-symbols-outlined text-[34px] text-on-surface" aria-hidden="true">aspect_ratio</span>
+            </span>
+            <span class="font-label text-label-md text-on-surface text-center leading-tight" data-design-text-token="label-md">Aspect Ratio</span>
+          </button>
+
+          <!-- 9. Add to Favorites -->
+          <button type="button" class="tv-focusable flex flex-col items-center gap-xs w-[144px] shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+            <span class="w-[72px] h-[72px] rounded-full bg-surface-elevated border-2 border-outline flex items-center justify-center">
+              <span class="material-symbols-outlined text-[34px] text-on-surface" aria-hidden="true">favorite</span>
+            </span>
+            <span class="font-label text-label-md text-on-surface text-center leading-tight" data-design-text-token="label-md">Add to Favorites</span>
+          </button>
+        </div>
+
+        <!-- Bottom-Right Remote Key Hint Pills -->
+        <div class="flex items-center justify-end gap-sm pt-xs">
+          <span class="inline-flex items-center gap-xs bg-surface border border-outline px-md py-1 rounded-full font-label text-label-md text-on-surface" data-design-text-token="label-md">
+            <span class="px-2 py-0.5 rounded-full bg-primary text-on-primary">OK</span> Pause
+          </span>
+          <span class="inline-flex items-center gap-xs bg-surface border border-outline px-md py-1 rounded-full font-label text-label-md text-on-surface" data-design-text-token="label-md">
+            <span class="text-secondary">UP/DOWN</span> Change channel
+          </span>
+          <span class="inline-flex items-center gap-xs bg-surface border border-outline px-md py-1 rounded-full font-label text-label-md text-on-surface" data-design-text-token="label-md">
+            <span class="text-on-surface-secondary">BACK</span> Exit
+          </span>
+        </div>
+      </section>
+    </div>
+
+    <!-- RIGHT SIDE PANEL: 520px wide Channel Zap Drawer -->
+    <aside aria-label="Channels Zap List" class="absolute top-0 right-0 bottom-0 w-[520px] bg-surface-elevated border-l border-outline flex flex-col p-lg gap-md z-20">
+      <!-- Panel Header -->
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Channels</h2>
+        <span class="font-label text-label-md text-on-surface-secondary tabular-nums" data-design-text-token="label-md">101 – 110</span>
+      </div>
+
+      <!-- Search Field -->
+      <div class="relative">
+        <span class="material-symbols-outlined text-[28px] text-on-surface-secondary absolute left-md top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+        <input type="search" aria-label="Search channels" placeholder="Search channels..." class="w-full bg-surface border-2 border-outline rounded-md pl-14 pr-md py-sm font-body text-body-md text-on-surface placeholder:text-on-surface-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus:border-focus-ring">
+      </div>
+
+      <!-- Channel Zap Rows -->
+      <div class="flex-1 overflow-y-auto no-scrollbar flex flex-col gap-sm">
+
+        <!-- 104 NHK General Japan -->
+        <button type="button" class="tv-focusable w-full bg-surface rounded-md p-sm border-2 border-transparent flex items-center gap-sm text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+          <span class="w-12 font-title text-title-lg text-on-surface-secondary tabular-nums shrink-0" data-design-text-token="title-lg">104</span>
+          <div class="w-14 h-14 rounded-md bg-surface-elevated border border-outline flex items-center justify-center shrink-0">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">NHK</span>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="font-title text-title-lg text-on-surface truncate" data-design-text-token="title-lg">NHK General Japan</div>
+            <div class="font-label text-label-md text-on-surface-secondary truncate" data-design-text-token="label-md">NHK Newsline Tokyo</div>
+            <div class="w-full h-1.5 bg-background rounded-full mt-1 overflow-hidden">
+              <div class="h-full w-[80%] bg-on-surface-secondary"></div>
+            </div>
+          </div>
+        </button>
+
+        <!-- 105 TRANS7 Indonesia -->
+        <button type="button" class="tv-focusable w-full bg-surface rounded-md p-sm border-2 border-transparent flex items-center gap-sm text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+          <span class="w-12 font-title text-title-lg text-on-surface-secondary tabular-nums shrink-0" data-design-text-token="title-lg">105</span>
+          <div class="w-14 h-14 rounded-md bg-surface-elevated border border-outline flex items-center justify-center shrink-0">
+            <span class="font-label text-label-md text-secondary" data-design-text-token="label-md">TR7</span>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="font-title text-title-lg text-on-surface truncate" data-design-text-token="title-lg">TRANS7 Indonesia</div>
+            <div class="font-label text-label-md text-on-surface-secondary truncate" data-design-text-token="label-md">On The Spot Malam</div>
+            <div class="w-full h-1.5 bg-background rounded-full mt-1 overflow-hidden">
+              <div class="h-full w-[53%] bg-on-surface-secondary"></div>
+            </div>
+          </div>
+        </button>
+
+        <!-- 106 beIN Sports 1 France (CURRENTLY PLAYING — marked with red left bar) -->
+        <button type="button" aria-current="true" class="tv-focusable w-full bg-primary/15 rounded-md p-sm border-2 border-primary flex items-center gap-sm text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+          <span class="w-1.5 h-14 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
+          <span class="w-12 font-title text-title-lg text-on-surface tabular-nums shrink-0" data-design-text-token="title-lg">106</span>
+          <div class="w-14 h-14 rounded-md bg-primary flex items-center justify-center shrink-0">
+            <span class="font-label text-label-md text-on-primary" data-design-text-token="label-md">beIN 1</span>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="font-title text-title-lg text-on-surface truncate" data-design-text-token="title-lg">beIN Sports 1 France</div>
+            <div class="font-label text-label-md text-on-surface-secondary truncate" data-design-text-token="label-md">PSG vs Real Madrid • LIVE</div>
+            <div class="w-full h-1.5 bg-background rounded-full mt-1 overflow-hidden">
+              <div class="h-full w-[74%] bg-primary"></div>
+            </div>
+          </div>
+        </button>
+
+        <!-- 107 Star Plus India (NEXT ROW — FOCUSED with 4px white ring & red glow) -->
+        <button type="button" class="tv-focusable tv-focus-ring w-full bg-surface rounded-md p-sm border-4 border-focus-ring flex items-center gap-sm text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+          <span class="w-12 font-title text-title-lg text-on-surface tabular-nums shrink-0" data-design-text-token="title-lg">107</span>
+          <div class="w-14 h-14 rounded-md bg-surface-elevated border border-outline flex items-center justify-center shrink-0">
+            <span class="font-label text-label-md text-warning" data-design-text-token="label-md">STAR</span>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="font-title text-title-lg text-on-surface truncate" data-design-text-token="title-lg">Star Plus India</div>
+            <div class="font-label text-label-md text-on-surface-secondary truncate" data-design-text-token="label-md">Anupamaa Prime</div>
+            <div class="w-full h-1.5 bg-background rounded-full mt-1 overflow-hidden">
+              <div class="h-full w-[80%] bg-primary"></div>
+            </div>
+          </div>
+        </button>
+
+        <!-- 108 DAZN 1 Germany -->
+        <button type="button" class="tv-focusable w-full bg-surface rounded-md p-sm border-2 border-transparent flex items-center gap-sm text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+          <span class="w-12 font-title text-title-lg text-on-surface-secondary tabular-nums shrink-0" data-design-text-token="title-lg">108</span>
+          <div class="w-14 h-14 rounded-md bg-surface-elevated border border-outline flex items-center justify-center shrink-0">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">DAZN</span>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="font-title text-title-lg text-on-surface truncate" data-design-text-token="title-lg">DAZN 1 Germany</div>
+            <div class="font-label text-label-md text-on-surface-secondary truncate" data-design-text-token="label-md">Bundesliga Konference</div>
+            <div class="w-full h-1.5 bg-background rounded-full mt-1 overflow-hidden">
+              <div class="h-full w-[40%] bg-on-surface-secondary"></div>
+            </div>
+          </div>
+        </button>
+
+        <!-- 109 TVRI Indonesia -->
+        <button type="button" class="tv-focusable w-full bg-surface rounded-md p-sm border-2 border-transparent flex items-center gap-sm text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+          <span class="w-12 font-title text-title-lg text-on-surface-secondary tabular-nums shrink-0" data-design-text-token="title-lg">109</span>
+          <div class="w-14 h-14 rounded-md bg-surface-elevated border border-outline flex items-center justify-center shrink-0">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">TVRI</span>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="font-title text-title-lg text-on-surface truncate" data-design-text-token="title-lg">TVRI Indonesia</div>
+            <div class="font-label text-label-md text-on-surface-secondary truncate" data-design-text-token="label-md">Klik Indonesia Malam</div>
+            <div class="w-full h-1.5 bg-background rounded-full mt-1 overflow-hidden">
+              <div class="h-full w-[80%] bg-on-surface-secondary"></div>
+            </div>
+          </div>
+        </button>
+
+        <!-- 110 France 24 -->
+        <button type="button" class="tv-focusable w-full bg-surface rounded-md p-sm border-2 border-transparent flex items-center gap-sm text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+          <span class="w-12 font-title text-title-lg text-on-surface-secondary tabular-nums shrink-0" data-design-text-token="title-lg">110</span>
+          <div class="w-14 h-14 rounded-md bg-surface-elevated border border-outline flex items-center justify-center shrink-0">
+            <span class="font-label text-label-md text-secondary" data-design-text-token="label-md">F24</span>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="font-title text-title-lg text-on-surface truncate" data-design-text-token="title-lg">France 24</div>
+            <div class="font-label text-label-md text-on-surface-secondary truncate" data-design-text-token="label-md">Le Journal de 20h</div>
+            <div class="w-full h-1.5 bg-background rounded-full mt-1 overflow-hidden">
+              <div class="h-full w-[80%] bg-on-surface-secondary"></div>
+            </div>
+          </div>
+        </button>
+
+      </div>
+    </aside>
+
+  </div>
+
+
+</body></html>

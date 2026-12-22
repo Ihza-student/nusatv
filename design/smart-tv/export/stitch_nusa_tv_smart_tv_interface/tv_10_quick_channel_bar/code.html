@@ -1,0 +1,262 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1920, initial-scale=1.0">
+  <title>NUSA TV — TV-10 Quick Channel Bar</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0B0B0F',
+        'surface': '#16161C',
+        'surface-elevated': '#1F1F28',
+        'primary': '#E50914',
+        'on-primary': '#FFFFFF',
+        'secondary': '#22D3EE',
+        'on-secondary': '#0B0B0F',
+        'on-surface': '#FFFFFF',
+        'on-surface-secondary': '#A1A1AA',
+        'success': '#22C55E',
+        'on-success': '#0B0B0F',
+        'warning': '#F59E0B',
+        'on-warning': '#0B0B0F',
+        'outline': '#303036',
+        'focus-ring': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '8px',
+        'sm': '16px',
+        'md': '24px',
+        'lg': '32px',
+        'xl': '48px',
+        '2xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '72px', letterSpacing: '-1.0px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['22px', { lineHeight: '28px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-md': ['20px', { lineHeight: '26px', letterSpacing: '0.25px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'focus-scale': '150ms',
+        'sidebar-expand': '200ms',
+      },
+      transitionDelay: {
+        'focus-scale': '0ms',
+        'sidebar-expand': '0ms',
+      },
+      transitionTimingFunction: {
+        'focus-scale': 'ease-out',
+        'sidebar-expand': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .tv-focus-ring {
+      transform: scale(1.08);
+      border-color: #FFFFFF !important;
+      box-shadow: 0 12px 36px rgba(229, 9, 20, 0.45), 0 8px 24px rgba(0, 0, 0, 0.85);
+      z-index: 20;
+    }
+    @keyframes cursor-blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .blink-cursor {
+      animation: cursor-blink 1s infinite;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary w-[1920px] h-[1080px] overflow-hidden">
+  <div class="relative w-[1920px] h-[1080px] bg-background overflow-hidden">
+
+    <!-- Full-Screen Live Football Match Background (dimmed 40%) -->
+    <img src="images/image_1.png" alt="Live UEFA Champions League football match on beIN Sports 1" class="absolute inset-0 w-full h-full object-cover opacity-60">
+    <div class="absolute inset-0 bg-gradient-to-t from-background/95 via-background/30 to-background/60" aria-hidden="true"></div>
+
+    <!-- Safe-Area Stage (96px L/R, 72px T/B) -->
+    <div class="relative z-10 w-[1920px] h-[1080px] px-[96px] py-[72px] flex flex-col justify-between overflow-hidden">
+
+      <!-- TOP RIGHT CORNER: Clock, Date & Connection Status -->
+      <header class="flex items-start justify-end">
+        <div class="flex items-center gap-[28px] bg-surface/90 border border-outline rounded-2xl px-[28px] py-[16px]">
+          <div class="flex items-center gap-[12px] border-r border-outline pr-[28px]">
+            <span class="w-[16px] h-[16px] rounded-full bg-success shrink-0" aria-hidden="true"></span>
+            <span class="font-body text-[24px] leading-snug text-on-surface tabular-nums font-medium">
+              Connected 12.4 Mbps
+            </span>
+          </div>
+          <div class="flex items-center gap-[16px]">
+            <span class="font-body text-[24px] leading-snug text-on-surface-secondary">Fri 19 Dec</span>
+            <span class="font-display text-[28px] leading-none font-bold text-on-surface tabular-nums">20:48</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- BOTTOM OVERLAY BAR (420px tall, sits above 72px bottom safe area) -->
+      <section aria-label="Quick Channel Bar" class="h-[420px] w-full bg-surface border border-outline rounded-3xl px-[36px] py-[24px] flex flex-col justify-between">
+        <!-- Main Content Row: Left Number Entry Box + Right Channel Strip -->
+        <div class="flex items-center gap-[36px] flex-1 min-h-0">
+
+          <!-- LEFT: Number Entry Box -->
+          <div class="w-[280px] shrink-0 flex flex-col gap-[16px]">
+            <label for="channel-number-entry" class="font-label text-[26px] leading-tight font-bold text-on-surface">
+              Type a channel number
+            </label>
+            <div id="channel-number-entry" class="h-[108px] rounded-2xl bg-surface-elevated border-2 border-outline px-[24px] flex items-center gap-[8px]">
+              <span class="font-display text-[56px] leading-none font-extrabold text-on-surface tabular-nums tracking-wide">10</span>
+              <span class="blink-cursor w-[4px] h-[48px] bg-primary rounded-full" aria-hidden="true"></span>
+            </div>
+            <p class="font-body text-[24px] leading-snug text-on-surface-secondary">
+              Press OK to go
+            </p>
+          </div>
+
+          <!-- RIGHT: Now Watching Line + Horizontal Strip of 5 Channel Cards -->
+          <div class="flex-1 min-w-0 flex flex-col gap-[12px]">
+            <p class="font-body text-[26px] leading-snug font-semibold text-on-surface truncate">
+              Now watching <span class="text-secondary font-bold tabular-nums">106</span> beIN Sports 1 - UEFA Champions League
+            </p>
+
+            <!-- Horizontal Strip of 5 Channel Cards (each 320x180, middle focused) -->
+            <div class="w-full overflow-hidden py-[16px] flex items-center justify-center">
+              <div class="flex items-center gap-[24px] shrink-0">
+
+                <!-- Card 1: 104 Trans7 HD -->
+                <button type="button" class="w-[320px] h-[180px] shrink-0 rounded-2xl bg-surface-elevated border-2 border-outline p-4 flex flex-col justify-between text-left">
+                  <div class="flex items-center justify-between">
+                    <div class="w-[48px] h-[48px] rounded-xl bg-surface border border-outline flex items-center justify-center font-display text-[22px] font-extrabold text-on-surface">
+                      T7
+                    </div>
+                    <span class="font-display text-[26px] leading-none font-bold text-on-surface-secondary tabular-nums">104</span>
+                  </div>
+                  <div class="flex flex-col gap-[8px]">
+                    <span class="font-display text-[28px] leading-tight font-bold text-on-surface truncate">Trans7 HD</span>
+                    <span class="font-body text-[24px] leading-snug text-on-surface-secondary truncate">Lapor Pak! Malam</span>
+                  </div>
+                </button>
+
+                <!-- Card 2: 105 CNN Indonesia -->
+                <button type="button" class="w-[320px] h-[180px] shrink-0 rounded-2xl bg-surface-elevated border-2 border-outline p-4 flex flex-col justify-between text-left">
+                  <div class="flex items-center justify-between">
+                    <div class="w-[48px] h-[48px] rounded-xl bg-primary flex items-center justify-center font-display text-[22px] font-extrabold text-on-primary">
+                      CNN
+                    </div>
+                    <span class="font-display text-[26px] leading-none font-bold text-on-surface-secondary tabular-nums">105</span>
+                  </div>
+                  <div class="flex flex-col gap-[8px]">
+                    <span class="font-display text-[28px] leading-tight font-bold text-on-surface truncate">CNN Indonesia</span>
+                    <span class="font-body text-[24px] leading-snug text-on-surface-secondary truncate">Evening News Live</span>
+                  </div>
+                </button>
+
+                <!-- Card 3 (MIDDLE, FOCUSED): 106 beIN Sports 1 -->
+                <button type="button" aria-current="true" class="tv-focus-ring w-[320px] h-[180px] shrink-0 rounded-2xl bg-surface-elevated border-4 border-focus-ring p-4 flex flex-col justify-between text-left">
+                  <div class="flex items-center justify-between">
+                    <div class="w-[48px] h-[48px] rounded-xl bg-secondary flex items-center justify-center font-display text-[22px] font-extrabold text-on-secondary">
+                      b1
+                    </div>
+                    <span class="font-display text-[26px] leading-none font-bold text-secondary tabular-nums">106</span>
+                  </div>
+                  <div class="flex flex-col gap-[8px]">
+                    <span class="font-display text-[28px] leading-tight font-bold text-on-surface truncate">beIN Sports 1</span>
+                    <span class="font-body text-[24px] leading-snug text-on-surface truncate">UEFA Champions League</span>
+                  </div>
+                </button>
+
+                <!-- Card 4: 107 NHK World -->
+                <button type="button" class="w-[320px] h-[180px] shrink-0 rounded-2xl bg-surface-elevated border-2 border-outline p-4 flex flex-col justify-between text-left">
+                  <div class="flex items-center justify-between">
+                    <div class="w-[48px] h-[48px] rounded-xl bg-surface border border-outline flex items-center justify-center font-display text-[22px] font-extrabold text-on-surface">
+                      NHK
+                    </div>
+                    <span class="font-display text-[26px] leading-none font-bold text-on-surface-secondary tabular-nums">107</span>
+                  </div>
+                  <div class="flex flex-col gap-[8px]">
+                    <span class="font-display text-[28px] leading-tight font-bold text-on-surface truncate">NHK World</span>
+                    <span class="font-body text-[24px] leading-snug text-on-surface-secondary truncate">Japan Railway Journal</span>
+                  </div>
+                </button>
+
+                <!-- Card 5: 108 Al Jazeera -->
+                <button type="button" class="w-[320px] h-[180px] shrink-0 rounded-2xl bg-surface-elevated border-2 border-outline p-4 flex flex-col justify-between text-left">
+                  <div class="flex items-center justify-between">
+                    <div class="w-[48px] h-[48px] rounded-xl bg-surface border border-outline flex items-center justify-center font-display text-[22px] font-extrabold text-on-surface">
+                      AJ
+                    </div>
+                    <span class="font-display text-[26px] leading-none font-bold text-on-surface-secondary tabular-nums">108</span>
+                  </div>
+                  <div class="flex flex-col gap-[8px]">
+                    <span class="font-display text-[28px] leading-tight font-bold text-on-surface truncate">Al Jazeera</span>
+                    <span class="font-body text-[24px] leading-snug text-on-surface-secondary truncate">World News Desk</span>
+                  </div>
+                </button>
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Bottom Key Hints Row -->
+        <footer class="flex items-center gap-[48px] pt-[16px] border-t border-outline">
+          <div class="flex items-center gap-[16px]">
+            <span class="px-[16px] py-[8px] rounded-lg bg-surface-elevated border border-outline font-label text-[24px] leading-none font-bold text-on-surface">UP / DOWN</span>
+            <span class="font-body text-[24px] leading-snug text-on-surface-secondary">change channel</span>
+          </div>
+          <div class="flex items-center gap-[16px]">
+            <span class="px-[16px] py-[8px] rounded-lg bg-surface-elevated border border-outline font-label text-[24px] leading-none font-bold text-on-surface">OK</span>
+            <span class="font-body text-[24px] leading-snug text-on-surface-secondary">open full list</span>
+          </div>
+          <div class="flex items-center gap-[16px]">
+            <span class="px-[16px] py-[8px] rounded-lg bg-surface-elevated border border-outline font-label text-[24px] leading-none font-bold text-on-surface">BACK</span>
+            <span class="font-body text-[24px] leading-snug text-on-surface-secondary">exit</span>
+          </div>
+        </footer>
+
+      </section>
+    </div>
+  </div>
+
+
+</body></html>

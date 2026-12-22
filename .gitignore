@@ -32,3 +32,27 @@ Thumbs.db
 *.log
 .env
 .env.*
+
+# Cermin data lokal (sumber sebenarnya di data/channels, dihasilkan tools/fetch-channels.mjs)
+web/data/
+
+# Sisa kerja agen lain / generator lama (bukan bagian aplikasi web)
+.claude/
+**/agent-session.jsonl
+**/craft.json
+**/feed.json
+**/usage.json
+**/transcript.json
+**/mechanics.json
+**/MECHANICS.md
+**/attachments/
+web/tools/
+web/pinned/
+web/capture/
+web/inbox/
+web/checks/
+web/public/
+**/investigation.cany/
+
+# Coretan probe desktop lokal (bukan bagian aplikasi)
+apps/desktop/app/

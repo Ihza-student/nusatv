@@ -1,0 +1,242 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1920, initial-scale=1.0">
+  <title>NUSA TV — TV-06 Playback States + Errors</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0B0B0F',
+        'surface': '#16161C',
+        'surface-elevated': '#1F1F28',
+        'primary': '#E50914',
+        'on-primary': '#FFFFFF',
+        'secondary': '#22D3EE',
+        'on-secondary': '#0B0B0F',
+        'on-surface': '#FFFFFF',
+        'on-surface-secondary': '#A1A1AA',
+        'success': '#22C55E',
+        'on-success': '#0B0B0F',
+        'warning': '#F59E0B',
+        'on-warning': '#0B0B0F',
+        'outline': '#303036',
+        'focus-ring': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '8px',
+        'sm': '16px',
+        'md': '24px',
+        'lg': '32px',
+        'xl': '48px',
+        '2xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '72px', letterSpacing: '-1.0px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['22px', { lineHeight: '28px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-md': ['20px', { lineHeight: '26px', letterSpacing: '0.25px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'focus-scale': '150ms',
+        'sidebar-expand': '200ms',
+      },
+      transitionDelay: {
+        'focus-scale': '0ms',
+        'sidebar-expand': '0ms',
+      },
+      transitionTimingFunction: {
+        'focus-scale': 'ease-out',
+        'sidebar-expand': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .tv-focus-ring {
+      transform: scale(1.06);
+      border-color: #FFFFFF !important;
+      box-shadow: 0 12px 36px rgba(229, 9, 20, 0.45), 0 8px 24px rgba(0, 0, 0, 0.85);
+      z-index: 20;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary w-[1920px] h-[1080px] overflow-hidden">
+  <div class="w-[1920px] h-[1080px] bg-background px-[96px] py-[72px] flex flex-col gap-[64px] overflow-hidden">
+
+    <!-- SECTION 1: Top Header Bar (72px tall) -->
+    <header class="h-[72px] shrink-0 flex items-center justify-between">
+      <div class="flex items-center gap-5">
+        <div class="w-14 h-14 rounded-md bg-primary flex items-center justify-center shrink-0">
+          <span class="font-display text-[32px] leading-none font-extrabold text-on-primary">N</span>
+        </div>
+        <h1 class="font-display text-[40px] leading-tight font-bold text-on-surface">
+          Playback States + Errors
+        </h1>
+      </div>
+
+      <div class="flex items-center gap-4 bg-surface px-6 h-[72px] rounded-md border border-outline tabular-nums shrink-0">
+        <span class="font-title text-[28px] leading-snug text-on-surface font-bold">20:48</span>
+        <span class="w-px h-7 bg-outline" aria-hidden="true"></span>
+        <span class="font-body text-[24px] leading-snug text-on-surface-secondary">Fri, 19 Dec</span>
+      </div>
+    </header>
+
+    <!-- SECTION 2: Spacious 2x2 Grid of 4 Key Playback States (40px gaps) -->
+    <main class="flex-1 min-h-0 grid grid-cols-2 grid-rows-2 gap-[40px]">
+
+      <!-- PANEL 1: Buffering -->
+      <section aria-label="Buffering state" class="relative rounded-lg border-2 border-outline overflow-hidden bg-surface p-7 flex flex-col items-center justify-between text-center">
+        <img src="images/image_1.png" alt="Dimmed live football stream while buffering" class="absolute inset-0 w-full h-full object-cover opacity-20">
+        <div class="absolute inset-0 bg-background/75" aria-hidden="true"></div>
+
+        <div class="relative z-10 w-full flex items-center justify-between">
+          <h2 class="font-title text-[28px] leading-tight font-bold text-on-surface">1. Buffering</h2>
+          <span class="font-label text-[24px] leading-snug font-bold text-on-surface tabular-nums">64%</span>
+        </div>
+
+        <div class="relative z-10 flex flex-col items-center gap-[16px]">
+          <div class="relative w-20 h-20 flex items-center justify-center">
+            <svg class="w-20 h-20 -rotate-90" viewBox="0 0 80 80" aria-hidden="true">
+              <circle cx="40" cy="40" r="34" stroke="#303036" stroke-width="7" fill="none"></circle>
+              <circle cx="40" cy="40" r="34" stroke="#E50914" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="76.9"></circle>
+            </svg>
+          </div>
+          <p class="font-body text-[24px] leading-snug text-on-surface-secondary">
+            Connection 2.1 Mbps, lowering quality to 720p
+          </p>
+        </div>
+
+        <div class="relative z-10">
+          <button type="button" class="h-[72px] px-[36px] rounded-full bg-surface-elevated border-2 border-outline font-label text-[26px] leading-snug font-bold text-on-surface whitespace-nowrap">
+            Watch in lower quality
+          </button>
+        </div>
+      </section>
+
+      <!-- PANEL 2: Stream scrambled or encrypted (Primary button FOCUSED) -->
+      <section aria-label="Stream scrambled state" class="rounded-lg border-2 border-outline bg-surface p-7 flex flex-col items-center justify-between text-center">
+        <div class="w-full flex items-center justify-between">
+          <h2 class="font-title text-[28px] leading-tight font-bold text-on-surface">2. Stream scrambled</h2>
+          <span class="material-symbols-outlined text-[36px] text-primary" aria-hidden="true">lock</span>
+        </div>
+
+        <div class="flex flex-col items-center gap-[16px] max-w-[680px]">
+          <h3 class="font-title text-[28px] leading-tight font-bold text-on-surface">
+            This channel is scrambled
+          </h3>
+          <p class="font-body text-[24px] leading-snug text-on-surface-secondary">
+            The broadcaster encrypts this stream, so it cannot be played here
+          </p>
+        </div>
+
+        <div class="flex items-center gap-[24px]">
+          <button type="button" class="tv-focus-ring h-[72px] px-[36px] rounded-full bg-primary text-on-primary border-4 border-focus-ring font-label text-[26px] leading-snug font-bold whitespace-nowrap">
+            Try another source
+          </button>
+          <button type="button" class="h-[72px] px-[36px] rounded-full bg-surface-elevated border-2 border-outline font-label text-[26px] leading-snug font-semibold text-on-surface whitespace-nowrap">
+            Report
+          </button>
+        </div>
+      </section>
+
+      <!-- PANEL 3: Source offline, auto failover -->
+      <section aria-label="Source offline auto failover state" class="rounded-lg border-2 border-outline bg-surface p-7 flex flex-col justify-between">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-[28px] leading-tight font-bold text-on-surface">3. Source offline, switching</h2>
+          <span class="material-symbols-outlined text-[36px] text-warning shrink-0" aria-hidden="true">sync_problem</span>
+        </div>
+
+        <!-- 2 Source Rows (>= 88px tall, 28px labels) -->
+        <div class="flex flex-col gap-3">
+          <div class="h-[88px] flex items-center justify-between px-6 rounded-lg bg-surface-elevated border border-outline">
+            <span class="font-title text-[28px] leading-tight font-semibold text-on-surface">Source 1 · Primary HD</span>
+            <span class="font-label text-[24px] leading-snug font-bold text-primary">Offline</span>
+          </div>
+          <div class="h-[88px] flex items-center justify-between px-6 rounded-lg bg-surface-elevated border-2 border-warning">
+            <span class="font-title text-[28px] leading-tight font-semibold text-on-surface">Source 2 · Backup EU</span>
+            <span class="font-label text-[24px] leading-snug font-bold text-warning">Connecting</span>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-[24px]">
+          <span class="font-body text-[24px] leading-snug text-on-surface-secondary tabular-nums">
+            Retrying in 3 seconds
+          </span>
+          <button type="button" class="h-[72px] px-[36px] rounded-full bg-surface-elevated border-2 border-outline font-label text-[26px] leading-snug font-bold text-on-surface whitespace-nowrap">
+            Switch manually
+          </button>
+        </div>
+      </section>
+
+      <!-- PANEL 4: Playlist expired -->
+      <section aria-label="Playlist expired state" class="rounded-lg border-2 border-outline bg-surface p-7 flex flex-col items-center justify-between text-center">
+        <div class="w-full flex items-center justify-between">
+          <h2 class="font-title text-[28px] leading-tight font-bold text-on-surface">4. Playlist expired</h2>
+          <span class="material-symbols-outlined text-[36px] text-primary" aria-hidden="true">playlist_remove</span>
+        </div>
+
+        <div class="flex flex-col items-center gap-[16px] max-w-[680px]">
+          <h3 class="font-title text-[28px] leading-tight font-bold text-on-surface">
+            Your playlist has expired
+          </h3>
+          <p class="font-body text-[24px] leading-snug text-on-surface-secondary">
+            Renew or load a new M3U or Xtream playlist to keep watching
+          </p>
+        </div>
+
+        <div class="flex items-center gap-[24px]">
+          <button type="button" class="h-[72px] px-[36px] rounded-full bg-primary text-on-primary font-label text-[26px] leading-snug font-bold whitespace-nowrap">
+            Open settings
+          </button>
+          <button type="button" class="h-[72px] px-[36px] rounded-full bg-surface-elevated border-2 border-outline font-label text-[26px] leading-snug font-semibold text-on-surface whitespace-nowrap">
+            Remind later
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+
+</body></html>

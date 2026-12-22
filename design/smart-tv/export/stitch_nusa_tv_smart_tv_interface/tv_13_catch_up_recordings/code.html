@@ -1,0 +1,297 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1920, initial-scale=1.0">
+  <title>NUSA TV — TV-13 Catch-up &amp; Recordings</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0B0B0F',
+        'surface': '#16161C',
+        'surface-elevated': '#1F1F28',
+        'primary': '#E50914',
+        'on-primary': '#FFFFFF',
+        'secondary': '#22D3EE',
+        'on-secondary': '#0B0B0F',
+        'on-surface': '#FFFFFF',
+        'on-surface-secondary': '#A1A1AA',
+        'success': '#22C55E',
+        'on-success': '#0B0B0F',
+        'warning': '#F59E0B',
+        'on-warning': '#0B0B0F',
+        'outline': '#303036',
+        'focus-ring': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '8px',
+        'sm': '16px',
+        'md': '24px',
+        'lg': '32px',
+        'xl': '48px',
+        '2xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '72px', letterSpacing: '-1.0px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['22px', { lineHeight: '28px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-md': ['20px', { lineHeight: '26px', letterSpacing: '0.25px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'focus-scale': '150ms',
+        'sidebar-expand': '200ms',
+      },
+      transitionDelay: {
+        'focus-scale': '0ms',
+        'sidebar-expand': '0ms',
+      },
+      transitionTimingFunction: {
+        'focus-scale': 'ease-out',
+        'sidebar-expand': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .tv-focus-ring {
+      transform: scale(1.03);
+      border-color: #FFFFFF !important;
+      box-shadow: 0 12px 36px rgba(229, 9, 20, 0.45), 0 8px 24px rgba(0, 0, 0, 0.85);
+      z-index: 20;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary w-[1920px] h-[1080px] overflow-hidden">
+  <div class="w-[1920px] h-[1080px] bg-background px-[96px] py-[72px] flex flex-col gap-[16px] overflow-hidden">
+
+    <!-- HEADER: Title + Date/Time -->
+    <header class="flex items-center justify-between shrink-0">
+      <h1 class="font-headline text-[40px] leading-tight font-bold text-on-surface">
+        Catch-up &amp; Recordings
+      </h1>
+      <div class="flex items-center gap-[16px] tabular-nums">
+        <span class="font-display text-[28px] leading-none font-bold text-on-surface">20:48</span>
+        <span class="font-body text-[24px] leading-snug text-on-surface-secondary">Fri 19 Dec</span>
+      </div>
+    </header>
+
+    <!-- THREE BIG TABS -->
+    <nav aria-label="Catch-up and Recordings Tabs" class="flex items-center gap-[24px] shrink-0">
+      <button type="button" aria-selected="true" class="h-[72px] px-[36px] rounded-full bg-primary text-on-primary border-2 border-primary font-label text-[26px] leading-snug font-bold whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+        Catch-up 7 days
+      </button>
+      <button type="button" aria-selected="false" class="h-[72px] px-[36px] rounded-full bg-surface-elevated text-on-surface border-2 border-outline font-label text-[26px] leading-snug font-bold whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+        My recordings
+      </button>
+      <button type="button" aria-selected="false" class="h-[72px] px-[36px] rounded-full bg-surface-elevated text-on-surface border-2 border-outline font-label text-[26px] leading-snug font-bold whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+        Scheduled
+      </button>
+    </nav>
+
+    <!-- DAY STRIP: 7 LARGE CHIPS -->
+    <div aria-label="Day Filter" class="flex items-center gap-[20px] shrink-0">
+      <button type="button" aria-pressed="true" class="h-[72px] px-[36px] rounded-2xl bg-surface-elevated text-on-surface border-2 border-secondary font-label text-[24px] leading-snug font-bold whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+        Today Fri 19
+      </button>
+      <button type="button" aria-pressed="false" class="h-[72px] px-[36px] rounded-2xl bg-surface text-on-surface-secondary border-2 border-outline font-label text-[24px] leading-snug font-semibold whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+        Thu 18
+      </button>
+      <button type="button" aria-pressed="false" class="h-[72px] px-[36px] rounded-2xl bg-surface text-on-surface-secondary border-2 border-outline font-label text-[24px] leading-snug font-semibold whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+        Wed 17
+      </button>
+      <button type="button" aria-pressed="false" class="h-[72px] px-[36px] rounded-2xl bg-surface text-on-surface-secondary border-2 border-outline font-label text-[24px] leading-snug font-semibold whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+        Tue 16
+      </button>
+      <button type="button" aria-pressed="false" class="h-[72px] px-[36px] rounded-2xl bg-surface text-on-surface-secondary border-2 border-outline font-label text-[24px] leading-snug font-semibold whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+        Mon 15
+      </button>
+      <button type="button" aria-pressed="false" class="h-[72px] px-[36px] rounded-2xl bg-surface text-on-surface-secondary border-2 border-outline font-label text-[24px] leading-snug font-semibold whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+        Sun 14
+      </button>
+      <button type="button" aria-pressed="false" class="h-[72px] px-[36px] rounded-2xl bg-surface text-on-surface-secondary border-2 border-outline font-label text-[24px] leading-snug font-semibold whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+        Sat 13
+      </button>
+    </div>
+
+    <!-- MAIN CONTENT: 5 Program Rows + Right 320px Storage Column -->
+    <div class="flex items-start gap-[40px] flex-1 min-h-0 pt-[4px]">
+
+      <!-- LEFT/MAIN AREA: 5 Program Rows (each >= 112px tall) -->
+      <main aria-label="Catch-up Programs" class="flex-1 min-w-0 flex flex-col gap-[12px]">
+
+        <!-- Row 1 (FOCUSED) -->
+        <div class="tv-focus-ring h-[128px] rounded-2xl bg-surface-elevated border-4 border-focus-ring px-4 py-2 flex items-center justify-between gap-6">
+          <div class="flex items-center gap-6 min-w-0">
+            <img src="images/image_1.png" alt="Highlands: Wild Scotland" class="w-[200px] h-[112px] rounded-xl object-cover shrink-0">
+            <div class="flex flex-col gap-1 min-w-0">
+              <h2 class="font-display text-[30px] leading-tight font-bold text-on-surface truncate">
+                Highlands: Wild Scotland
+              </h2>
+              <p class="font-body text-[24px] leading-snug text-on-surface tabular-nums truncate">
+                BBC One UK - 20:00 to 21:00
+              </p>
+              <p class="font-body text-[24px] leading-snug text-on-surface-secondary truncate">
+                Available until 26 Dec
+              </p>
+            </div>
+          </div>
+          <button type="button" class="h-[72px] px-[36px] rounded-full bg-primary text-on-primary font-label text-[26px] leading-snug font-bold whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+            Watch
+          </button>
+        </div>
+
+        <!-- Row 2 -->
+        <div class="h-[128px] rounded-2xl bg-surface border-2 border-outline px-4 py-2 flex items-center justify-between gap-6">
+          <div class="flex items-center gap-6 min-w-0">
+            <img src="images/image_2.png" alt="UEFA Champions League Highlights" class="w-[200px] h-[112px] rounded-xl object-cover shrink-0">
+            <div class="flex flex-col gap-1 min-w-0">
+              <h2 class="font-display text-[30px] leading-tight font-bold text-on-surface truncate">
+                UEFA Champions League Highlights
+              </h2>
+              <p class="font-body text-[24px] leading-snug text-on-surface tabular-nums truncate">
+                beIN Sports 1 - 18:30 to 19:45
+              </p>
+              <p class="font-body text-[24px] leading-snug text-on-surface-secondary truncate">
+                Available until 26 Dec
+              </p>
+            </div>
+          </div>
+          <button type="button" class="h-[72px] px-[36px] rounded-full bg-primary text-on-primary font-label text-[26px] leading-snug font-bold whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+            Watch
+          </button>
+        </div>
+
+        <!-- Row 3 -->
+        <div class="h-[128px] rounded-2xl bg-surface border-2 border-outline px-4 py-2 flex items-center justify-between gap-6">
+          <div class="flex items-center gap-6 min-w-0">
+            <img src="images/image_3.png" alt="Evening News Live" class="w-[200px] h-[112px] rounded-xl object-cover shrink-0">
+            <div class="flex flex-col gap-1 min-w-0">
+              <h2 class="font-display text-[30px] leading-tight font-bold text-on-surface truncate">
+                Evening News Live
+              </h2>
+              <p class="font-body text-[24px] leading-snug text-on-surface tabular-nums truncate">
+                CNN Indonesia - 17:00 to 18:00
+              </p>
+              <p class="font-body text-[24px] leading-snug text-on-surface-secondary truncate">
+                Available until 26 Dec
+              </p>
+            </div>
+          </div>
+          <button type="button" class="h-[72px] px-[36px] rounded-full bg-primary text-on-primary font-label text-[26px] leading-snug font-bold whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+            Watch
+          </button>
+        </div>
+
+        <!-- Row 4 -->
+        <div class="h-[128px] rounded-2xl bg-surface border-2 border-outline px-4 py-2 flex items-center justify-between gap-6">
+          <div class="flex items-center gap-6 min-w-0">
+            <img src="images/image_4.png" alt="Japan Railway Journal" class="w-[200px] h-[112px] rounded-xl object-cover shrink-0">
+            <div class="flex flex-col gap-1 min-w-0">
+              <h2 class="font-display text-[30px] leading-tight font-bold text-on-surface truncate">
+                Japan Railway Journal
+              </h2>
+              <p class="font-body text-[24px] leading-snug text-on-surface tabular-nums truncate">
+                NHK World - 15:30 to 16:30
+              </p>
+              <p class="font-body text-[24px] leading-snug text-on-surface-secondary truncate">
+                Available until 26 Dec
+              </p>
+            </div>
+          </div>
+          <button type="button" class="h-[72px] px-[36px] rounded-full bg-primary text-on-primary font-label text-[26px] leading-snug font-bold whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+            Watch
+          </button>
+        </div>
+
+        <!-- Row 5 -->
+        <div class="h-[128px] rounded-2xl bg-surface border-2 border-outline px-4 py-2 flex items-center justify-between gap-6">
+          <div class="flex items-center gap-6 min-w-0">
+            <img src="images/image_5.png" alt="World News Desk" class="w-[200px] h-[112px] rounded-xl object-cover shrink-0">
+            <div class="flex flex-col gap-1 min-w-0">
+              <h2 class="font-display text-[30px] leading-tight font-bold text-on-surface truncate">
+                World News Desk
+              </h2>
+              <p class="font-body text-[24px] leading-snug text-on-surface tabular-nums truncate">
+                Al Jazeera - 14:00 to 15:00
+              </p>
+              <p class="font-body text-[24px] leading-snug text-on-surface-secondary truncate">
+                Available until 26 Dec
+              </p>
+            </div>
+          </div>
+          <button type="button" class="h-[72px] px-[36px] rounded-full bg-primary text-on-primary font-label text-[26px] leading-snug font-bold whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+            Watch
+          </button>
+        </div>
+
+      </main>
+
+      <!-- RIGHT COLUMN (320px wide): Storage Card -->
+      <aside aria-label="Storage" class="w-[320px] shrink-0 bg-surface border border-outline rounded-3xl p-6 flex flex-col gap-6">
+        <h2 class="font-headline text-[40px] leading-tight font-bold text-on-surface">
+          Storage
+        </h2>
+
+        <!-- Thick Storage Bar -->
+        <div class="flex flex-col gap-4">
+          <div class="w-full h-[20px] rounded-full bg-surface-elevated overflow-hidden">
+            <div class="h-full w-[33%] rounded-full bg-primary"></div>
+          </div>
+          <p class="font-body text-[24px] leading-snug font-semibold text-on-surface tabular-nums text-balance">
+            42 GB used of 128 GB
+          </p>
+          <p class="font-body text-[24px] leading-snug text-on-surface-secondary tabular-nums">
+            6 recordings saved
+          </p>
+        </div>
+
+        <button type="button" class="h-[72px] w-full px-4 rounded-full bg-surface-elevated text-on-surface border-2 border-outline font-label text-[24px] leading-snug font-bold whitespace-nowrap truncate focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+          Manage recordings
+        </button>
+      </aside>
+
+    </div>
+
+  </div>
+
+
+</body></html>
