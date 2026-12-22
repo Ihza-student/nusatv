@@ -39,6 +39,10 @@ jobs:
           mkdir -p _situs/web/data
           cp -r data/channels _situs/web/data/channels
           cp -r data/schema _situs/web/data/schema 2>/dev/null || true
+          # Playlist untuk VLC / aplikasi IPTV (header Referer & User-Agent ikut).
+          node tools/buat-m3u-vlc.mjs
+          cp web/data/devizcomp.m3u _situs/web/data/devizcomp.m3u
+          cp web/data/devizcomp.m3u _situs/devizcomp.m3u
           # Aplikasi Smart TV membaca database lewat "../../data".
           mkdir -p _situs/apps/smart-tv
           cp -r apps/smart-tv/index.html apps/smart-tv/src _situs/apps/smart-tv/
