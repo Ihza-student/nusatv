@@ -64,9 +64,17 @@ function sumberChannel(c) {
     };
     if (h.origin) item.origin = h.origin;
     if (s.manifestType) item.manifestType = s.manifestType;
+    if (s.drmConfig) item.drm = true;
     hasil.push(item);
   }
-  return hasil;
+  // Utamakan HLS (bisa diputar browser); DASH/MPD ditaruh paling belakang.
+  const jenis = (s) => {
+    const t = String(s.manifestType || "").toLowerCase();
+    if (t === "hls" || /\.m3u8(\?|$)/i.test(s.url)) return 0;
+    if (t === "mpd" || /\.mpd(\?|$)/i.test(s.url)) return 2;
+    return 1;
+  };
+  return hasil.map((s, i) => ({ s, i })).sort((a, b) => jenis(a.s) - jenis(b.s) || a.i - b.i).map((x) => x.s);
 }
 
 const main = async () => {

@@ -175,7 +175,7 @@ export class Pemutar {
     this.hentikan();
     if (!s) { this.gagalTotal(); return; }
     this.lapor("memuat");
-    const url = lewatProxy(s.url);
+    const url = lewatProxy(s.url, s);
     const v = this.video;
     const jalurBawaan = v.canPlayType("application/vnd.apple.mpegurl");
     // Kalau sumber tidak memberi gambar dalam 12 detik, anggap gagal dan pindah ke sumber berikutnya.

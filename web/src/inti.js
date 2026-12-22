@@ -14,9 +14,27 @@ export function alamatData(path) {
   return basis ? `${basis}/${bersih}` : bersih;
 }
 
-export function lewatProxy(url) {
+/** Encode teks ke base64url (aman untuk query string). */
+function base64Url(teks) {
+  const bytes = new TextEncoder().encode(teks);
+  let biner = "";
+  for (const b of bytes) biner += String.fromCharCode(b);
+  return btoa(biner).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+/** Bungkus alamat stream lewat relay. Kalau sumber punya referrer/userAgent/origin,
+ *  ikutkan sebagai paket header (?h=) supaya relay bisa meneruskannya ke server sumber. */
+export function lewatProxy(url, sumber = null) {
   if (!konfigurasi.proxy) return url;
-  return konfigurasi.proxy + encodeURIComponent(url);
+  let hasil = konfigurasi.proxy + encodeURIComponent(url);
+  if (sumber) {
+    const h = {};
+    if (sumber.referrer) h.r = sumber.referrer;
+    if (sumber.userAgent) h.u = sumber.userAgent;
+    if (sumber.origin) h.o = sumber.origin;
+    if (h.r || h.u || h.o) hasil += (konfigurasi.proxy.includes("?") ? "&" : "?") + "h=" + base64Url(JSON.stringify(h));
+  }
+  return hasil;
 }
 
 /* ---------- Pembaruan otomatis untuk APK / aplikasi terpasang ----------

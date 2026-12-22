@@ -42,14 +42,35 @@ export function diizinkan(tujuan, env = {}) {
   return daftar.some((a) => host === a || host.endsWith("." + a));
 }
 
+/**
+ * Baca paket header sumber dari parameter ?h= (base64url JSON: {r:referer, u:user-agent, o:origin}).
+ * Dipakai supaya permintaan ke server sumber membawa Referer/User-Agent yang diminta sumbernya,
+ * karena browser tidak mengizinkan halaman web mengubah dua header itu.
+ */
+export function bacaHeader(permintaan) {
+  const mentah = permintaan.searchParams.get("h");
+  const kosong = { referer: "", userAgent: "", origin: "", ada: false };
+  if (!mentah || mentah.length > 2400) return kosong;
+  try {
+    const b64 = mentah.replace(/-/g, "+").replace(/_/g, "/");
+    const isi = JSON.parse(atob(b64));
+    const ambil = (v, n) => (typeof v === "string" && v.trim() && v.length <= n && !/[\r\n]/.test(v) ? v.trim() : "");
+    const h = { referer: ambil(isi.r, 500), userAgent: ambil(isi.u, 500), origin: ambil(isi.o, 500) };
+    return { ...h, ada: !!(h.referer || h.userAgent || h.origin) };
+  } catch {
+    return kosong;
+  }
+}
+
 /** Tulis ulang semua URI di playlist (baris biasa dan atribut URI="...") agar lewat relay. */
-export function tulisUlangPlaylist(teks, dasar, origin, env = {}) {
+export function tulisUlangPlaylist(teks, dasar, origin, env = {}, paketHeader = "") {
   const relay = (alamat) => {
     try {
       const abs = new URL(alamat, dasar);
       if (!/^https?:$/.test(abs.protocol)) return alamat;
       if (!diizinkan(abs, env)) return alamat;
-      return `${origin}/?u=${encodeURIComponent(abs.href)}`;
+      const ekor = paketHeader ? `&h=${encodeURIComponent(paketHeader)}` : "";
+      return `${origin}/?u=${encodeURIComponent(abs.href)}${ekor}`;
     } catch {
       return alamat;
     }
@@ -91,6 +112,8 @@ export async function tangani(request, env = {}, cache = null) {
   const alamat = new URL(request.url);
   const target = alamat.searchParams.get("u");
   if (!target) return jawabJSON(400, { error: "Tambahkan ?u=<alamat stream yang di-encode>." });
+  const paket = alamat.searchParams.get("h") || "";
+  const headerSumber = bacaHeader(alamat);
 
   let tujuan;
   try {
@@ -120,10 +143,13 @@ export async function tangani(request, env = {}, cache = null) {
     }
   }
 
-  // 2. Ambil dari sumber.
-  const header = { "User-Agent": env.USER_AGENT || UA, Accept: "*/*" };
+  // 2. Ambil dari sumber. Header dari sumber (Referer/User-Agent/Origin) diutamakan
+  //    supaya server yang mewajibkan header tertentu mau melayani permintaan.
+  const header = { "User-Agent": headerSumber.userAgent || env.USER_AGENT || UA, Accept: "*/*" };
   if (rentang) header.Range = rentang;
-  if (env.REFERER) header.Referer = env.REFERER;
+  const referer = headerSumber.referer || env.REFERER;
+  if (referer) header.Referer = referer;
+  if (headerSumber.origin) header.Origin = headerSumber.origin;
 
   let res;
   try {
@@ -141,7 +167,7 @@ export async function tangani(request, env = {}, cache = null) {
   if (mungkinPlaylist && res.ok && request.method === "GET") {
     const teks = await res.text();
     if (teks.trimStart().startsWith("#EXTM3U") || mungkinPlaylist) {
-      const baru = tulisUlangPlaylist(teks, tujuan.href, alamat.origin, env);
+      const baru = tulisUlangPlaylist(teks, res.url || tujuan.href, alamat.origin, env, paket);
       const h = new Headers(CORS);
       h.set("Content-Type", "application/vnd.apple.mpegurl; charset=utf-8");
       h.set("Cache-Control", "no-store");
@@ -155,7 +181,7 @@ export async function tangani(request, env = {}, cache = null) {
     const salinan = res.clone();
     const teks = await salinan.text();
     if (teks.trimStart().startsWith("#EXTM3U")) {
-      const baru = tulisUlangPlaylist(teks, tujuan.href, alamat.origin, env);
+      const baru = tulisUlangPlaylist(teks, res.url || tujuan.href, alamat.origin, env, paket);
       const h = new Headers(CORS);
       h.set("Content-Type", "application/vnd.apple.mpegurl; charset=utf-8");
       h.set("Cache-Control", "no-store");

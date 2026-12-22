@@ -56,3 +56,5 @@ web/public/
 
 # Coretan probe desktop lokal (bukan bagian aplikasi)
 apps/desktop/app/
+
+.wrangler/
